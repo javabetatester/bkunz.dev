@@ -86,9 +86,9 @@ header:has(h1) :is(.links,.flex,ul),.page:has(> h1) > .links,article:has(> h1) >
 ::selection {background:var(--color-bubble);color:#0a0a0a}
 .bubble-word {user-select:none}
 .bubble-word::selection {background:transparent;color:inherit}
-.underlined {display:inline-block;position:relative;font-weight:500;color:var(--color-bubble);text-shadow:.02em .025em 0 #0a0a0a,.035em .05em .06em rgb(10 10 10 / .55)}
-.underlined::selection {text-shadow:none}
-.underlined svg {position:absolute;left:-1%;bottom:-.2em;width:102%;height:.28em;overflow:visible;animation:underline-in .6s ease-out}
+.underlined {display:inline-block;position:relative;margin-inline:.04em .1em;font-weight:700;color:var(--color-bubble);-webkit-text-stroke:.07em #0a0a0a;paint-order:stroke fill;text-shadow:.01em .01em 0 #0a0a0a,.02em .02em 0 #0a0a0a,.03em .03em 0 #0a0a0a,.04em .04em 0 #0a0a0a,.05em .05em 0 #0a0a0a,.06em .06em 0 #0a0a0a,.07em .07em 0 #0a0a0a,.08em .08em 0 #0a0a0a,.09em .09em 0 #0a0a0a}
+.underlined::selection {-webkit-text-stroke:0;text-shadow:none}
+.underlined svg {position:absolute;left:-1%;bottom:-.3em;width:104%;height:.36em;overflow:visible;animation:underline-in .6s ease-out}
 .underlined path {fill:var(--color-fg)}
 @keyframes underline-in {from {clip-path:inset(-20% 100% -20% 0)} to {clip-path:inset(-20% 0 -20% 0)}}
 @media (width >= 48rem) {
