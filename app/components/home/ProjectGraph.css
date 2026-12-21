@@ -37,7 +37,7 @@
 .graph-hub {--logo-size:36px}
 .graph-main {--logo-size:48px}
 .graph-side {--logo-size:34px}
-.graph-personal {--logo-size:10px}
+.graph-personal {--logo-size:38px}
 .graph-node .project-logo:not([data-wide]) {width:var(--logo-size);border-radius:24%}
 .graph-node .project-logo:empty {border-radius:50%}
 .graph-node .project-logo[data-wide] {
@@ -49,6 +49,7 @@
 }
 .graph-node .project-logo[data-wide] img {height:18px;width:56.5px}
 .graph-label {
+  z-index:-1;
   position:absolute;
   top:calc(50% + var(--logo-size) / 2 + 5px);
   left:50%;

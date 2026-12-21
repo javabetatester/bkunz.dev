@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef, type RefObject } from "react";
+import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { CodeBlock } from "~/components/docs/DocBlocks";
-import { LINKS_BETWEEN, NODES, type GraphNode, type NodeId } from "~/content/graph";
+import { Chart, CodeBlock } from "~/components/docs/DocBlocks";
+import { LINKS_BETWEEN, NODES, type GraphNode, type NodeId, type NodeMedia } from "~/content/graph";
 import { postPath, projectPath } from "~/content/pages";
 import { usePage } from "~/content/useCopy";
 import { ProjectLogo } from "./ProjectLogo";
@@ -43,7 +43,8 @@ export function ProjectPanels({ stage }: { stage: RefObject<HTMLElement | null> 
       dialog.style.transformOrigin = `calc(50% + ${x}px) calc(50% + ${y}px)`;
     }
     dialog.showModal();
-    dialog.scrollTop = 0;
+    dialog.focus({ preventScroll: true });
+    dialog.querySelector(".panel-scroll")!.scrollTop = 0;
     return () => dialog.close();
   }, [selected, stage]);
 
@@ -62,41 +63,58 @@ export function ProjectPanels({ stage }: { stage: RefObject<HTMLElement | null> 
 }
 
 type PanelProps = { node: GraphNode; close: () => void; switchProject: (id: NodeId) => void };
+type Shot = Extract<NodeMedia, { kind: "image" }>;
+
+const isShot = (media: NodeMedia): media is Shot => media.kind === "image";
 
 function ProjectPanel({ node, close, switchProject }: PanelProps) {
   const { lang, copy: { graph } } = usePage();
   const related = LINKS_BETWEEN.filter(link => link.from === node.id || link.to === node.id);
-  return <dialog className="project-panel" data-panel={node.id} aria-labelledby={`panel-title-${node.id}`}
+  const shots = node.media.filter(isShot);
+  const proofs = node.media.filter(media => !isShot(media));
+  return <dialog className="project-panel" data-panel={node.id} tabIndex={-1} aria-labelledby={`panel-title-${node.id}`}
     onCancel={event => { event.preventDefault(); close(); }}
     onClick={event => { if (event.target === event.currentTarget) close(); }}>
-    <div className="panel-content">
+    <div className="panel-shell">
       <header>
-        <h2 id={`panel-title-${node.id}`}><ProjectLogo node={node} /><span className={node.logo?.wide ? "sr-only" : undefined}>{node.name}</span></h2>
+        <h2 id={`panel-title-${node.id}`}>
+          <ProjectLogo node={node} />
+          <span className={node.logo?.wide ? "sr-only" : undefined}>{node.name}</span>
+        </h2>
+        <span className="panel-stack">{node.stack}</span>
         <button type="button" aria-label={graph.close} onClick={close}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <path d="M4 4l12 12M16 4 4 16" />
           </svg>
         </button>
       </header>
-      <p>{node.body[lang]}</p>
-      <section>
-        <h3>{graph.has}</h3>
-        <ul>{node.has[lang].map(item => <li key={item}>{item}</li>)}</ul>
-      </section>
-      {node.media.length > 0 && <div className="panel-media">
-        {node.media.map((media, i) => media.kind === "image"
-          ? <img key={media.src} src={media.src} width={media.width} height={media.height} alt={media.alt[lang]} loading="lazy" />
-          : <CodeBlock key={i} code={media.code} lang={media.lang} caption={media.caption[lang]} />)}
-      </div>}
-      {related.length > 0 && <section>
-        <h3>{graph.links}</h3>
-        <div className="panel-related">
-          {related.map(({ from, to, label }) => {
-            const other = from === node.id ? to : from;
-            return <button type="button" key={other} onClick={() => switchProject(other)}>{label[lang]}</button>;
-          })}
+      <div className="panel-scroll thin-scroll">
+        <div className="panel-intro">
+          {shots.length > 0 && <Gallery shots={shots} />}
+          <div className="panel-text">
+            <p>{node.body[lang]}</p>
+            <h3>{graph.has}</h3>
+            <ul>{node.has[lang].map(item => <li key={item}>{item}</li>)}</ul>
+          </div>
         </div>
-      </section>}
+        {proofs.length > 0 && <div className="panel-proofs">
+          {proofs.map((media, i) => media.kind === "chart"
+            ? <Chart key={i} kind="chart" title={media.title[lang]} caption={media.caption[lang]}
+                bars={media.bars.map(bar => ({ ...bar, display: lang === "en" ? bar.display : bar.display.replace(".", ",") }))} />
+            : media.kind === "terminal" && <CodeBlock key={i} code={media.code} lang={media.lang} caption={media.caption[lang]} />)}
+        </div>}
+        {related.length > 0 && <section>
+          <h3>{graph.links}</h3>
+          <div className="panel-related">
+            {related.map(({ from, to, label }) => {
+              const other = NODES.find(({ id }) => id === (from === node.id ? to : from))!;
+              return <button type="button" key={other.id} onClick={() => switchProject(other.id)}>
+                <ProjectLogo node={other} />{label[lang]}
+              </button>;
+            })}
+          </div>
+        </section>}
+      </div>
       <nav>
         {node.repo && <a href={node.repo}>{graph.repo}</a>}
         {node.site && <a href={node.site}>{graph.site}</a>}
@@ -105,4 +123,26 @@ function ProjectPanel({ node, close, switchProject }: PanelProps) {
       </nav>
     </div>
   </dialog>;
+}
+
+function Gallery({ shots }: { shots: Shot[] }) {
+  const { lang } = usePage();
+  const [index, setIndex] = useState(0);
+  const shot = shots[index]!;
+  return <figure className="panel-gallery">
+    <a className="panel-shot" href={shot.src} target="_blank" rel="noreferrer"><Picture shot={shot} alt={shot.alt[lang]} /></a>
+    <figcaption>{shot.alt[lang]}</figcaption>
+    {shots.length > 1 && <div className="panel-thumbs">
+      {shots.map((item, i) => <button type="button" key={item.src} aria-pressed={i === index} aria-label={item.alt[lang]}
+        onClick={() => setIndex(i)}><Picture shot={item} alt="" /></button>)}
+    </div>}
+  </figure>;
+}
+
+function Picture({ shot, alt }: { shot: Shot; alt: string }) {
+  const size = { width: shot.width, height: shot.height, loading: "lazy" as const };
+  return <>
+    <img className={shot.dark ? "to-dark" : undefined} src={shot.src} alt={alt} {...size} />
+    {shot.dark && <img className="to-light" src={shot.dark} alt={alt} {...size} />}
+  </>;
 }

@@ -199,3 +199,4 @@ summary {display:flex;align-items:center;width:fit-content;min-height:44px;curso
 }
 .iso-bubble { fill: var(--color-fg); stroke: var(--color-canvas); }
 .iso-glyph { fill: var(--color-canvas); font-family: var(--font-sans); font-weight: 700; }
+.thin-scroll {scrollbar-width:thin;scrollbar-color:var(--color-line-strong) transparent}

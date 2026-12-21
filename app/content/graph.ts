@@ -7,7 +7,8 @@ export type NodeId =
   | "hydra-ensemble" | "omarchy-omakase";
 
 export type NodeMedia =
-  | { kind: "image"; src: string; width: number; height: number; alt: Text }
+  | { kind: "image"; src: string; dark?: string; width: number; height: number; alt: Text }
+  | { kind: "chart"; title: Text; bars: { label: string; value: number; display: string; hot?: boolean }[]; caption: Text }
   | { kind: "terminal"; code: string; lang: string; caption: Text };
 
 /** `rank` sets the size of a node; `mini` is the line shown on the graph, `body` and `has` fill the panel. */
@@ -49,7 +50,10 @@ export const NODES: GraphNode[] = [
       en: ["Go tools: vxc, vtc, shinsoku and go-lint", "CI insight: mitoshi", "Agents and accounts: connector-engine and agents-vault", "Calls in the browser: live"],
       es: ["Herramientas Go: vxc, vtc, shinsoku y go-lint", "Visión de CI: mitoshi", "Agentes y cuentas: connector-engine y agents-vault", "Llamadas en el navegador: live"],
     },
-    media: [],
+    media: [
+      { kind: "image", src: "/shots/versatile-site.webp", width: 1600, height: 1000, alt: { "pt-br": "versatile.sh, a página da organização.", en: "versatile.sh, the organisation page.", es: "versatile.sh, la página de la organización." } },
+      { kind: "image", src: "/shots/versatile-why.webp", width: 1600, height: 1000, alt: { "pt-br": "A premissa: a ferramenta se adapta à tua stack.", en: "The premise: the tools fit around your stack.", es: "La premisa: la herramienta se adapta a tu stack." } },
+    ],
   },
   {
     id: "vxc", name: "vxc", parent: "versatile", rank: "main",
@@ -66,7 +70,12 @@ export const NODES: GraphNode[] = [
       en: ["All 115 linters of golangci-lint 2.15.0 in its own code", "A formatter that does gofmt, gofumpt, goimports, gci and golines in one pass", "Median 6.80x over golangci-lint with empty caches, on 67 public repositories (v0.4.0)", "A GitHub Action and an installer that checks the SHA-256"],
       es: ["Los 115 linters de golangci-lint 2.15.0 en código propio", "Un formatter que hace gofmt, gofumpt, goimports, gci y golines en una pasada", "Mediana de 6,80x sobre golangci-lint con caché vacío, en 67 repositorios públicos (v0.4.0)", "GitHub Action e instalador que verifica el SHA-256"],
     },
-    media: [{ kind: "terminal", lang: "sh", code: "cd your-module\nvxc migrate   # .golangci.yml -> vxc.yml\nvxc lint\nvxc fmt", caption: { "pt-br": "Três comandos e era isso.", en: "Three commands and that's it.", es: "Tres comandos y listo." } }],
+    media: [
+      { kind: "image", src: "/shots/vxc-site.webp", dark: "/shots/vxc-site-dark.webp", width: 1600, height: 1000, alt: { "pt-br": "O site do vxc, com os benchmarks de cada ferramenta.", en: "The vxc site, with the benchmarks of each tool.", es: "El sitio de vxc, con los benchmarks de cada herramienta." } },
+      { kind: "image", src: "/shots/vxc-diagram.svg", dark: "/shots/vxc-diagram-dark.svg", width: 1280, height: 1092, alt: { "pt-br": "Arquitetura: as ferramentas dividem parser, loader e cache.", en: "Architecture: the tools share a parser, a loader and a cache.", es: "Arquitectura: las herramientas comparten parser, loader y caché." } },
+      { kind: "chart", title: { "pt-br": "Lint do kubernetes, cache vazio", en: "Lint of kubernetes, empty caches", es: "Lint de kubernetes, cachés vacíos" }, bars: [{ label: "golangci-lint 2.15.0", value: 865.2, display: "865.2 s" }, { label: "vxc v0.4.0", value: 45.3, display: "45.3 s", hot: true }], caption: { "pt-br": "Mesmo runner de 4 vCPUs, quanto menor melhor.", en: "Same 4 vCPU runner, shorter is better.", es: "Mismo runner de 4 vCPU, más corto es mejor." } },
+      { kind: "terminal", lang: "sh", code: "cd your-module\nvxc migrate   # .golangci.yml -> vxc.yml\nvxc lint\nvxc fmt", caption: { "pt-br": "Três comandos e era isso.", en: "Three commands and that's it.", es: "Tres comandos y listo." } },
+    ],
   },
   {
     id: "vtc", name: "vtc", parent: "vxc", rank: "main",
@@ -83,7 +92,12 @@ export const NODES: GraphNode[] = [
       en: ["Shards balanced by recorded time, for go test and Playwright", "Checks that every test ran in exactly one shard", "Compares the parallel run with the serial one: SAME or DIFF", "History, flaky tests and profiles from the command line"],
       es: ["Shards balanceados por el tiempo registrado, para go test y Playwright", "Comprueba que cada test corrió en exactamente un shard", "Compara la ejecución paralela con la serial: SAME o DIFF", "Historial, tests inestables y perfiles desde la terminal"],
     },
-    media: [{ kind: "terminal", lang: "text", code: "$ vtc compare\nSAME  go-build\nSAME  go-vet\nSAME  go-test-race-count-1", caption: { "pt-br": "A prova: paralelo contra serial, passo por passo.", en: "The proof: parallel against serial, step by step.", es: "La prueba: paralelo contra serial, paso a paso." } }],
+    media: [
+      { kind: "image", src: "/shots/vtc-diagram.svg", dark: "/shots/vtc-diagram-dark.svg", width: 1280, height: 1092, alt: { "pt-br": "Arquitetura: planeja, divide, roda e prova.", en: "Architecture: plan, split, run and prove.", es: "Arquitectura: planea, divide, corre y prueba." } },
+      { kind: "image", src: "/shots/vtc-banner.svg", dark: "/shots/vtc-banner-dark.svg", width: 1200, height: 540, alt: { "pt-br": "A capa do repositório.", en: "The repository cover.", es: "La portada del repositorio." } },
+      { kind: "chart", title: { "pt-br": "Um commit alterado, cache de build vazio", en: "One commit changed, empty build cache", es: "Un commit cambiado, caché de build vacío" }, bars: [{ label: "go test ./...", value: 65.1, display: "65.1 s" }, { label: "vtc run --affected", value: 27.9, display: "27.9 s", hot: true }], caption: { "pt-br": "Corpus gerado de 200 pacotes. Com cache quente ele não ganha.", en: "Generated corpus of 200 packages. With a warm cache it does not win.", es: "Corpus generado de 200 paquetes. Con caché caliente no gana." } },
+      { kind: "terminal", lang: "text", code: "$ vtc compare\nSAME  go-build\nSAME  go-vet\nSAME  go-test-race-count-1", caption: { "pt-br": "A prova: paralelo contra serial, passo por passo.", en: "The proof: parallel against serial, step by step.", es: "La prueba: paralelo contra serial, paso a paso." } },
+    ],
   },
   {
     id: "shinsoku", name: "shinsoku", parent: "vxc", rank: "main",
@@ -100,7 +114,10 @@ export const NODES: GraphNode[] = [
       en: ["Tasks in parallel, in waves, by dependency", "Compares the cache with the real run N times before trusting it", "Finds by itself the files each Go package reads", "Reads turbo.json, so you can try it without migrating"],
       es: ["Tareas en paralelo, en olas, según la dependencia", "Compara el caché con la ejecución real N veces antes de confiar", "Descubre solo los archivos que lee cada paquete Go", "Lee turbo.json, se puede probar sin migrar nada"],
     },
-    media: [{ kind: "terminal", lang: "sh", code: "shinsoku init\nshinsoku run --dry   # the waves, and what the cache would do\nshinsoku run\nshinsoku explain build", caption: { "pt-br": "O explain conta por que o cache não valeu.", en: "explain tells you why the cache did not count.", es: "explain te cuenta por qué no valió el caché." } }],
+    media: [
+      { kind: "image", src: "/shots/shinsoku-diagram.svg", dark: "/shots/shinsoku-diagram-dark.svg", width: 1280, height: 1092, alt: { "pt-br": "Arquitetura: a chave do cache sai do que a tarefa lê.", en: "Architecture: the cache key comes from what the task reads.", es: "Arquitectura: la clave del caché sale de lo que la tarea lee." } },
+      { kind: "terminal", lang: "sh", code: "shinsoku init\nshinsoku run --dry   # the waves, and what the cache would do\nshinsoku run\nshinsoku explain build", caption: { "pt-br": "O explain conta por que o cache não valeu.", en: "explain tells you why the cache did not count.", es: "explain te cuenta por qué no valió el caché." } },
+    ],
   },
   {
     id: "mitoshi", name: "mitoshi", parent: "versatile", rank: "main",
@@ -118,6 +135,7 @@ export const NODES: GraphNode[] = [
       es: ["Línea de tiempo de jobs, steps y shards", "Diagnóstico por reglas fijas, sin modelo en el medio", "Regresión de cada step contra su propio historial", "Salida en JSON, Markdown y MCP para agentes"],
     },
     media: [
+      { kind: "image", src: "/shots/mitoshi-site.webp", dark: "/shots/mitoshi-site-dark.webp", width: 1600, height: 1000, alt: { "pt-br": "O site do mitoshi, com um run ao vivo.", en: "The mitoshi site, with a live run.", es: "El sitio de mitoshi, con un run en vivo." } },
       { kind: "image", src: "/shots/mitoshi-insights.webp", width: 1080, height: 675, alt: { "pt-br": "mitoshi apontando shards desequilibrados em um run do vtc", en: "mitoshi pointing at unbalanced shards in a vtc run", es: "mitoshi señalando shards desbalanceados en un run de vtc" } },
       { kind: "image", src: "/shots/mitoshi-pipeline.webp", width: 1080, height: 675, alt: { "pt-br": "Linha do tempo dos jobs de um run no mitoshi", en: "Timeline of a run's jobs in mitoshi", es: "Línea de tiempo de los jobs de un run en mitoshi" } },
     ],
@@ -137,7 +155,11 @@ export const NODES: GraphNode[] = [
       en: ["One endpoint in front of MCP, REST and gRPC", "Each function set to off, on or ask", "Definitions pinned by hash: if one changes, it is held until you accept it", "A local console, a team server or embedded in your product"],
       es: ["Un solo endpoint delante de MCP, REST y gRPC", "Cada función en off, on o preguntar", "Definición fijada por hash: si cambia, queda detenida hasta que la aceptes", "Consola local, servidor del equipo o embebido en tu producto"],
     },
-    media: [{ kind: "terminal", lang: "sh", code: "mise run up\nclaude mcp add --transport http versatile http://127.0.0.1:7465/mcp", caption: { "pt-br": "Sobe local e liga no Claude Code.", en: "Start it locally and connect Claude Code.", es: "Levántalo local y conéctalo a Claude Code." } }],
+    media: [
+      { kind: "image", src: "/shots/connector-engine-diagram.svg", dark: "/shots/connector-engine-diagram-dark.svg", width: 1200, height: 712, alt: { "pt-br": "O caminho de uma chamada, da IA até a ferramenta.", en: "The path of one call, from the AI app to the tool.", es: "El camino de una llamada, de la IA a la herramienta." } },
+      { kind: "image", src: "/shots/connector-engine-banner.svg", dark: "/shots/connector-engine-banner-dark.svg", width: 1200, height: 540, alt: { "pt-br": "A capa do repositório.", en: "The repository cover.", es: "La portada del repositorio." } },
+      { kind: "terminal", lang: "sh", code: "mise run up\nclaude mcp add --transport http versatile http://127.0.0.1:7465/mcp", caption: { "pt-br": "Sobe local e liga no Claude Code.", en: "Start it locally and connect Claude Code.", es: "Levántalo local y conéctalo a Claude Code." } },
+    ],
   },
   {
     id: "live-platform", name: "live", parent: "versatile", rank: "side",
@@ -155,8 +177,9 @@ export const NODES: GraphNode[] = [
       es: ["Salas de hasta 10 personas, públicas o con código", "Pantalla con el sonido de la computadora, cámara y voz con reducción de ruido", "Chat, pizarra y mano levantada", "Un binario Go, sin base de datos"],
     },
     media: [
-      { kind: "image", src: "/shots/live-front.webp", width: 1080, height: 608, alt: { "pt-br": "Tela inicial do live com o formulário para entrar em uma sala", en: "live's front page with the form to enter a room", es: "Página inicial de live con el formulario para entrar a una sala" } },
-      { kind: "image", src: "/shots/live-rooms.webp", width: 1080, height: 608, alt: { "pt-br": "Lista de salas abertas no live", en: "Open rooms in live", es: "Salas abiertas en live" } },
+      { kind: "image", src: "/shots/live-call.webp", width: 1600, height: 894, alt: { "pt-br": "Uma chamada com quatro pessoas e o chat ao lado.", en: "A call with four people and the chat beside it.", es: "Una llamada con cuatro personas y el chat al lado." } },
+      { kind: "image", src: "/shots/live-front.webp", dark: "/shots/live-front-dark.webp", width: 1600, height: 1000, alt: { "pt-br": "A entrada: cria a sala ou cola um link.", en: "The front door: create a room or paste a link.", es: "La entrada: crea la sala o pega un link." } },
+      { kind: "image", src: "/shots/live-rooms.webp", width: 1600, height: 894, alt: { "pt-br": "As salas abertas, com o país e quantas pessoas tem.", en: "Open rooms, with the country and how many people are in.", es: "Las salas abiertas, con el país y cuántas personas hay." } },
     ],
   },
   {
@@ -174,7 +197,11 @@ export const NODES: GraphNode[] = [
       en: ["5-hour and weekly limits in the system tray", "API keys in the operating system's keychain", "Never stores, copies or refreshes an OAuth token", "Linux, macOS and Windows"],
       es: ["Límites de 5 horas y de la semana en la bandeja del sistema", "API keys en el llavero del sistema operativo", "Nunca guarda, copia ni renueva un token OAuth", "Linux, macOS y Windows"],
     },
-    media: [{ kind: "terminal", lang: "sh", code: "vvault add work       # official Claude Code sign-in\nvvault list           # accounts, limits and session state\nvvault open work      # new terminal on that account", caption: { "pt-br": "O mesmo pela linha de comando.", en: "The same from the command line.", es: "Lo mismo desde la terminal." } }],
+    media: [
+      { kind: "image", src: "/shots/agents-vault-diagram.svg", dark: "/shots/agents-vault-diagram-dark.svg", width: 1200, height: 500, alt: { "pt-br": "Como uma conta abre: a chave é lida só no fim.", en: "How an account opens: the key is read last.", es: "Cómo se abre una cuenta: la clave se lee al final." } },
+      { kind: "image", src: "/shots/agents-vault-banner.svg", dark: "/shots/agents-vault-banner-dark.svg", width: 1200, height: 540, alt: { "pt-br": "A capa do repositório.", en: "The repository cover.", es: "La portada del repositorio." } },
+      { kind: "terminal", lang: "sh", code: "vvault add work       # official Claude Code sign-in\nvvault list           # accounts, limits and session state\nvvault open work      # new terminal on that account", caption: { "pt-br": "O mesmo pela linha de comando.", en: "The same from the command line.", es: "Lo mismo desde la terminal." } },
+    ],
   },
   {
     id: "go-lint", name: "go-lint", parent: "versatile", rank: "side",
@@ -191,10 +218,15 @@ export const NODES: GraphNode[] = [
       en: ["golangci-lint config generated from one place", "Fails when a repository's file drifts", "Three tiers: on commit, on push and full", "Adds nothing to your go.mod"],
       es: ["Configuración de golangci-lint generada desde un solo lugar", "Falla cuando el archivo del repositorio se desvía", "Tres niveles: en el commit, en el push y completo", "No agrega nada a tu go.mod"],
     },
-    media: [{ kind: "terminal", lang: "sh", code: "vlint golangci          # writes the config\nvlint golangci -check   # fails on drift\nvlint ./...             # the seven analyzers", caption: { "pt-br": "Gera, confere, analisa.", en: "Generate, check, analyse.", es: "Genera, comprueba, analiza." } }],
+    media: [
+      { kind: "image", src: "/shots/go-lint-diagram.svg", dark: "/shots/go-lint-diagram-dark.svg", width: 1200, height: 538, alt: { "pt-br": "O gate: configuração, analyzers e linters.", en: "The gate: config, analyzers and linters.", es: "El gate: configuración, analyzers y linters." } },
+      { kind: "image", src: "/shots/go-lint-banner.svg", dark: "/shots/go-lint-banner-dark.svg", width: 1200, height: 540, alt: { "pt-br": "A capa do repositório.", en: "The repository cover.", es: "La portada del repositorio." } },
+      { kind: "terminal", lang: "sh", code: "vlint golangci          # writes the config\nvlint golangci -check   # fails on drift\nvlint ./...             # the seven analyzers", caption: { "pt-br": "Gera, confere, analisa.", en: "Generate, check, analyse.", es: "Genera, comprueba, analiza." } },
+    ],
   },
   {
     id: "hydra-ensemble", name: "hydra-ensemble", parent: "me", rank: "personal",
+    logo: { light: "/logos/hydra-ensemble.webp" },
     repo: gh("javabetatester/hydra-ensemble"), doc: "hydra-ensemble", stack: "TypeScript · Tauri",
     mini: { "pt-br": "Claude Code em paralelo", en: "Claude Code in parallel", es: "Claude Code en paralelo" },
     body: {
@@ -207,10 +239,13 @@ export const NODES: GraphNode[] = [
       en: ["One terminal, one worktree and one account per session", "State read straight from the terminal", "Token cost per session"],
       es: ["Una terminal, un worktree y una cuenta por sesión", "Estado leído directo de la terminal", "Costo en tokens por sesión"],
     },
-    media: [],
+    media: [
+      { kind: "image", src: "/shots/hydra-cover.webp", width: 1280, height: 800, alt: { "pt-br": "O polvo do Hydra: uma cabeça, vários braços.", en: "Hydra's octopus: one head, many arms.", es: "El pulpo de Hydra: una cabeza, varios brazos." } },
+    ],
   },
   {
     id: "omarchy-omakase", name: "omarchy-omakase", parent: "me", rank: "personal",
+    logo: { light: "/logos/omarchy-omakase.png" },
     repo: gh("javabetatester/omarchy-omakase"), doc: "omarchy-omakase", stack: "Shell · QML",
     mini: { "pt-br": "meu Linux do dia a dia", en: "my daily Linux", es: "mi Linux de cada día" },
     body: {
@@ -223,7 +258,9 @@ export const NODES: GraphNode[] = [
       en: ["One script applies everything", "Its own Quickshell bar", "Neovim and Hyprland config"],
       es: ["Un script aplica todo", "Barra propia en Quickshell", "Config de Neovim y Hyprland"],
     },
-    media: [],
+    media: [
+      { kind: "image", src: "/shots/omarchy-desktop.webp", width: 1600, height: 900, alt: { "pt-br": "O meu desktop de hoje, barra e painéis em Quickshell.", en: "My desktop today, bar and panels in Quickshell.", es: "Mi escritorio de hoy, barra y paneles en Quickshell." } },
+    ],
   },
 ];
 

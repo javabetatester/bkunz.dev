@@ -42,7 +42,7 @@ export function CodeBlock({ code, lang, caption }: Omit<Extract<Block, { kind: "
   );
 }
 
-function Chart({ title, bars, caption }: Extract<Block, { kind: "chart" }>) {
+export function Chart({ title, bars, caption }: Extract<Block, { kind: "chart" }>) {
   const figure = useRef<HTMLElement>(null);
   const max = Math.max(...bars.map(bar => bar.value), 0) || 1;
 

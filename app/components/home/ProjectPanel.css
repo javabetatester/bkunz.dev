@@ -1,14 +1,13 @@
 html:has(.project-panel[open]),body:has(.project-panel[open]) {overflow:hidden}
 .project-panel {
-  width:min(860px,100vw - 2rem);
+  width:min(1080px,100vw - 2rem);
   max-width:none;
   max-height:88dvh;
-  overflow:auto;
-  overscroll-behavior:contain;
+  overflow:hidden;
   margin:auto;
   padding:0;
   border:1px solid var(--color-line);
-  border-radius:20px;
+  border-radius:44px 44px 44px 10px;
   background:var(--color-canvas);
   color:var(--color-fg);
   box-shadow:0 16px 64px rgb(0 0 0 / .14);
@@ -21,26 +20,45 @@ html:has(.project-panel[open]),body:has(.project-panel[open]) {overflow:hidden}
 @keyframes open-project {
   from {opacity:0;transform:scale(.96)}
 }
-.panel-content {display:grid;grid-template-columns:minmax(0,1fr);gap:1.75rem;padding:clamp(1.25rem,5vw,3rem);font-size:.9375rem}
-.panel-content > header {display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
-.panel-content h2 {display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;min-width:0;margin:0}
-.panel-content .project-logo:not(:empty) {height:56px}
-.panel-content .project-logo[data-wide] {height:40px}
-.panel-content > header button {display:grid;place-items:center;border-radius:50%}
-.panel-content > header button:hover {background:var(--color-raised)}
-.panel-content > p {font-size:1.15rem;color:var(--color-fg);line-height:1.6}
-.panel-content h3 {font:500 .875rem/1.5 var(--font-sans);letter-spacing:0;color:var(--color-muted);margin-bottom:.875rem}
-.panel-content ul {display:grid;gap:1rem 2rem;list-style:disc;padding-left:1rem}
-.panel-content li::marker {color:var(--color-muted)}
-.panel-media {display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
-.panel-media img {border:1px solid var(--color-line);border-radius:12px;width:100%;height:auto}
-.panel-media > :is(:only-child,figure) {grid-column:1/-1}
-.panel-related,.panel-content > nav {display:flex;flex-wrap:wrap;gap:.5rem}
-.panel-related button {font-size:.8125rem;line-height:1.5;padding:.5rem .875rem;text-align:left;border-radius:12px;border:1px solid var(--color-line-strong)}
+.project-panel:focus,.project-panel:focus-visible {outline:none}
+.panel-shell {display:flex;flex-direction:column;max-height:inherit;font-size:.9375rem;--pad:clamp(1.25rem,3.4vw,2.5rem)}
+.panel-shell > header {display:flex;align-items:center;gap:1rem;padding:calc(var(--pad)*.75) var(--pad)}
+.panel-shell h2 {display:flex;align-items:center;gap:.875rem;min-width:0;margin:0 auto 0 0;font-size:clamp(1.35rem,3vw,1.9rem)}
+.panel-shell > header .project-logo {--logo-size:44px;border-radius:24%}
+.panel-shell > header .project-logo[data-wide] {--logo-size:34px;border-radius:0}
+.panel-stack {font-size:.8125rem;color:var(--color-muted);text-align:right}
+.panel-shell > header button {display:grid;place-items:center;flex:none;border-radius:50%}
+.panel-shell > header button:hover {background:var(--color-raised)}
+.panel-scroll {display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.25rem var(--pad) var(--pad)}
+.panel-scroll > * {min-width:0}
+.panel-intro {display:grid;gap:1.75rem}
+.panel-text > p {font-size:1.0625rem;line-height:1.6;color:var(--color-fg);margin-bottom:1.5rem}
+.panel-scroll h3 {font:500 .875rem/1.5 var(--font-sans);letter-spacing:0;color:var(--color-muted);margin-bottom:.75rem}
+.panel-text ul {display:grid;gap:.75rem;list-style:none;padding:0}
+.panel-text li {position:relative;padding-left:1.25rem;line-height:1.5}
+.panel-text li::before {content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:4px 4px 4px 1px;background:var(--color-bubble);box-shadow:0 0 0 1px color-mix(in srgb,var(--color-fg) 35%,transparent)}
+.panel-gallery {min-width:0;margin:0}
+.panel-shot {display:block;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--color-line);border-radius:20px 20px 20px 6px;background:var(--color-raised)}
+.panel-shot img {width:100%;height:100%;object-fit:contain}
+.panel-gallery figcaption {margin-top:.625rem;font-size:.8125rem;line-height:1.5;color:var(--color-muted)}
+.panel-thumbs {display:flex;gap:.5rem;margin-top:.75rem}
+.panel-thumbs button {width:84px;height:54px;padding:0;overflow:hidden;border:1px solid var(--color-line-strong);border-radius:10px 10px 10px 3px;background:var(--color-raised);opacity:.65;transition:opacity .2s}
+.panel-thumbs button:is(:hover,[aria-pressed=true]) {opacity:1}
+.panel-thumbs button[aria-pressed=true] {border-color:var(--color-fg)}
+.panel-thumbs img {width:100%;height:100%;object-fit:cover;object-position:top}
+.panel-proofs {display:grid;grid-template-columns:minmax(0,1fr);gap:1.75rem;align-items:center}
+.panel-related {display:flex;flex-wrap:wrap;gap:.5rem}
+.panel-related button {display:flex;align-items:center;gap:.625rem;font-size:.8125rem;line-height:1.4;padding:.5rem .875rem;text-align:left;border-radius:18px 18px 18px 5px;border:1px solid var(--color-line-strong)}
 .panel-related button:hover {text-decoration:none;border-color:var(--color-fg)}
-.panel-content > nav {border-top:1px solid var(--color-line);padding-top:1rem;gap:0 1.5rem}
-.panel-content > nav a {display:flex;align-items:center;font-size:.875rem;text-decoration:underline;text-decoration-color:var(--color-line-strong);text-underline-offset:.3em}
-.panel-content > nav a:hover {text-decoration-color:currentColor}
-@media (width >= 40rem) {
-  .panel-content ul,.panel-media {grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel-related .project-logo {--logo-size:22px;border-radius:24%;background:none}
+.panel-related .project-logo[data-wide] {--logo-size:12px}
+.panel-shell > nav {display:flex;flex-wrap:wrap;gap:0 1.5rem;padding:.5rem var(--pad);border-top:1px solid var(--color-line)}
+.panel-shell > nav a {display:flex;align-items:center;font-size:.875rem;text-decoration:underline;text-decoration-color:var(--color-line-strong);text-underline-offset:.3em}
+.panel-shell > nav a:hover {text-decoration-color:currentColor}
+@media (width < 40rem) {
+  .panel-stack {display:none}
+}
+@media (width >= 56rem) {
+  .panel-intro {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:2.25rem}
+  .panel-proofs:has(> :nth-child(2)) {grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem}
 }
