@@ -133,9 +133,9 @@ export const ptBr: Post = {
       id: "problem",
       title: "O problema que ninguém percebe",
       blocks: [
-        { kind: "p", text: "Tua suíte tá lenta, aí tu divide em quatro máquinas na mão. No dia fica equilibrado. Dois meses depois um shard demora três vezes mais que os outros, e tu tá pagando quatro máquinas pra esperar uma." },
-        { kind: "p", text: "Tem uma versão pior. Alguém cria um pacote e esquece de botar num shard. Fica tudo verde, porque teste que não roda não falha." },
-        { kind: "p", text: "O vtc cuida dos dois." },
+        { kind: "p", text: "A sua suíte está lenta, e você a divide manualmente em quatro máquinas. No dia, fica equilibrado. Dois meses depois, um shard demora três vezes mais que os outros, e você paga quatro máquinas para esperar por uma." },
+        { kind: "p", text: "Existe uma versão pior. Alguém cria um pacote e esquece de incluí-lo em um shard. Tudo continua verde, porque um teste que não roda não falha." },
+        { kind: "p", text: "O vtc resolve os dois casos." },
       ],
     },
     {
@@ -143,20 +143,20 @@ export const ptBr: Post = {
       title: "Como funciona",
       blocks: [
         { kind: "steps", items: [
-          { title: "Corta", text: "Usa o tempo registrado das execuções anteriores pra montar shards que terminam juntos, pro go test e pro Playwright. Jest e Vitest têm comando próprio." },
-          { title: "Confere", text: "No fim ele lista os pacotes e os testes de novo. Se algum não rodou em shard nenhum, ou rodou em dois, o step falha." },
-          { title: "Compara", text: "O `vtc compare` bota a execução paralela do lado da serial: mesma árvore, mesmo comando, mesmos testes, mesmos resultados. SAME ou DIFF." },
+          { title: "Corta", text: "Usa o tempo registrado das execuções anteriores para montar shards que terminam juntos, tanto para o go test quanto para o Playwright. Jest e Vitest têm um comando próprio." },
+          { title: "Confere", text: "No fim ele lista os pacotes e os testes de novo. Se algum não rodou em nenhum shard, ou rodou em dois, o step falha." },
+          { title: "Compara", text: "O `vtc compare` coloca a execução paralela ao lado da serial: mesma árvore, mesmo comando, mesmos testes, mesmos resultados. SAME ou DIFF." },
         ] },
         { kind: "code", lang: "sh", code: commands },
-        { kind: "code", lang: "text", code: output, caption: "O que tu quer ver no final." },
+        { kind: "code", lang: "text", code: output, caption: "O que você quer ver no final." },
       ],
     },
     {
       id: "trust",
       title: "Rodar menos sem mentir",
       blocks: [
-        { kind: "p", text: "Rodar só o que a mudança toca é onde tá o ganho grande, e também onde é mais fácil se enganar. Então a seleção não começa confiável. Ela roda na sombra da execução completa, várias vezes, e só ganha o direito de cortar alguma coisa depois de bater o suficiente em sequência." },
-        { kind: "p", text: "Quando não consegue provar que é seguro, ele roda tudo e te diz o motivo." },
+        { kind: "p", text: "Rodar só o que a mudança alcança é onde está o maior ganho, e também onde é mais fácil se enganar. Por isso a seleção não começa confiável. Ela roda à sombra da execução completa, várias vezes, e só ganha o direito de cortar algo depois de acertar o suficiente em sequência." },
+        { kind: "p", text: "Quando não consegue provar que é seguro, ele roda tudo e informa o motivo." },
       ],
     },
     {
@@ -164,18 +164,18 @@ export const ptBr: Post = {
       title: "Onde ganha e onde não ganha",
       blocks: [
         { kind: "table", head: ["Cenário", "vtc run --affected", "go test ./..."], rows: [
-          ["Um commit mudado, cache de build vazio", "27,9 s", "65,1 s"],
-          ["Um commit mudado, cache de build restaurado", "3,74 s", "3,66 s"],
+          ["Um commit alterado, cache de build vazio", "27,9 s", "65,1 s"],
+          ["Um commit alterado, cache de build restaurado", "3,74 s", "3,66 s"],
         ] },
-        { kind: "p", text: "Isso é um corpus gerado de 200 pacotes, 5 repetições, num runner de 4 CPUs do GitHub. Com cache frio leva menos da metade do tempo. Com cache quente não ganha, e ainda usou um pouco mais de memória: 392 MB contra 364 MB." },
-        { kind: "p", text: "Prefiro botar a linha em que ele perde na mesma tabela. Se eu escondesse, tu ia descobrir no teu CI." },
+        { kind: "p", text: "Os dados são de um corpus gerado de 200 pacotes, 5 repetições, em um runner de 4 CPUs do GitHub. Com cache frio, o vtc leva menos da metade do tempo. Com cache quente, não ganha e ainda usa um pouco mais de memória: 392 MB contra 364 MB." },
+        { kind: "p", text: "Prefiro mostrar na mesma tabela a linha em que ele perde. Se eu a escondesse, você descobriria no seu CI." },
       ],
     },
     {
       id: "status",
-      title: "Em que pé tá",
+      title: "Situação atual",
       blocks: [
-        { kind: "p", text: "É novo. Nenhum projeto grande rodou ele em paralelo ainda, e não tem release com binário. Tá aberto, é MIT, e se tu tem uma suíte lenta e quer tentar quebrar ele, é exatamente disso que eu preciso." },
+        { kind: "p", text: "O projeto é novo. Nenhum projeto grande o rodou em paralelo ainda, e não há release com binário. O código é aberto, com licença MIT. Se você tem uma suíte lenta e quer tentar quebrá-lo, é exatamente disso que eu preciso." },
         { kind: "p", text: "[github.com/versatile-sh/vtc](https://github.com/versatile-sh/vtc)" },
       ],
     },

@@ -70,7 +70,7 @@ export const PAGES_COPY: Record<Lang, PagesCopy> = {
     },
   },
   "pt-br": {
-    work: { h1: "Trajetória", lede: "Dez anos em sistema que não pode parar. Hoje eu boto isso em ferramenta pra dev.", more: "Mais detalhes" },
+    work: { h1: "Trajetória", lede: "Dez anos em sistemas que não podem parar. Hoje levo essa experiência para ferramentas de desenvolvimento.", more: "Mais detalhes" },
     projects: {
       h1: "Projetos",
       lede: "Cada projeto abre sua própria doc técnica: como subir, como funciona em alto e baixo nível, as decisões por trás e os arquivos que importam.",

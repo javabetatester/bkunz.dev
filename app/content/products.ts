@@ -24,9 +24,9 @@ export const PRODUCTS: Product[] = [
     post: "vxc-v0-5-0",
     lang: "Go",
     command: "vxc lint",
-    tagline: { "pt-br": "Lint e format pra Go", en: "Lint and format for Go", es: "Lint y format para Go" },
+    tagline: { "pt-br": "Lint e formatação para Go", en: "Lint and format for Go", es: "Lint y format para Go" },
     body: {
-      "pt-br": "Lê o teu .golangci.yml do jeito que tá, acha a mesma coisa que o golangci-lint e termina antes.",
+      "pt-br": "Lê o seu .golangci.yml como ele está, encontra o mesmo que o golangci-lint e termina antes.",
       en: "Reads your .golangci.yml as it is, finds what golangci-lint finds, and finishes first.",
       es: "Lee tu .golangci.yml tal como está, encuentra lo mismo que golangci-lint y termina antes.",
     },
@@ -49,14 +49,14 @@ export const PRODUCTS: Product[] = [
     command: "vtc run --affected",
     tagline: { "pt-br": "Coordenador de testes", en: "Test coordinator", es: "Coordinador de tests" },
     body: {
-      "pt-br": "Corta a suíte em shards que terminam juntos e confere que nenhum teste sumiu no caminho.",
+      "pt-br": "Divide a suíte em shards que terminam juntos e confere se nenhum teste se perdeu no caminho.",
       en: "Cuts the suite into shards that finish together and checks that no test got lost on the way.",
       es: "Corta la suite en shards que terminan juntos y comprueba que ningún test se perdió en el camino.",
     },
     fact: {
       value: { "pt-br": "27,9 s", en: "27.9 s", es: "27,9 s" },
       label: {
-        "pt-br": "contra 65,1 s do go test, com um commit mudado e cache vazio, num corpus gerado de 200 pacotes",
+        "pt-br": "contra 65,1 s do go test, com um commit alterado e cache vazio, em um corpus gerado de 200 pacotes",
         en: "against 65.1 s for go test, with one commit changed and an empty cache, on a generated corpus of 200 packages",
         es: "contra 65,1 s de go test, con un commit cambiado y caché vacío, en un corpus generado de 200 paquetes",
       },
@@ -70,9 +70,9 @@ export const PRODUCTS: Product[] = [
     post: "shinsoku-a-cache-that-earns-trust",
     lang: "Go",
     command: "shinsoku run",
-    tagline: { "pt-br": "Task runner", en: "Task runner", es: "Task runner" },
+    tagline: { "pt-br": "Executor de tarefas", en: "Task runner", es: "Task runner" },
     body: {
-      "pt-br": "Roda as tarefas do repositório em paralelo e só usa o cache depois que ele bateu com a execução de verdade.",
+      "pt-br": "Roda as tarefas do repositório em paralelo e só usa o cache depois que ele coincide com a execução real.",
       en: "Runs the repository's tasks in parallel and uses the cache only after it has agreed with a real run.",
       es: "Corre las tareas del repositorio en paralelo y usa el caché solo después de que coincidió con una ejecución real.",
     },
@@ -96,14 +96,14 @@ export const PRODUCTS: Product[] = [
     command: "mitoshi serve --open",
     tagline: { "pt-br": "Raio-x do GitHub Actions", en: "X-ray for GitHub Actions", es: "Radiografía de GitHub Actions" },
     body: {
-      "pt-br": "Mostra cada run ao vivo: qual step tá comendo tempo, CPU e memória, e o que dá pra arrumar.",
+      "pt-br": "Mostra cada run ao vivo: qual step consome tempo, CPU e memória, e o que é possível corrigir.",
       en: "Shows every run live: which step is eating time, CPU and memory, and what you can fix.",
       es: "Muestra cada run en vivo: qué step se come el tiempo, la CPU y la memoria, y qué se puede arreglar.",
     },
     fact: {
       value: { "pt-br": "2,70x", en: "2.70x", es: "2,70x" },
       label: {
-        "pt-br": "foi quanto o pior shard passou da média do grupo num run público de 28 jobs",
+        "pt-br": "foi quanto o pior shard passou da média do grupo em um run público de 28 jobs",
         en: "is how far the worst shard ran past its group's mean in a public run of 28 jobs",
         es: "fue cuánto superó el peor shard la media de su grupo en un run público de 28 jobs",
       },

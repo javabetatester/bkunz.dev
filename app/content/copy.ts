@@ -14,13 +14,11 @@ export type FocusItem = { id: "devx" | "tooling" | "platform" | "ai"; title: str
 export type Copy = {
   meta: { title: string; description: string };
   nav: Record<Tab, string>;
-  hero: { name: string; line: [string, string, string]; roles: string[]; lead: string; wave: string };
-  products: { title: string; lead: string; read: string; code: string; site: string };
+  hero: { name: string; line: [string, string, string]; roles: string[]; lead: string; graph: string };
+  products: { title: string; read: string; code: string; site: string };
   focus: { title: string; items: FocusItem[] };
   background: { title: string; body: string };
   recent: { title: string; all: string };
-  track: { title: string; all: string };
-  elsewhere: { title: string; lead: string };
   theme: { label: string; light: string; dark: string };
   notFound: { title: string; body: string; back: string };
   footer: string;
@@ -35,37 +33,34 @@ const ptBr: Copy = {
   nav: { whoami: "Início", work: "Trajetória", projects: "Projetos", posts: "Textos" },
   hero: {
     name: "Bernardo Kunz",
-    line: ["Ferramenta boa é a que tu nem percebe que ", "rodou", "."],
+    line: ["Ferramenta boa é aquela que você nem percebe que ", "rodou", "."],
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
-    lead: "Eu faço ferramenta pra dev: linter, testes, task runner e raio-x de CI. Tudo medido contra quem já existe, porque rápido sem prova é só opinião.",
-    wave: "“bkunz” em SPI, modo 0, MSB primeiro. Na mão, um bit por vez.",
+    lead: "Ferramentas para desenvolvedores, medidas contra o que já existe.",
+    graph: "Grafo de um pipeline: o commit passa por lint e build, os testes se dividem em três shards e tudo converge no merge. O caminho crítico está em destaque.",
   },
   products: {
-    title: "O que eu tô construindo",
-    lead: "Quatro ferramentas, um problema só: o tempo que tu perde esperando a máquina te responder.",
+    title: "Projetos recentes",
     read: "Ler o texto",
     code: "Código",
     site: "Site",
   },
   focus: {
-    title: "Onde eu foco",
+    title: "Onde concentro meu trabalho",
     items: [
-      { id: "devx", title: "DevX", body: "Check lento é check que a galera pula. Eu corto a espera entre salvar o arquivo e saber se deu boa." },
-      { id: "tooling", title: "Tooling", body: "Linter, formatter, runner. O resultado tem que bater com o da ferramenta que tu já usa, em menos tempo." },
-      { id: "platform", title: "Platform", body: "CI, cache, shard, runner. Pipeline que mostra o que tá fazendo e onde o tempo tá indo." },
-      { id: "ai", title: "AI Engineering", body: "Agente com ferramenta, permissão e eval. Prompt novo só entra se ganhar do antigo nos mesmos casos." },
+      { id: "devx", title: "DevX", body: "Uma verificação lenta é uma verificação que as pessoas pulam. Eu reduzo a espera entre salvar o arquivo e saber se está tudo certo." },
+      { id: "tooling", title: "Tooling", body: "Linter, formatter, runner. O resultado precisa ser igual ao da ferramenta que você já usa, em menos tempo." },
+      { id: "platform", title: "Platform", body: "CI, cache, shards e runners. Pipelines que mostram o que estão fazendo e para onde vai o tempo." },
+      { id: "ai", title: "AI Engineering", body: "Agentes com ferramentas, permissões e avaliações. Um prompt novo só entra se superar o antigo nos mesmos casos." },
     ],
   },
   background: {
-    title: "De onde vem isso",
-    body: "Desde 2016 eu trabalho perto do limite: rede de jogo com 40k+ jogadores simultâneos e p99 abaixo de 50 ms, anti-cheat dentro do pipeline de rede, engenharia reversa, cobrança em Kafka. Sistema distribuído e segurança me ensinaram a desconfiar de tudo que eu não medi.",
+    title: "De onde vem essa experiência",
+    body: "Desde 2016 trabalho perto do limite: uma rede de jogos com mais de 40 mil jogadores simultâneos e p99 abaixo de 50 ms, anti-cheat dentro do pipeline de rede, engenharia reversa, cobrança em Kafka. Sistemas distribuídos e segurança me ensinaram a desconfiar de tudo o que não medi.",
   },
   recent: { title: "Textos", all: "Todos os textos" },
-  track: { title: "Trajetória", all: "Trajetória completa" },
-  elsewhere: { title: "Em outros lugares", lead: "Código, conversa e o que ainda tá no forno." },
   theme: { label: "Tema", light: "Claro", dark: "Escuro" },
-  notFound: { title: "NACK", body: "O nono clock passou e ninguém puxou a linha pra baixo. Essa página não existe.", back: "Voltar pro início" },
-  footer: "Estático, pré-renderizado, servido do edge.",
+  notFound: { title: "Nó sem arestas", body: "Nenhum caminho chega até aqui. Esta página não existe.", back: "Voltar ao início" },
+  footer: "Estático, pré-renderizado, servido pela borda da rede.",
 };
 
 const en: Copy = {
@@ -79,12 +74,11 @@ const en: Copy = {
     name: "Bernardo Kunz",
     line: ["A good tool is one you never notice ", "running", "."],
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
-    lead: "I build tools for developers: a linter, a test coordinator, a task runner and an x-ray for CI. All measured against what already exists, because fast without proof is just an opinion.",
-    wave: "“bkunz” over SPI, mode 0, MSB first. By hand, one bit at a time.",
+    lead: "Tools for developers, measured against what already exists.",
+    graph: "A pipeline graph: the commit goes through lint and build, tests split into three shards and everything converges on the merge. The critical path is highlighted.",
   },
   products: {
-    title: "What I'm building",
-    lead: "Four tools, one problem: the time you lose waiting for the machine to answer.",
+    title: "Recent projects",
     read: "Read the post",
     code: "Code",
     site: "Site",
@@ -103,10 +97,8 @@ const en: Copy = {
     body: "Since 2016 I've worked close to the limit: a game network with 40k+ concurrent players and p99 under 50 ms, anti-cheat inside the network pipeline, reverse engineering, billing on Kafka. Distributed systems and security taught me to distrust anything I haven't measured.",
   },
   recent: { title: "Writing", all: "All posts" },
-  track: { title: "Work", all: "Full history" },
-  elsewhere: { title: "Elsewhere", lead: "Code, conversation and whatever is still in the oven." },
   theme: { label: "Theme", light: "Light", dark: "Dark" },
-  notFound: { title: "NACK", body: "The ninth clock went by and nobody pulled the line low. This page doesn't exist.", back: "Back to the start" },
+  notFound: { title: "Node without edges", body: "No path leads here. This page doesn't exist.", back: "Back to the start" },
   footer: "Static, prerendered, served from the edge.",
 };
 
@@ -121,12 +113,11 @@ const es: Copy = {
     name: "Bernardo Kunz",
     line: ["Una buena herramienta es la que ni notas que ", "corrió", "."],
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
-    lead: "Hago herramientas para devs: linter, tests, task runner y radiografía de CI. Todo medido contra lo que ya existe, porque rápido sin prueba es solo opinión.",
-    wave: "“bkunz” en SPI, modo 0, MSB primero. A mano, un bit a la vez.",
+    lead: "Herramientas para desarrolladores, medidas contra lo que ya existe.",
+    graph: "Grafo de un pipeline: el commit pasa por lint y build, los tests se dividen en tres shards y todo converge en el merge. El camino crítico está destacado.",
   },
   products: {
-    title: "Lo que estoy construyendo",
-    lead: "Cuatro herramientas, un solo problema: el tiempo que pierdes esperando a que la máquina te responda.",
+    title: "Proyectos recientes",
     read: "Leer el texto",
     code: "Código",
     site: "Sitio",
@@ -145,10 +136,8 @@ const es: Copy = {
     body: "Desde 2016 trabajo cerca del límite: una red de juegos con más de 40k jugadores simultáneos y p99 por debajo de 50 ms, anti-cheat dentro del pipeline de red, ingeniería inversa, cobros sobre Kafka. Los sistemas distribuidos y la seguridad me enseñaron a desconfiar de todo lo que no medí.",
   },
   recent: { title: "Textos", all: "Todos los textos" },
-  track: { title: "Trayectoria", all: "Trayectoria completa" },
-  elsewhere: { title: "En otros lugares", lead: "Código, conversación y lo que todavía está en el horno." },
   theme: { label: "Tema", light: "Claro", dark: "Oscuro" },
-  notFound: { title: "NACK", body: "Pasó el noveno clock y nadie bajó la línea. Esta página no existe.", back: "Volver al inicio" },
+  notFound: { title: "Nodo sin aristas", body: "Ningún camino llega hasta aquí. Esta página no existe.", back: "Volver al inicio" },
   footer: "Estático, prerenderizado, servido desde el edge.",
 };
 
