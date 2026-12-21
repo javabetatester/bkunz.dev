@@ -4,6 +4,7 @@ import { IconArrowUpRight, IconCornerDownLeft, IconFileText, IconFolder, IconLan
 import { LINKS, TABS } from "~/content/copy";
 import { pagePath, postPath, projectPath } from "~/content/pages";
 import { POSTS } from "~/content/posts";
+import { PRODUCTS } from "~/content/products";
 import { PROJECTS } from "~/content/projects";
 import { usePage } from "~/content/useCopy";
 
@@ -15,6 +16,7 @@ function useItems(): Item[] {
   return useMemo(
     () => [
       ...TABS.map((t) => ({ id: `page-${t}`, group: "pages", label: copy.nav[t], href: pagePath(lang, t), icon: IconLayoutDashboard })),
+      ...PRODUCTS.map((p) => ({ id: `product-${p.slug}`, group: "projects", label: p.name, hint: p.tagline[lang], href: postPath(lang, p.post), icon: IconFolder })),
       ...PROJECTS.map((p) => ({ id: `project-${p.slug}`, group: "projects", label: p.name, hint: p.lang, href: projectPath(lang, p.slug), icon: IconFolder })),
       ...POSTS[lang].map((p) => ({ id: `post-${p.slug}`, group: "posts", label: p.title, hint: `${p.category} · ${p.date}`, href: postPath(lang, p.slug), icon: IconFileText })),
       ...LINKS.map((l) => ({ id: `link-${l.id}`, group: "elsewhere", label: l.label, href: l.href, external: true, icon: IconArrowUpRight })),
@@ -132,7 +134,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             aria-label="Search"
             aria-controls="palette-results"
             aria-activedescendant={results[index] ? `palette-${results[index].id}` : undefined}
-            className="h-12 min-w-0 flex-1 bg-transparent text-body text-fg placeholder:text-faint"
+            className="h-12 min-w-0 flex-1 bg-transparent outline-none text-body text-fg placeholder:text-faint"
           />
           <kbd className="border border-line-strong px-1.5 py-0.5 text-meta text-muted">esc</kbd>
         </div>
