@@ -1,6 +1,6 @@
 import type { Post } from "./types";
 
-const base = { slug: "vxc-v0-6-0", category: "releases", date: "2026-12-21", published: "2026-12-21", tags: ["vxc", "Go", "golangci-lint", "vxtest", "release"] } as const;
+const base = { slug: "vxc-v0-6-0", draft: true, category: "releases", date: "2026-12-21", published: "2026-12-21", tags: ["vxc", "Go", "golangci-lint", "vxtest", "release"] } as const;
 
 const agent = `vxc agent install -dry-run   # shows what it would write
 vxc agent install

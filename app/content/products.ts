@@ -21,7 +21,7 @@ export const PRODUCTS: Product[] = [
     name: "vxc",
     href: "https://github.com/versatile-sh/vxc",
     site: "https://vxc.versatile.sh",
-    post: "vxc-v0-6-0",
+    post: "vxc-v0-5-0",
     lang: "Go",
     command: "vxc lint",
     tagline: { "pt-br": "Lint e formatação para Go", en: "Lint and format for Go", es: "Lint y format para Go" },

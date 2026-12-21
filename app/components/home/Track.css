@@ -31,12 +31,15 @@
   .role-card:not([data-open]) {display:none}
 }
 @media (width >= 56rem) {
-  .track {width:min(1040px,100% - 2.5rem)}
+  .track {width:min(1320px,100% - 4rem)}
   .track-grid {grid-template-columns:minmax(0,.7fr) minmax(0,1fr);grid-template-rows:repeat(6,auto) 1fr;column-gap:3rem}
   .track .role {grid-column:1;grid-template-columns:7.5rem 1fr;padding-block:1.15rem;color:var(--color-muted);transition:color .2s}
   .track .role[data-shown] {color:var(--color-fg);font-weight:500}
+  .track .role > span:nth-child(2) {justify-self:start;padding:.1em .6em .15em;margin-left:-.6em;border-radius:.9em .9em .9em .25em;transition:background .2s}
+  .track .role[data-shown] > span:nth-child(2) {background:var(--color-bubble);color:var(--color-on-bubble)}
+  .track .role:hover {text-decoration:none}
   .track .role-title {display:none}
-  .role-card {grid-column:2;grid-row:1/-1;margin:0;padding:2rem;border-radius:36px 36px 36px 10px}
+  .role-card {grid-column:2;grid-row:1/-1;align-self:start;margin:0;padding:2rem;border-radius:36px 36px 36px 10px}
   .role-card:not([data-shown]) {visibility:hidden;animation:none}
 }
 @media (prefers-reduced-motion:reduce) {
