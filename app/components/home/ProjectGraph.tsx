@@ -184,6 +184,10 @@ function connectGraph(stage: HTMLElement) {
   function step(dt: number) {
     nodes.forEach((node, i) => {
       if (node === drag?.node) return;
+      if (node === (hovered ?? focused) && Math.hypot(node.x - node.hx, node.y - node.hy) < 12) {
+        node.vx = node.vy = 0;
+        return;
+      }
       if (time < node.delay) {
         node.x = parent.x;
         node.y = parent.y;
@@ -212,6 +216,7 @@ function connectGraph(stage: HTMLElement) {
       }
     });
     for (const node of nodes) {
+      if (node === (hovered ?? focused) && Math.hypot(node.x - node.hx, node.y - node.hy) < 12) node.vx = node.vy = 0;
       node.x += node.vx * dt;
       node.y += node.vy * dt;
     }
