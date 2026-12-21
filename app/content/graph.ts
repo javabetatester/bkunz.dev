@@ -207,11 +207,11 @@ export const NODES: GraphNode[] = [
     id: "go-lint", name: "go-lint", parent: "versatile", rank: "side",
     logo: { light: "/logos/go-lint.svg" },
     repo: gh("versatile-sh/go-lint"), doc: "go-lint", stack: "Go",
-    mini: { "pt-br": "um lint para todo repo", en: "one lint for every repo", es: "un lint para cada repo" },
+    mini: { "pt-br": "o nosso flavor de lint", en: "our flavor of Go lint", es: "nuestro flavor de lint" },
     body: {
-      "pt-br": "Um kit de lint para todo repositório Go. Ele gera a configuração, avisa quando um repositório sai da linha e traz sete analyzers para o que os linters comuns não enxergam.",
-      en: "One lint kit for every Go repository. It generates the config, tells you when a repository drifts, and brings seven analyzers for what stock linters cannot see.",
-      es: "Un kit de lint para cada repositorio Go. Genera la configuración, avisa cuando un repositorio se desvía y trae siete analyzers para lo que los linters comunes no ven.",
+      "pt-br": "O nosso flavor de lint para Go. Não é um linter novo, é o golangci-lint configurado do nosso jeito, mais sete regras nossas para o que os linters comuns não enxergam.",
+      en: "Our flavor of Go lint. Not a new linter: it is golangci-lint set up our way, plus seven rules of our own for what stock linters cannot see.",
+      es: "Nuestro flavor de lint para Go. No es un linter nuevo, es golangci-lint configurado a nuestra manera, más siete reglas propias para lo que los linters comunes no ven.",
     },
     has: {
       "pt-br": ["Configuração do golangci-lint gerada de um lugar só", "Falha quando o arquivo do repositório diverge", "Três níveis: no commit, no push e completo", "Nada entra no teu go.mod"],
