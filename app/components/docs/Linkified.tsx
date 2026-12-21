@@ -11,7 +11,7 @@ export function Linkified({ text }: { text: string }) {
     parts.push(text.slice(last, m.index));
     parts.push(
       code ? (
-        <code key={m.index} className="font-mono text-[0.9em] text-fg">{code}</code>
+        <code key={m.index} className="code-mark">{code}</code>
       ) : (
         <a key={m.index} href={href ?? url ?? "https://versatile.sh"} className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent">
           {label ?? raw}
