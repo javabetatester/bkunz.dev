@@ -1,4 +1,4 @@
-import { Fragment, useState, type MouseEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { Link } from "react-router";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { EXPERIENCE } from "~/content/experience";
@@ -8,18 +8,36 @@ import { usePage } from "~/content/useCopy";
 import { YearActivity, hasYear } from "./Activity";
 import "./Track.css";
 
-/** The career list: hovering a role shows its summary beside the list; a tap opens it under the role on a phone. */
+const DWELL = 160;
+
+/** The career list: resting on a role shows its summary beside the list and a click pins it.
+ * On a phone a tap opens it under the role. */
 export function Track() {
   const { lang, copy: { track } } = usePage();
   const [open, setOpen] = useState<string>();
+  const [pinned, setPinned] = useState(false);
+  const timer = useRef<number>(undefined);
   const roles = EXPERIENCE[lang];
   const shown = open ?? roles[0]?.id;
   const work = pagePath(lang, "work");
 
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  function rest(event: PointerEvent, id: string) {
+    if (event.pointerType !== "mouse" || pinned) return;
+    if (event.type === "pointermove" && event.movementX <= Math.abs(event.movementY)) return;
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen(id), DWELL);
+  }
+
   function toggle(event: MouseEvent, id: string) {
     if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    setOpen(open === id && !matchMedia("(width >= 56rem)").matches ? undefined : id);
+    clearTimeout(timer.current);
+    if (matchMedia("(width >= 56rem)").matches) {
+      setPinned(!(pinned && open === id));
+      setOpen(id);
+    } else setOpen(open === id ? undefined : id);
   }
 
   return <section className="track">
@@ -27,7 +45,7 @@ export function Track() {
     <div className="track-grid">
       {roles.map(role => <Fragment key={role.id}>
         <Link className="role" to={`${work}#${role.id}`} data-shown={shown === role.id || undefined}
-          onPointerEnter={event => { if (event.pointerType === "mouse") setOpen(role.id); }}
+          onPointerEnter={event => rest(event, role.id)} onPointerMove={event => rest(event, role.id)} onPointerLeave={() => clearTimeout(timer.current)}
           onFocus={event => { if (event.currentTarget.matches(":focus-visible")) setOpen(role.id); }}
           onClick={event => toggle(event, role.id)}>
           <span className="period">{role.period}</span>
