@@ -35,7 +35,7 @@ DevX, tooling, platform and AI engineering, shown through four products: vxc, vt
 
 - Clean and editorial: white, centred, a lot of air, four blocks on the home; no seasonal effect.
 - The live design system: its tokens in both themes, Space Grotesk, Noto Sans and JetBrains Mono, the speech bubble. Lime is rare.
-- Graphs are the visual motif: a pipeline in the hero, a node without edges on the 404.
+- Graphs are the visual motif: a project tree with the owner at its centre, flows in the posts, a node without edges on the 404.
 - Posts are first person and direct, in standard Portuguese, English and Spanish, every number with its condition.
 - Laws of UX (Jakob, Fitts, Hick, Miller, Doherty, aesthetic-usability, Prägnanz, peak-end, Zeigarnik, Tesler) are the review bar.
 
@@ -47,6 +47,6 @@ DevX, tooling, platform and AI engineering, shown through four products: vxc, vt
 ## Product Principles
 
 1. Show the mechanism, not adjectives: every claim maps to a concrete technique or a public artifact.
-2. Engineer-to-engineer voice: precise, short, no hype.
+2. Engineer-to-engineer voice: precise, short, no hype. Portuguese copy uses "tu" and a light southern accent, words spelled in full, commas that run on, no em dash.
 3. Honest provenance: dates, roles and project status are stated as they are.
 4. Fast and indexable: static HTML, tiny JS, nothing that blocks reading.
