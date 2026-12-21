@@ -204,14 +204,14 @@ export const NODES: GraphNode[] = [
     ],
   },
   {
-    id: "go-lint", name: "go-lint", parent: "versatile", rank: "side",
+    id: "go-lint", name: "go-lint", parent: "vxc", rank: "side",
     logo: { light: "/logos/go-lint.svg" },
     repo: gh("versatile-sh/go-lint"), doc: "go-lint", stack: "Go",
-    mini: { "pt-br": "o nosso flavor de lint", en: "our flavor of Go lint", es: "nuestro flavor de lint" },
+    mini: { "pt-br": "as nossas regras no vxlint", en: "our own rules, in vxlint", es: "nuestras reglas en vxlint" },
     body: {
-      "pt-br": "O nosso flavor de lint para Go. Não é um linter novo, é o golangci-lint configurado do nosso jeito, mais sete regras nossas para o que os linters comuns não enxergam.",
-      en: "Our flavor of Go lint. Not a new linter: it is golangci-lint set up our way, plus seven rules of our own for what stock linters cannot see.",
-      es: "Nuestro flavor de lint para Go. No es un linter nuevo, es golangci-lint configurado a nuestra manera, más siete reglas propias para lo que los linters comunes no ven.",
+      "pt-br": "O nosso flavor de lint para Go, sete regras nossas para o que os linters comuns não enxergam. Elas já rodam dentro do vxlint, e aqui ficam a versão original e a config do golangci-lint do nosso jeito.",
+      en: "Our flavor of Go lint: seven rules of our own for what stock linters cannot see. They already run inside vxlint; this repository keeps the original version and golangci-lint set up our way.",
+      es: "Nuestro flavor de lint para Go, siete reglas propias para lo que los linters comunes no ven. Ya corren dentro de vxlint, y aquí quedan la versión original y la config de golangci-lint a nuestra manera.",
     },
     has: {
       "pt-br": ["Configuração do golangci-lint gerada de um lugar só", "Falha quando o arquivo do repositório diverge", "Três níveis: no commit, no push e completo", "Nada entra no teu go.mod"],
@@ -269,5 +269,5 @@ export const LINKS_BETWEEN: GraphLink[] = [
   { from: "shinsoku", to: "vxc", label: { "pt-br": "o shinsoku é construído com o vxc/kit e o vxc/test", en: "shinsoku is built with vxc/kit and vxc/test", es: "shinsoku está construido con vxc/kit y vxc/test" } },
   { from: "shinsoku", to: "vtc", label: { "pt-br": "o CI do shinsoku usa o vtc", en: "shinsoku's CI uses vtc", es: "el CI de shinsoku usa vtc" } },
   { from: "mitoshi", to: "vtc", label: { "pt-br": "o mitoshi lê os registros do vtc e devolve os tempos", en: "mitoshi reads vtc's records and gives timings back", es: "mitoshi lee los registros de vtc y devuelve los tiempos" } },
-  { from: "vxc", to: "go-lint", label: { "pt-br": "o vxlint traz cinco regras do go-lint", en: "vxlint ships five go-lint rules", es: "vxlint trae cinco reglas de go-lint" } },
+  { from: "vxc", to: "go-lint", label: { "pt-br": "as sete regras do go-lint rodam no vxlint", en: "all seven go-lint rules run in vxlint", es: "las siete reglas de go-lint corren en vxlint" } },
 ];

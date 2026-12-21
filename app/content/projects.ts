@@ -65,9 +65,9 @@ export const PROJECTS: Project[] = [
     lang: "Go",
     kind: "versatile.sh",
     summary: {
-      en: "One lint kit for every Go repository: a generated golangci-lint config, a drift check that fails when a repository diverges, and custom go/analysis analyzers.",
-      es: "Un kit de lint para cada repositorio Go: una config de golangci-lint generada, un drift check que falla cuando un repositorio diverge y analyzers propios de go/analysis.",
-      "pt-br": "Um kit de lint para todo repositório Go: uma config de golangci-lint gerada, um drift check que falha quando um repositório diverge e analyzers próprios de go/analysis.",
+      en: "Our own Go lint rules, seven of them, now also in vxlint: a generated golangci-lint config, a drift check that fails when a repository diverges, and custom go/analysis analyzers.",
+      es: "Nuestras siete reglas de lint para Go, ahora también en vxlint: una config de golangci-lint generada, un drift check que falla cuando un repositorio diverge y analyzers propios de go/analysis.",
+      "pt-br": "As nossas sete regras de lint para Go, agora também no vxlint: uma config de golangci-lint gerada, um drift check que falha quando um repositório diverge e analyzers próprios de go/analysis.",
     },
   },
 {
