@@ -1,32 +1,23 @@
-import { Link, useParams } from "react-router";
-import { LANGS, LANG_LABEL, LINKS } from "~/content/copy";
-import { pagePath, postPath, projectPath } from "~/content/pages";
+import { IconBrandGithub, IconBrandLinkedin, IconBrandX, IconWorld } from "@tabler/icons-react";
+import { LINKS } from "~/content/copy";
 import { usePage } from "~/content/useCopy";
-import { Navigation } from "./SiteHeader";
+import { Preferences } from "./Preferences";
 
-function toggleTheme() {
-  const root = document.documentElement;
-  const theme = getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
-  root.dataset.theme = theme;
-  try { localStorage.setItem("theme", theme); } catch { return; }
-}
+const ICONS: Record<string, typeof IconWorld> = { github: IconBrandGithub, linkedin: IconBrandLinkedin, x: IconBrandX };
 
 export function SocialLinks() {
-  return <div className="links">{LINKS.map(link => <a key={link.id} href={link.href}>{link.short}</a>)}</div>;
+  return <div className="pill-bar">{LINKS.map(link => {
+    const Icon = ICONS[link.id] ?? IconWorld;
+    return <a key={link.id} href={link.href} aria-label={link.short} title={link.short}><Icon size={22} stroke={1.6} aria-hidden="true" /></a>;
+  })}</div>;
 }
 
 export function SiteFooter() {
-  const { lang, copy, tab } = usePage();
-  const { slug } = useParams();
+  const { copy } = usePage();
   return <footer className="column">
-    <Navigation />
-    <SocialLinks />
-    <div className="links">
-      {LANGS.map(l => <Link key={l} lang={l} aria-current={l === lang ? "true" : undefined}
-        to={slug && tab === "posts" ? postPath(l,slug) : slug && tab === "projects" ? projectPath(l,slug) : pagePath(l,tab)}>
-        {LANG_LABEL[l]}
-      </Link>)}
-      <button type="button" onClick={toggleTheme}>{copy.theme.label} · <span className="to-light">{copy.theme.light}</span><span className="to-dark">{copy.theme.dark}</span></button>
+    <div className="foot-bar">
+      <SocialLinks />
+      <Preferences />
     </div>
     <p>{copy.footer}</p>
   </footer>;

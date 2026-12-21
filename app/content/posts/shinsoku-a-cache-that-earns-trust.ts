@@ -30,6 +30,7 @@ const post: Post = {
       title: "What it does differently",
       blocks: [
         { kind: "p", text: "In shinsoku, a hit isn't served right away. The command still runs and the result is compared with what was stored. Only after agreeing N times in a row, and you pick the N, does it start skipping." },
+        { kind: "flow", nodes: [{ id: "h", label: "cache hit", col: 0, row: 0 }, { id: "r", label: "run anyway", col: 1, row: 0 }, { id: "c", label: "compare", col: 2, row: 0 }, { id: "n", label: "agrees N times", col: 3, row: 0 }, { id: "s", label: "skip", col: 4, row: 0, hot: true }], edges: [["h", "r"], ["r", "c"], ["c", "n"], ["n", "s"]], caption: "Only the last node saves time, the others are there to earn it." },
         { kind: "list", items: [
           "In Go, you name the packages and it finds the files they read, `testdata` included. You don't keep a list by hand.",
           "A failed command is never stored.",
@@ -84,6 +85,7 @@ export const es: Post = {
       title: "Qué hace distinto",
       blocks: [
         { kind: "p", text: "En shinsoku, un hit no se sirve de inmediato. El comando corre igual y el resultado se compara con lo que estaba guardado. Solo después de coincidir N veces seguidas, y el N lo eliges tú, empieza a saltarse la tarea." },
+        { kind: "flow", nodes: [{ id: "h", label: "hay caché", col: 0, row: 0 }, { id: "r", label: "corre igual", col: 1, row: 0 }, { id: "c", label: "compara", col: 2, row: 0 }, { id: "n", label: "coincide N veces", col: 3, row: 0 }, { id: "s", label: "salta", col: 4, row: 0, hot: true }], edges: [["h", "r"], ["r", "c"], ["c", "n"], ["n", "s"]], caption: "Solo el último nodo ahorra tiempo, los demás están para ganárselo." },
         { kind: "list", items: [
           "En Go, tú indicas los paquetes y él descubre los archivos que leen, `testdata` incluido. No tienes que mantener una lista a mano.",
           "Un comando que falló nunca se guarda.",
@@ -115,51 +117,52 @@ export const es: Post = {
 export const ptBr: Post = {
   ...base,
   tags: [...base.tags],
-  title: "shinsoku: cache tem que merecer confiança",
-  summary: "Um task runner pra repositório Go que roda tudo em paralelo e só pula uma tarefa depois que o cache bateu com a execução de verdade.",
+  title: "shinsoku: cache precisa merecer confiança",
+  summary: "Um task runner para repositórios Go que roda tudo em paralelo e só pula uma tarefa depois que o cache coincide com a execução real.",
   sections: [
     {
       id: "name",
       title: "O nome",
       blocks: [
-        { kind: "p", text: "神速, shinsoku, é \"velocidade divina\" em japonês. É um nome grande pra uma parada que roda comando de shell, eu sei. Só que o interessante não é a velocidade, é o que ele se recusa a fazer pra chegar nela." },
+        { kind: "p", text: "神速, shinsoku, é \"velocidade divina\" em japonês. É um baita nome para uma coisa que roda comando de shell, eu sei. Só que o interessante não é a velocidade, é o que ele se recusa a fazer para chegar nela." },
       ],
     },
     {
       id: "problem",
-      title: "Cache errado é pior que não ter cache",
+      title: "Cache errado é pior do que nenhum cache",
       blocks: [
-        { kind: "p", text: "Todo task runner promete a mesma coisa: se nada mudou, não roda de novo. O problema é que \"nada mudou\" depende de tu ter declarado todo arquivo, variável e ferramenta que a tarefa lê. Esquece um e o cache te entrega um verde velho com a maior confiança do mundo." },
-        { kind: "p", text: "Tu perde uma tarde nisso e nunca mais confia. Aí começa a rodar tudo com `--force`, e o cache tá lá de enfeite." },
+        { kind: "p", text: "Todo task runner promete a mesma coisa: se nada mudou, a tarefa não roda de novo. O problema é que \"nada mudou\" depende de tu ter declarado cada arquivo, variável e ferramenta que a tarefa lê. Esquece um só e o cache te entrega um resultado antigo com toda a confiança do mundo." },
+        { kind: "p", text: "Tu perde uma tarde nisso e nunca mais confia, daí começa a rodar tudo com `--force` e o cache vira enfeite." },
       ],
     },
     {
       id: "how",
       title: "O que ele faz diferente",
       blocks: [
-        { kind: "p", text: "No shinsoku, um hit não é servido de cara. O comando roda mesmo assim e o resultado é comparado com o que tava guardado. Só depois de bater N vezes seguidas, e o N é tu que escolhe, ele começa a pular." },
+        { kind: "p", text: "No shinsoku, um acerto de cache não é usado de imediato. O comando roda mesmo assim, e o resultado é comparado com o que estava guardado. Só depois de coincidir N vezes seguidas, e o N é tu que escolhe, ele começa a pular a tarefa." },
+        { kind: "flow", nodes: [{ id: "h", label: "tem cache", col: 0, row: 0 }, { id: "r", label: "roda igual", col: 1, row: 0 }, { id: "c", label: "compara", col: 2, row: 0 }, { id: "n", label: "bate N vezes", col: 3, row: 0 }, { id: "s", label: "pula", col: 4, row: 0, hot: true }], edges: [["h", "r"], ["r", "c"], ["c", "n"], ["n", "s"]], caption: "Só o último nó economiza tempo, os outros existem para merecer isso." },
         { kind: "list", items: [
-          "Em Go, tu diz os pacotes e ele descobre os arquivos que eles leem, `testdata` incluso. Não precisa manter lista na mão.",
-          "Comando que falhou nunca é guardado.",
-          "Cache remoto só vale com assinatura verificada, e ainda tem que ganhar confiança na tua máquina.",
-          "Quando uma tarefa erra o cache, o `shinsoku explain` diz o que mudou: qual arquivo, qual variável, qual ferramenta.",
+          "Em Go, tu informa os pacotes e ele descobre os arquivos que eles leem, inclusive `testdata`. Não é preciso manter uma lista manual.",
+          "O resultado de um comando que falhou nunca é guardado.",
+          "Cache remoto só vale com assinatura verificada, e ainda precisa ganhar confiança na tua máquina.",
+          "Quando uma tarefa não encontra cache, o `shinsoku explain` diz o que mudou: qual arquivo, qual variável, qual ferramenta.",
         ] },
         { kind: "code", lang: "sh", code: commands },
-        { kind: "p", text: "As tarefas rodam em paralelo, em ondas, conforme o que cada uma precisa. E um `go vet` ou `go test` espera o `go build` da mesma pasta, pra compilar os pacotes uma vez só e não uma vez por processo." },
+        { kind: "p", text: "As tarefas rodam em paralelo, em ondas, conforme o que cada uma precisa. E um `go vet` ou `go test` espera o `go build` da mesma pasta, para compilar os pacotes uma única vez, e não uma vez por processo." },
       ],
     },
     {
       id: "coming",
       title: "Se tu vem de outro runner",
       blocks: [
-        { kind: "p", text: "Os comandos são os que tu já conhece: `run`, `ls`, `graph`, `watch`, `prune`, `--filter`, `--affected`. Ele também lê `turbo.json`, então dá pra testar sem migrar nada." },
+        { kind: "p", text: "Os comandos são os que tu já conhece: `run`, `ls`, `graph`, `watch`, `prune`, `--filter`, `--affected`. Ele também lê `turbo.json`, então é possível testar sem migrar nada." },
       ],
     },
     {
       id: "status",
-      title: "Em que pé tá",
+      title: "Situação atual",
       blocks: [
-        { kind: "p", text: "É novo, MIT, e não tem release publicada. Também não tem benchmark publicado, então eu não vou te dizer quantas vezes mais rápido ele é. Quando tiver número, vem com a condição do lado." },
+        { kind: "p", text: "O projeto é novo, tem licença MIT e ainda não tem release publicada. Também não tem benchmark publicado, então eu não vou te dizer quantas vezes mais rápido ele é. Quando tiver número, vem com a condição do lado." },
         { kind: "p", text: "[github.com/versatile-sh/shinsoku](https://github.com/versatile-sh/shinsoku)" },
       ],
     },

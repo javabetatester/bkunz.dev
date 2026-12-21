@@ -8,7 +8,7 @@ export default function Page() {
   const t = PAGES_COPY[lang].projects;
   return <div className="page wide">
     <header className="column"><h1>{t.h1}</h1><p>{t.lede}</p></header>
-    <h2 className="column mt-16">{copy.products.title}</h2>
+    <h2 className="section-title mt-16">{copy.products.title}</h2>
     <Products />
     <ProjectGrid lang={lang} />
   </div>;

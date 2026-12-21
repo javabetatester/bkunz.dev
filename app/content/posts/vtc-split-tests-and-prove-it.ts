@@ -24,6 +24,7 @@ const post: Post = {
       id: "how",
       title: "How it works",
       blocks: [
+        { kind: "flow", nodes: [{ id: "s", label: "suite", col: 0, row: 1 }, { id: "a", label: "shard 1", col: 1, row: 0 }, { id: "b", label: "shard 2", col: 1, row: 1 }, { id: "c", label: "shard 3", col: 1, row: 2 }, { id: "v", label: "vtc compare", col: 2, row: 1 }, { id: "ok", label: "SAME", col: 3, row: 1, hot: true }], edges: [["s", "a"], ["s", "b"], ["s", "c"], ["a", "v"], ["b", "v"], ["c", "v"], ["v", "ok"]], caption: "Cut, run apart, and compared at the end." },
         { kind: "steps", items: [
           { title: "Cut", text: "It uses the recorded times of earlier runs to build shards that end together, for go test and for Playwright. Jest and Vitest have their own commands." },
           { title: "Check", text: "At the end it lists the packages and tests again. If one ran in no shard, or in two, the step fails." },
@@ -45,6 +46,8 @@ const post: Post = {
       id: "numbers",
       title: "Where it wins and where it doesn't",
       blocks: [
+        { kind: "chart", title: "One commit changed, empty build cache", bars: [{ label: "go test ./...", value: 65.1, display: "65.1 s" }, { label: "vtc run --affected", value: 27.9, display: "27.9 s", hot: true }], caption: "Generated corpus of 200 packages, 5 repetitions." },
+        { kind: "chart", title: "One commit changed, restored build cache", bars: [{ label: "go test ./...", value: 3.66, display: "3.66 s" }, { label: "vtc run --affected", value: 3.74, display: "3.74 s", hot: true }], caption: "Here it does not win." },
         { kind: "table", head: ["Scenario", "vtc run --affected", "go test ./..."], rows: [
           ["One commit changed, empty build cache", "27.9 s", "65.1 s"],
           ["One commit changed, build cache restored", "3.74 s", "3.66 s"],
@@ -83,6 +86,7 @@ export const es: Post = {
       id: "how",
       title: "Cómo funciona",
       blocks: [
+        { kind: "flow", nodes: [{ id: "s", label: "suite", col: 0, row: 1 }, { id: "a", label: "shard 1", col: 1, row: 0 }, { id: "b", label: "shard 2", col: 1, row: 1 }, { id: "c", label: "shard 3", col: 1, row: 2 }, { id: "v", label: "vtc compare", col: 2, row: 1 }, { id: "ok", label: "SAME", col: 3, row: 1, hot: true }], edges: [["s", "a"], ["s", "b"], ["s", "c"], ["a", "v"], ["b", "v"], ["c", "v"], ["v", "ok"]], caption: "Cortada, corrida por separado y comparada al final." },
         { kind: "steps", items: [
           { title: "Corta", text: "Usa el tiempo registrado de las ejecuciones anteriores para armar shards que terminan juntos, para go test y para Playwright. Jest y Vitest tienen su propio comando." },
           { title: "Verifica", text: "Al final vuelve a listar los paquetes y los tests. Si alguno no corrió en ningún shard, o corrió en dos, el step falla." },
@@ -104,6 +108,8 @@ export const es: Post = {
       id: "numbers",
       title: "Dónde gana y dónde no",
       blocks: [
+        { kind: "chart", title: "Un commit cambiado, caché de build vacío", bars: [{ label: "go test ./...", value: 65.1, display: "65,1 s" }, { label: "vtc run --affected", value: 27.9, display: "27,9 s", hot: true }], caption: "Corpus generado de 200 paquetes, 5 repeticiones." },
+        { kind: "chart", title: "Un commit cambiado, caché de build restaurado", bars: [{ label: "go test ./...", value: 3.66, display: "3,66 s" }, { label: "vtc run --affected", value: 3.74, display: "3,74 s", hot: true }], caption: "Aquí no gana." },
         { kind: "table", head: ["Escenario", "vtc run --affected", "go test ./..."], rows: [
           ["Un commit cambiado, caché de build vacío", "27,9 s", "65,1 s"],
           ["Un commit cambiado, caché de build restaurado", "3,74 s", "3,66 s"],
@@ -133,19 +139,20 @@ export const ptBr: Post = {
       id: "problem",
       title: "O problema que ninguém percebe",
       blocks: [
-        { kind: "p", text: "Tua suíte tá lenta, aí tu divide em quatro máquinas na mão. No dia fica equilibrado. Dois meses depois um shard demora três vezes mais que os outros, e tu tá pagando quatro máquinas pra esperar uma." },
-        { kind: "p", text: "Tem uma versão pior. Alguém cria um pacote e esquece de botar num shard. Fica tudo verde, porque teste que não roda não falha." },
-        { kind: "p", text: "O vtc cuida dos dois." },
+        { kind: "p", text: "A tua suíte está lenta, daí tu divide em quatro máquinas na mão e no dia fica tri equilibrado. Dois meses depois um shard demora três vezes mais que os outros, e tu está pagando quatro máquinas para esperar uma." },
+        { kind: "p", text: "E tem uma versão pior, alguém cria um pacote e esquece de botar em um shard. Fica tudo verde, porque teste que não roda não falha." },
+        { kind: "p", text: "O vtc resolve os dois casos." },
       ],
     },
     {
       id: "how",
       title: "Como funciona",
       blocks: [
+        { kind: "flow", nodes: [{ id: "s", label: "suíte", col: 0, row: 1 }, { id: "a", label: "shard 1", col: 1, row: 0 }, { id: "b", label: "shard 2", col: 1, row: 1 }, { id: "c", label: "shard 3", col: 1, row: 2 }, { id: "v", label: "vtc compare", col: 2, row: 1 }, { id: "ok", label: "SAME", col: 3, row: 1, hot: true }], edges: [["s", "a"], ["s", "b"], ["s", "c"], ["a", "v"], ["b", "v"], ["c", "v"], ["v", "ok"]], caption: "Divide, roda separado e compara no fim." },
         { kind: "steps", items: [
-          { title: "Corta", text: "Usa o tempo registrado das execuções anteriores pra montar shards que terminam juntos, pro go test e pro Playwright. Jest e Vitest têm comando próprio." },
-          { title: "Confere", text: "No fim ele lista os pacotes e os testes de novo. Se algum não rodou em shard nenhum, ou rodou em dois, o step falha." },
-          { title: "Compara", text: "O `vtc compare` bota a execução paralela do lado da serial: mesma árvore, mesmo comando, mesmos testes, mesmos resultados. SAME ou DIFF." },
+          { title: "Corta", text: "Usa o tempo registrado das execuções anteriores para montar shards que terminam juntos, tanto para o go test quanto para o Playwright. Jest e Vitest têm um comando próprio." },
+          { title: "Confere", text: "No fim ele lista os pacotes e os testes de novo. Se algum não rodou em nenhum shard, ou rodou em dois, o step falha." },
+          { title: "Compara", text: "O `vtc compare` coloca a execução paralela ao lado da serial: mesma árvore, mesmo comando, mesmos testes, mesmos resultados. SAME ou DIFF." },
         ] },
         { kind: "code", lang: "sh", code: commands },
         { kind: "code", lang: "text", code: output, caption: "O que tu quer ver no final." },
@@ -155,27 +162,29 @@ export const ptBr: Post = {
       id: "trust",
       title: "Rodar menos sem mentir",
       blocks: [
-        { kind: "p", text: "Rodar só o que a mudança toca é onde tá o ganho grande, e também onde é mais fácil se enganar. Então a seleção não começa confiável. Ela roda na sombra da execução completa, várias vezes, e só ganha o direito de cortar alguma coisa depois de bater o suficiente em sequência." },
-        { kind: "p", text: "Quando não consegue provar que é seguro, ele roda tudo e te diz o motivo." },
+        { kind: "p", text: "Rodar só o que a mudança alcança é onde está o maior ganho, e também onde é mais fácil se enganar. Por isso a seleção não começa confiável. Ela roda à sombra da execução completa, várias vezes, e só ganha o direito de cortar algo depois de acertar o suficiente em sequência." },
+        { kind: "p", text: "Quando não consegue provar que é seguro, ele roda tudo e informa o motivo." },
       ],
     },
     {
       id: "numbers",
       title: "Onde ganha e onde não ganha",
       blocks: [
+        { kind: "chart", title: "Um commit alterado, cache de build vazio", bars: [{ label: "go test ./...", value: 65.1, display: "65,1 s" }, { label: "vtc run --affected", value: 27.9, display: "27,9 s", hot: true }], caption: "Corpus gerado de 200 pacotes, 5 repetições." },
+        { kind: "chart", title: "Um commit alterado, cache de build restaurado", bars: [{ label: "go test ./...", value: 3.66, display: "3,66 s" }, { label: "vtc run --affected", value: 3.74, display: "3,74 s", hot: true }], caption: "Aqui ele não ganha." },
         { kind: "table", head: ["Cenário", "vtc run --affected", "go test ./..."], rows: [
-          ["Um commit mudado, cache de build vazio", "27,9 s", "65,1 s"],
-          ["Um commit mudado, cache de build restaurado", "3,74 s", "3,66 s"],
+          ["Um commit alterado, cache de build vazio", "27,9 s", "65,1 s"],
+          ["Um commit alterado, cache de build restaurado", "3,74 s", "3,66 s"],
         ] },
-        { kind: "p", text: "Isso é um corpus gerado de 200 pacotes, 5 repetições, num runner de 4 CPUs do GitHub. Com cache frio leva menos da metade do tempo. Com cache quente não ganha, e ainda usou um pouco mais de memória: 392 MB contra 364 MB." },
-        { kind: "p", text: "Prefiro botar a linha em que ele perde na mesma tabela. Se eu escondesse, tu ia descobrir no teu CI." },
+        { kind: "p", text: "Os dados são de um corpus gerado de 200 pacotes, 5 repetições, em um runner de 4 CPUs do GitHub. Com cache frio, o vtc leva menos da metade do tempo. Com cache quente não ganha, e ainda usa um pouco mais de memória: 392 MB contra 364 MB." },
+        { kind: "p", text: "Prefiro mostrar na mesma tabela a linha em que ele perde. Se eu escondesse, tu ia descobrir no teu CI." },
       ],
     },
     {
       id: "status",
-      title: "Em que pé tá",
+      title: "Situação atual",
       blocks: [
-        { kind: "p", text: "É novo. Nenhum projeto grande rodou ele em paralelo ainda, e não tem release com binário. Tá aberto, é MIT, e se tu tem uma suíte lenta e quer tentar quebrar ele, é exatamente disso que eu preciso." },
+        { kind: "p", text: "É novo, nenhum projeto grande rodou ele em paralelo ainda e não tem release com binário. O código é aberto, MIT, e se tu tem uma suíte lenta e quer tentar quebrar ele, é bem disso que eu preciso." },
         { kind: "p", text: "[github.com/versatile-sh/vtc](https://github.com/versatile-sh/vtc)" },
       ],
     },

@@ -10,17 +10,19 @@ export type Tab = (typeof TABS)[number];
 
 export type FocusItem = { id: "devx" | "tooling" | "platform" | "ai"; title: string; body: string };
 
-/** `hero.line` is the headline in three parts; the middle one carries the emphasis. */
+/** `hero.line` is two rows: `first`, then `before` + underlined `under` + `between` + bubble `word` + `after`. */
 export type Copy = {
   meta: { title: string; description: string };
   nav: Record<Tab, string>;
-  hero: { name: string; line: [string, string, string]; roles: string[]; lead: string; wave: string };
-  products: { title: string; lead: string; read: string; code: string; site: string };
+  hero: { name: string; line: { first: string; before: string; under: string; between: string; word: string; after: string }; roles: string[]; lead: string; graph: string };
+  products: { title: string; read: string; code: string; site: string };
   focus: { title: string; items: FocusItem[] };
   background: { title: string; body: string };
+  about: { title: string; body: string };
+  track: { title: string; all: string; more: string };
+  activity: { title: string; year: string; total: string; public: string; commits: string; prs: string; issues: string; note: string; check: string; week: string[] };
   recent: { title: string; all: string };
-  track: { title: string; all: string };
-  elsewhere: { title: string; lead: string };
+  graph: { hint: string; has: string; links: string; repo: string; site: string; post: string; doc: string; close: string; last: string; commits: string; stack: string };
   theme: { label: string; light: string; dark: string };
   notFound: { title: string; body: string; back: string };
   footer: string;
@@ -35,37 +37,38 @@ const ptBr: Copy = {
   nav: { whoami: "Início", work: "Trajetória", projects: "Projetos", posts: "Textos" },
   hero: {
     name: "Bernardo Kunz",
-    line: ["Ferramenta boa é a que tu nem percebe que ", "rodou", "."],
+    line: { first: "Ferramenta boa é aquela", before: "que tu ", under: "nem percebe", between: " que ", word: "rodou", after: "." },
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
-    lead: "Eu faço ferramenta pra dev: linter, testes, task runner e raio-x de CI. Tudo medido contra quem já existe, porque rápido sem prova é só opinião.",
-    wave: "“bkunz” em SPI, modo 0, MSB primeiro. Na mão, um bit por vez.",
+    lead: "Ferramentas para desenvolvedores, medidas contra o que já existe.",
+    graph: "Grafo de projetos: Bernardo Kunz no centro, ligado aos projetos da versatile.sh",
   },
   products: {
-    title: "O que eu tô construindo",
-    lead: "Quatro ferramentas, um problema só: o tempo que tu perde esperando a máquina te responder.",
+    title: "Projetos recentes",
     read: "Ler o texto",
     code: "Código",
     site: "Site",
   },
   focus: {
-    title: "Onde eu foco",
+    title: "Onde concentro meu trabalho",
     items: [
-      { id: "devx", title: "DevX", body: "Check lento é check que a galera pula. Eu corto a espera entre salvar o arquivo e saber se deu boa." },
-      { id: "tooling", title: "Tooling", body: "Linter, formatter, runner. O resultado tem que bater com o da ferramenta que tu já usa, em menos tempo." },
-      { id: "platform", title: "Platform", body: "CI, cache, shard, runner. Pipeline que mostra o que tá fazendo e onde o tempo tá indo." },
-      { id: "ai", title: "AI Engineering", body: "Agente com ferramenta, permissão e eval. Prompt novo só entra se ganhar do antigo nos mesmos casos." },
+      { id: "devx", title: "DevX", body: "Uma verificação lenta é uma verificação que as pessoas pulam. Eu reduzo a espera entre salvar o arquivo e saber se está tudo certo." },
+      { id: "tooling", title: "Tooling", body: "Linter, formatter, runner. O resultado precisa ser igual ao da ferramenta que tu já usa, em menos tempo." },
+      { id: "platform", title: "Platform", body: "CI, cache, shards e runners. Pipelines que mostram o que estão fazendo e para onde vai o tempo." },
+      { id: "ai", title: "AI Engineering", body: "Agentes com ferramentas, permissões e avaliações. Um prompt novo só entra se superar o antigo nos mesmos casos." },
     ],
   },
   background: {
-    title: "De onde vem isso",
-    body: "Desde 2016 eu trabalho perto do limite: rede de jogo com 40k+ jogadores simultâneos e p99 abaixo de 50 ms, anti-cheat dentro do pipeline de rede, engenharia reversa, cobrança em Kafka. Sistema distribuído e segurança me ensinaram a desconfiar de tudo que eu não medi.",
+    title: "De onde vem essa experiência",
+    body: "Desde 2016 trabalho perto do limite: uma rede de jogos com mais de 40 mil jogadores simultâneos e p99 abaixo de 50 ms, anti-cheat dentro do pipeline de rede, engenharia reversa, cobrança em Kafka. Sistemas distribuídos e segurança me ensinaram a desconfiar de tudo o que não medi.",
   },
+  about: { title: "Quem eu sou", body: "Sou o Bernardo, gaúcho, 24 anos e 10 deles programando. Eu amo low level, contar byte, ciclo e alocação, e amo fazer ferramenta que acelera processo. Se demora, eu quero saber por quê, e depois quero fazer mais rápido." },
+  track: { title: "Por onde eu passei", all: "Trajetória completa", more: "Ver tudo dessa época" },
+  graph: { hint: "Arrasta os nós, passa o mouse e clica para abrir.", has: "O que tem", links: "Ligado a", repo: "Repositório", site: "Site", post: "Ler o texto", doc: "Doc técnica", close: "Fechar", last: "Último commit", commits: "Commits", stack: "Stack" },
+  activity: { title: "O que eu fiz aqui, dia a dia", year: "Meu último ano aqui, dia a dia", total: "contribuições", public: "Só nos repositórios públicos", commits: "commits", prs: "PRs", issues: "issues", note: "Contado pelo GitHub, repositórios públicos e privados, até", check: "Confere no GitHub", week: ["S", "T", "Q", "Q", "S", "S", "D"] },
   recent: { title: "Textos", all: "Todos os textos" },
-  track: { title: "Trajetória", all: "Trajetória completa" },
-  elsewhere: { title: "Em outros lugares", lead: "Código, conversa e o que ainda tá no forno." },
   theme: { label: "Tema", light: "Claro", dark: "Escuro" },
-  notFound: { title: "NACK", body: "O nono clock passou e ninguém puxou a linha pra baixo. Essa página não existe.", back: "Voltar pro início" },
-  footer: "Estático, pré-renderizado, servido do edge.",
+  notFound: { title: "Nó sem arestas", body: "Nenhum caminho chega até aqui. Esta página não existe.", back: "Voltar ao início" },
+  footer: "Estático, pré-renderizado, servido pela borda da rede.",
 };
 
 const en: Copy = {
@@ -77,14 +80,13 @@ const en: Copy = {
   nav: { whoami: "Home", work: "Work", projects: "Projects", posts: "Writing" },
   hero: {
     name: "Bernardo Kunz",
-    line: ["A good tool is one you never notice ", "running", "."],
+    line: { first: "A good tool is one", before: "you ", under: "never notice", between: " ", word: "running", after: "." },
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
-    lead: "I build tools for developers: a linter, a test coordinator, a task runner and an x-ray for CI. All measured against what already exists, because fast without proof is just an opinion.",
-    wave: "“bkunz” over SPI, mode 0, MSB first. By hand, one bit at a time.",
+    lead: "Tools for developers, measured against what already exists.",
+    graph: "Project graph: Bernardo Kunz at the centre, connected to the versatile.sh projects",
   },
   products: {
-    title: "What I'm building",
-    lead: "Four tools, one problem: the time you lose waiting for the machine to answer.",
+    title: "Recent projects",
     read: "Read the post",
     code: "Code",
     site: "Site",
@@ -102,11 +104,13 @@ const en: Copy = {
     title: "Where this comes from",
     body: "Since 2016 I've worked close to the limit: a game network with 40k+ concurrent players and p99 under 50 ms, anti-cheat inside the network pipeline, reverse engineering, billing on Kafka. Distributed systems and security taught me to distrust anything I haven't measured.",
   },
+  about: { title: "Who I am", body: "I'm Bernardo, 24, from the south of Brazil, and I've been programming for 10 of those years. I love low level, counting bytes, cycles and allocations, and I love building tools that speed things up. If it's slow, I want to know why, and then I want to make it faster." },
+  track: { title: "Where I've been", all: "Full history", more: "See all of it" },
+  graph: { hint: "Drag the nodes, hover them and click to open.", has: "What's in it", links: "Connected to", repo: "Repository", site: "Site", post: "Read the post", doc: "Technical doc", close: "Close", last: "Last commit", commits: "Commits", stack: "Stack" },
+  activity: { title: "What I did here, day by day", year: "My last year here, day by day", total: "contributions", public: "In the public repositories alone", commits: "commits", prs: "PRs", issues: "issues", note: "Counted by GitHub, public and private repositories, up to", check: "Check it on GitHub", week: ["M", "T", "W", "T", "F", "S", "S"] },
   recent: { title: "Writing", all: "All posts" },
-  track: { title: "Work", all: "Full history" },
-  elsewhere: { title: "Elsewhere", lead: "Code, conversation and whatever is still in the oven." },
   theme: { label: "Theme", light: "Light", dark: "Dark" },
-  notFound: { title: "NACK", body: "The ninth clock went by and nobody pulled the line low. This page doesn't exist.", back: "Back to the start" },
+  notFound: { title: "Node without edges", body: "No path leads here. This page doesn't exist.", back: "Back to the start" },
   footer: "Static, prerendered, served from the edge.",
 };
 
@@ -119,14 +123,13 @@ const es: Copy = {
   nav: { whoami: "Inicio", work: "Trayectoria", projects: "Proyectos", posts: "Textos" },
   hero: {
     name: "Bernardo Kunz",
-    line: ["Una buena herramienta es la que ni notas que ", "corrió", "."],
+    line: { first: "Una buena herramienta es", before: "la que ", under: "ni notas", between: " que ", word: "corrió", after: "." },
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
-    lead: "Hago herramientas para devs: linter, tests, task runner y radiografía de CI. Todo medido contra lo que ya existe, porque rápido sin prueba es solo opinión.",
-    wave: "“bkunz” en SPI, modo 0, MSB primero. A mano, un bit a la vez.",
+    lead: "Herramientas para desarrolladores, medidas contra lo que ya existe.",
+    graph: "Grafo de proyectos: Bernardo Kunz en el centro, conectado a los proyectos de versatile.sh",
   },
   products: {
-    title: "Lo que estoy construyendo",
-    lead: "Cuatro herramientas, un solo problema: el tiempo que pierdes esperando a que la máquina te responda.",
+    title: "Proyectos recientes",
     read: "Leer el texto",
     code: "Código",
     site: "Sitio",
@@ -144,11 +147,13 @@ const es: Copy = {
     title: "De dónde viene esto",
     body: "Desde 2016 trabajo cerca del límite: una red de juegos con más de 40k jugadores simultáneos y p99 por debajo de 50 ms, anti-cheat dentro del pipeline de red, ingeniería inversa, cobros sobre Kafka. Los sistemas distribuidos y la seguridad me enseñaron a desconfiar de todo lo que no medí.",
   },
+  about: { title: "Quién soy", body: "Soy Bernardo, del sur de Brasil, 24 años y 10 de ellos programando. Amo el low level, contar bytes, ciclos y asignaciones, y amo hacer herramientas que aceleran procesos. Si algo tarda, quiero saber por qué, y después quiero hacerlo más rápido." },
+  track: { title: "Por dónde pasé", all: "Trayectoria completa", more: "Ver todo de esa época" },
+  graph: { hint: "Arrastra los nodos, pasa el mouse y haz clic para abrir.", has: "Qué tiene", links: "Conectado a", repo: "Repositorio", site: "Sitio", post: "Leer el texto", doc: "Doc técnica", close: "Cerrar", last: "Último commit", commits: "Commits", stack: "Stack" },
+  activity: { title: "Lo que hice aquí, día a día", year: "Mi último año aquí, día a día", total: "contribuciones", public: "Solo en los repositorios públicos", commits: "commits", prs: "PRs", issues: "issues", note: "Contado por GitHub, repositorios públicos y privados, hasta", check: "Compruébalo en GitHub", week: ["L", "M", "X", "J", "V", "S", "D"] },
   recent: { title: "Textos", all: "Todos los textos" },
-  track: { title: "Trayectoria", all: "Trayectoria completa" },
-  elsewhere: { title: "En otros lugares", lead: "Código, conversación y lo que todavía está en el horno." },
   theme: { label: "Tema", light: "Claro", dark: "Oscuro" },
-  notFound: { title: "NACK", body: "Pasó el noveno clock y nadie bajó la línea. Esta página no existe.", back: "Volver al inicio" },
+  notFound: { title: "Nodo sin aristas", body: "Ningún camino llega hasta aquí. Esta página no existe.", back: "Volver al inicio" },
   footer: "Estático, prerenderizado, servido desde el edge.",
 };
 

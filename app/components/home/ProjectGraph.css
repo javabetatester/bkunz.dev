@@ -1,0 +1,101 @@
+.project-graph {
+  position:relative;
+  width:min(1320px,100% - 2.5rem);
+  height:760px;
+  margin:4rem auto 0;
+  color:var(--color-fg);
+}
+.project-graph > svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.project-graph > svg > g:last-child {display:none}
+.project-graph > svg g g {color:var(--color-line-strong);transition:opacity .2s,color .2s}
+.project-graph > svg path {stroke:currentColor;fill:none}
+.project-graph > svg g[data-active] {color:var(--color-fg)}
+.project-graph[data-highlight] > svg g g:not([data-active]) {opacity:.3}
+.project-graph[data-highlight] .graph-node:not([data-active]) :is(img,.graph-label > span,.project-logo:empty) {opacity:.3}
+.graph-pulse {position:absolute;top:-3px;left:-3px;width:6px;height:6px;border-radius:50%;background:var(--color-bubble);pointer-events:none}
+.graph-node {
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  translate:-50% -50%;
+  display:grid;
+  place-items:center;
+  width:max-content;
+  border-radius:12px;
+  cursor:grab;
+  touch-action:pan-y;
+  user-select:none;
+  font-size:13px;
+  font-weight:500;
+  line-height:18px;
+}
+.graph-node:hover {text-decoration:none}
+.graph-node[data-dragging] {cursor:grabbing;z-index:2}
+.graph-node :is(img,.graph-label > span,.project-logo) {transition:opacity .2s}
+.graph-owner {width:124px;z-index:1;aspect-ratio:1;border-radius:50%;background:var(--color-canvas)}
+.graph-owner img {width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.graph-hub {--logo-size:36px}
+.graph-main {--logo-size:48px}
+.graph-side {--logo-size:34px}
+.graph-personal {--logo-size:38px}
+.graph-node .project-logo:not([data-wide]) {width:var(--logo-size);border-radius:24%}
+.graph-node .project-logo:empty {border-radius:50%}
+.graph-node .project-logo[data-wide] {
+  aspect-ratio:auto;
+  align-items:center;
+  padding:0 16px;
+  border:1px solid var(--color-line-strong);
+  border-radius:999px;
+}
+.graph-node .project-logo[data-wide] img {height:18px;width:56.5px}
+.graph-label {
+  z-index:-1;
+  position:absolute;
+  top:calc(50% + var(--logo-size) / 2 + 5px);
+  left:50%;
+  translate:-50% 0;
+  width:max-content;
+  max-width:150px;
+  text-align:center;
+  text-wrap:balance;
+  background:var(--color-canvas);
+  padding-block:2px;
+}
+.graph-mini {display:block;font-size:11.5px;line-height:16px;font-weight:400;color:var(--color-muted)}
+.graph-tip {
+  position:fixed;
+  z-index:5;
+  width:max-content;
+  max-width:min(320px,100vw - 16px);
+  max-height:calc(100dvh - 16px);
+  overflow:hidden;
+  padding:18px 20px;
+  background:var(--color-canvas);
+  border:1px solid var(--color-line-strong);
+  border-radius:24px 24px 24px 7px;
+  box-shadow:0 10px 32px rgb(0 0 0 / .08);
+  font-size:12.5px;
+  line-height:1.5;
+  pointer-events:none;
+}
+.tip-head {display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.tip-head .project-logo {--logo-size:26px;border-radius:24%;background:none}
+.tip-head .project-logo[data-wide] {--logo-size:17px}
+.tip-head strong {font-size:15px;font-weight:500}
+.tip-head > span:last-child {display:flex;align-items:center;gap:5px;width:100%;color:var(--color-muted)}
+.graph-tip p {margin-block:10px 14px;font-size:13.5px;line-height:1.5}
+.graph-tip dl {display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 18px;padding-top:12px;border-top:1px solid var(--color-line)}
+.graph-tip dt {font:400 11.5px/1.5 var(--font-sans);letter-spacing:0;color:var(--color-muted)}
+.graph-tip dd {margin:0;font-size:13px;font-weight:500;line-height:1.45}
+.graph-hint {text-align:center;font-size:12px;color:var(--color-faint);margin:1rem auto 0;width:calc(100% - 2.5rem)}
+@media (width < 48rem) {
+  .project-graph {height:800px}
+  .project-graph > svg > g:first-child {display:none}
+  .project-graph > svg > g:last-child {display:inline}
+  .graph-node {left:var(--phone-x);top:var(--phone-y);font-size:12px}
+  .graph-owner {width:88px}
+  .graph-main {--logo-size:40px}
+  .graph-node .project-logo[data-wide] img {height:15px;width:47px}
+  .graph-label {max-width:min(150px,36vw)}
+  .graph-node:not(.graph-main) .graph-mini {display:none}
+}

@@ -11,8 +11,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f2" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1116" />
+        <meta name="theme-color" content="#ffffff" />
         <script dangerouslySetInnerHTML={{ __html: 'try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}' }} />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
@@ -38,15 +37,17 @@ export default function App() {
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const lang = langFromPath(useLocation().pathname);
   const t = COPY[lang].notFound;
-  return <main className="column page">
+  return <main className="column page text-center">
     <title>{`${t.title} · bkunz.dev`}</title>
     <span className="font-mono">{isRouteErrorResponse(error) ? error.status : 500}</span>
     <h1>{t.title}</h1>
-    <svg className="my-8 max-w-full font-mono text-[11px]" width="270" viewBox="0 0 270 62" aria-hidden="true">
-      <g fill="currentColor"><text y="17">SDA</text><text y="49">SCL</text></g>
-      <g fill="none" stroke="currentColor">
-        <path d="M36 6H44V20H68V6H92V20H140V6H164V20H188V6H212V20H236V6H260" />
-        <path d={`M36 52H44${"h6v-14h12v14h6".repeat(9)}`} />
+    <svg className="mx-auto my-8 max-w-full" width="300" viewBox="0 0 300 80" aria-hidden="true">
+      <path d="M8 48C52 48 52 22 96 22S140 56 184 56" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <g stroke="currentColor" strokeWidth="1.25" fill="currentColor">
+        <circle cx="8" cy="48" r="4" />
+        <circle cx="96" cy="22" r="4" />
+        <circle cx="184" cy="56" r="4" />
+        <circle cx="292" cy="24" r="4" fill="var(--color-bubble)" />
       </g>
     </svg>
     <p>{t.body}</p>

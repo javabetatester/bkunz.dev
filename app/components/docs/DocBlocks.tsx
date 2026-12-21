@@ -1,22 +1,142 @@
+import { IconCheck, IconCopy } from "@tabler/icons-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Block } from "~/content/docs/types";
 import { Linkified } from "~/components/docs/Linkified";
 import { SectionScene } from "~/components/iso/sections";
+import { highlight } from "~/lib/highlight";
+import "./DocBlocks.css";
 
-/** Renders one typed documentation block. */
+type Flow = Extract<Block, { kind: "flow" }>;
+
+export function CodeBlock({ code, lang, caption }: Omit<Extract<Block, { kind: "code" }>, "kind">) {
+  const [copied, setCopied] = useState(false);
+  const source = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timeout = window.setTimeout(() => setCopied(false), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+    } catch {
+      if (source.current) window.getSelection()?.selectAllChildren(source.current);
+    }
+  }
+
+  const Icon = copied ? IconCheck : IconCopy;
+  return (
+    <figure className="doc-code">
+      <figcaption>
+        <span>{caption}</span>
+        <span>{lang}</span>
+        <button type="button" title="copy" onClick={copy}><Icon size={16} aria-hidden="true" /></button>
+      </figcaption>
+      <pre tabIndex={0} className="thin-scroll"><code ref={source}>{highlight(code, lang).map((token, i) => (
+        <span key={i} className={`tok-${token.type}`}>{token.text}</span>
+      ))}</code></pre>
+    </figure>
+  );
+}
+
+export function Chart({ title, bars, caption }: Extract<Block, { kind: "chart" }>) {
+  const figure = useRef<HTMLElement>(null);
+  const max = Math.max(...bars.map(bar => bar.value), 0) || 1;
+
+  useEffect(() => {
+    if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        figure.current?.setAttribute("data-visible", "");
+        observer.disconnect();
+      }
+    });
+    observer.observe(figure.current!);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <figure ref={figure} className="doc-chart">
+      <strong className="font-medium">{title}</strong>
+      <ul>
+        {bars.map(bar => (
+          <li key={bar.label}>
+            <span>{bar.label}</span>
+            <span className="bar-track" aria-hidden="true">
+              <span data-hot={bar.hot && bar.value > 0 || undefined} style={{ width: `${100 * bar.value / max}%` }} />
+            </span>
+            <span className="font-mono">{bar.display}</span>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="text-meta text-muted">{caption}</figcaption>
+    </figure>
+  );
+}
+
+function FlowGraph({ nodes, edges, caption }: Flow) {
+  const cols = 1 + Math.max(...nodes.map(node => node.col));
+  const rows = 1 + Math.max(...nodes.map(node => node.row));
+  const byId = new Map(nodes.map(node => [node.id, node]));
+
+  function connections(vertical: boolean) {
+    return (
+      <svg aria-hidden="true" className={vertical ? "flow-down" : "flow-across"}
+        viewBox={vertical ? `0 0 ${rows * 100} ${cols * 100}` : `0 0 ${cols * 100} ${rows * 100}`}
+        preserveAspectRatio="none">
+        {edges.map(([from, to]) => {
+          const start = byId.get(from)!;
+          const end = byId.get(to)!;
+          const a = start.col * 100 + (vertical ? 80 : 90);
+          const b = end.col * 100 + (vertical ? 20 : 10);
+          const y = start.row * 100 + 50;
+          const z = end.row * 100 + 50;
+          const mid = (a + b) / 2;
+          return <path key={from + "-" + to} vectorEffect="non-scaling-stroke" d={vertical
+            ? `M${y} ${a} C${y} ${mid} ${z} ${mid} ${z} ${b}`
+            : `M${a} ${y} C${mid} ${y} ${mid} ${z} ${b} ${z}`} />;
+        })}
+      </svg>
+    );
+  }
+
+  return (
+    <figure className="grid gap-3">
+      <div role="img" aria-label={caption} className="doc-flow" data-stack={cols > 3 || undefined}
+        style={{ "--cols": cols, "--rows": rows } as CSSProperties}>
+        {connections(false)}
+        {cols > 3 && connections(true)}
+        {nodes.map(node => (
+          <span key={node.id} data-hot={node.hot || undefined} data-incoming={edges.some(([, to]) => to === node.id) || undefined}
+            style={{ "--col": node.col + 1, "--row": node.row + 1 } as CSSProperties}>
+            {node.label}
+          </span>
+        ))}
+      </div>
+      <figcaption className="text-meta text-muted">{caption}</figcaption>
+    </figure>
+  );
+}
+
 export function DocBlock({ block, repo }: { block: Block; repo?: string }) {
   switch (block.kind) {
     case "p":
       return <p className="max-w-[72ch] text-body text-fg"><Linkified text={block.text} /></p>;
     case "code":
+      return <CodeBlock {...block} />;
+    case "chart":
+      return <Chart {...block} />;
+    case "flow":
+      return <FlowGraph {...block} />;
+    case "image":
       return (
-        <figure className="overflow-hidden  bg-sunken">
-          <figcaption className="flex justify-between border-b border-line px-4 py-2 text-meta text-muted">
-            <span>{block.caption ?? ""}</span>
-            <span className="text-faint">{block.lang}</span>
-          </figcaption>
-          <pre tabIndex={0} className="thin-scroll overflow-x-auto p-4 text-meta leading-relaxed text-fg/90">
-            <code>{block.code}</code>
-          </pre>
+        <figure className="grid gap-3">
+          <img className="w-full rounded-xl border border-line" src={block.src} alt={block.alt}
+            loading="lazy" width={block.width} height={block.height} />
+          <figcaption className="text-meta text-muted">{block.caption}</figcaption>
         </figure>
       );
     case "list":

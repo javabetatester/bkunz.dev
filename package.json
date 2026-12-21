@@ -8,7 +8,8 @@
     "preview": "vite preview --outDir build/client --port 4173",
     "typecheck": "react-router typegen && tsc --noEmit",
     "ship": "pnpm build && wrangler deploy",
-    "ship:production": "pnpm build && wrangler deploy --env production",
+    "stats": "node scripts/repo-stats.mjs && node scripts/contributions.mjs",
+    "ship:production": "pnpm stats && pnpm build && wrangler deploy --env production",
     "lint:collision": "node scripts/lint-collision.mjs",
     "check": "pnpm typecheck && pnpm lint:collision"
   },

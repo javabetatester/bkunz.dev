@@ -22,6 +22,10 @@ const blockText = (b: Block): string => {
       return [b.head.join(" "), ...b.rows.map((r) => r.join(" "))].join(" ");
     case "files":
       return b.items.map((f) => `${f.path} ${f.note}`).join(" ");
+    case "image":
+    case "chart":
+    case "flow":
+      return b.caption;
     case "scene":
       return b.caption;
   }

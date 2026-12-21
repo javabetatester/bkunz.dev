@@ -15,6 +15,7 @@ const post: Post = {
       title: "Nothing borrowed",
       blocks: [
         { kind: "p", text: "In v0.4.0, of golangci-lint's 115 linters, 57 ran on our code, 57 ran the original analyzer untouched and 1 was partial. It worked, but half the engine wasn't ours, and you can't speed up what you don't control." },
+        { kind: "chart", title: "Linters running in our own code", bars: [{ label: "v0.4.0", value: 57, display: "57 / 115" }, { label: "v0.5.0", value: 115, display: "115 / 115", hot: true }], caption: "In v0.4.0 the other half was the original analyzer, hosted." },
         { kind: "p", text: "In v0.5.0 all 115 are native: 47 look only at syntax and 68 need types. That includes the 46 govet passes, staticcheck's 160 checks, revive's 105 rules and gocritic's 108 checkers." },
         { kind: "p", text: "golangci-lint still shows up in one situation: when your config asks for something vxlint doesn't run, like a custom plugin or a linter name it doesn't know." },
       ],
@@ -68,6 +69,7 @@ export const es: Post = {
       title: "Nada prestado",
       blocks: [
         { kind: "p", text: "En la v0.4.0, de los 115 linters de golangci-lint, 57 corrían con código nuestro, 57 corrían el analyzer original sin tocarlo y 1 era parcial. Funcionaba, pero la mitad del motor no era nuestra, y no puedes acelerar lo que no controlas." },
+        { kind: "chart", title: "Linters en código propio", bars: [{ label: "v0.4.0", value: 57, display: "57 / 115" }, { label: "v0.5.0", value: 115, display: "115 / 115", hot: true }], caption: "En la v0.4.0 la otra mitad era el analyzer original, alojado." },
         { kind: "p", text: "En la v0.5.0 los 115 son nativos: 47 miran solo la sintaxis y 68 necesitan tipos. Ahí entran los 46 passes de govet, los 160 checks de staticcheck, las 105 reglas de revive y los 108 checkers de gocritic." },
         { kind: "p", text: "golangci-lint todavía aparece en una situación: cuando tu config pide algo que vxlint no corre, como un plugin propio o un nombre de linter que no conoce." },
       ],
@@ -113,51 +115,52 @@ export const es: Post = {
 export const ptBr: Post = {
   ...base,
   tags: [...base.tags],
-  title: "vxc v0.5.0: os 115 linters, sem motor emprestado",
-  summary: "Todo linter do golangci-lint 2.15.0 agora roda em código do próprio vxc. Em 100 repositórios públicos, nenhum achado de linter ligado deu diferente.",
+  title: "vxc v0.5.0: os 115 linters em código próprio",
+  summary: "Todo linter do golangci-lint 2.15.0 agora roda em código do próprio vxc. Em 100 repositórios públicos, nenhum resultado de linter ativo foi diferente.",
   sections: [
     {
       id: "native",
-      title: "Nada emprestado",
+      title: "Tudo em código próprio",
       blocks: [
-        { kind: "p", text: "Na v0.4.0, dos 115 linters do golangci-lint, 57 rodavam em código nosso, 57 rodavam o analyzer original sem mexer e 1 era parcial. Funcionava, só que metade do motor não era nossa, e tu não acelera o que não controla." },
-        { kind: "p", text: "Na v0.5.0 os 115 são nativos: 47 olham só a sintaxe e 68 precisam de tipo. Entram aí os 46 passes do govet, os 160 checks do staticcheck, as 105 regras do revive e os 108 checkers do gocritic." },
-        { kind: "p", text: "O golangci-lint ainda aparece numa situação: quando a tua config pede algo que o vxlint não roda, tipo um plugin próprio ou um nome de linter que ele não conhece." },
+        { kind: "p", text: "Na v0.4.0, dos 115 linters do golangci-lint, 57 rodavam em código nosso, 57 rodavam o analyzer original sem alterações e 1 era parcial. Funcionava, só que metade do motor não era nossa, e tu não acelera o que não controla." },
+        { kind: "chart", title: "Linters em código próprio", bars: [{ label: "v0.4.0", value: 57, display: "57 / 115" }, { label: "v0.5.0", value: 115, display: "115 / 115", hot: true }], caption: "Na v0.4.0 a outra metade era o analyzer original, hospedado." },
+        { kind: "p", text: "Na v0.5.0 os 115 são nativos: 47 analisam apenas a sintaxe e 68 precisam de tipos. Isso inclui os 46 passes do govet, os 160 checks do staticcheck, as 105 regras do revive e os 108 checkers do gocritic." },
+        { kind: "p", text: "O golangci-lint ainda aparece em uma situação: quando a tua configuração pede algo que o vxlint não roda, como um plugin próprio ou um nome de linter que ele não conhece." },
       ],
     },
     {
       id: "parity",
-      title: "Tá, mas bateu?",
+      title: "Tá, mas o resultado é o mesmo?",
       blocks: [
-        { kind: "p", text: "Reescrever linter é fácil. O difícil é dar exatamente a mesma resposta, até nas esquisitas. Então voltou tudo pros 100 repositórios públicos, em commit fixo, 62 com config própria e 38 no padrão:" },
-        { kind: "table", head: ["Resultado", "Config do jeito que tá", "Depois do vxc migrate"], rows: [
-          ["Mesmos achados e exit code", "91", "90"],
-          ["Só muda em pacote que não carrega", "8", "9"],
-          ["As duas falham igual", "1", "1"],
-          ["Achado diferente de linter ligado", "0", "0"],
+        { kind: "p", text: "Reescrever linter é fácil, difícil é dar exatamente a mesma resposta, até nos casos esquisitos. Então voltamos nos mesmos 100 repositórios públicos, em commits fixos, 62 com configuração própria e 38 com a padrão:" },
+        { kind: "table", head: ["Resultado", "Configuração original", "Depois do vxc migrate"], rows: [
+          ["Mesmos resultados e código de saída", "91", "90"],
+          ["Diferença só em pacotes que não carregam", "8", "9"],
+          ["As duas falham da mesma forma", "1", "1"],
+          ["Diferença em linter ativo", "0", "0"],
         ] },
-        { kind: "p", text: "Esses 8 são pacotes que nem carregam naquele commit: código gerado que ninguém commitou, embed de um arquivo de build, header de C faltando. As duas ferramentas reclamam do pacote quebrado de um jeito diferente." },
+        { kind: "p", text: "Nesses 8, há pacotes que nem carregam naquele commit: código gerado que não foi commitado, embed de um arquivo de build, header de C ausente. As duas ferramentas relatam o pacote quebrado de formas diferentes." },
       ],
     },
     {
       id: "more",
-      title: "O que mais veio junto",
+      title: "O que mais mudou",
       blocks: [
         { kind: "code", lang: "sh", code: install, caption: "Baixa o arquivo da tua plataforma, confere o SHA-256 e instala em ~/.local/bin." },
         { kind: "list", items: [
-          "`silent-skip`, regra nova que pega teste pulado sem motivo escrito. Skip calado é teste que morreu e ninguém enterrou.",
-          "A Action ganhou `install-only`: bota o vxc no PATH e para por aí, pra quem quer rodar o comando por conta.",
+          "`silent-skip`, regra nova que encontra testes pulados sem motivo escrito. Um teste pulado em silêncio é um teste que deixou de existir sem ninguém notar.",
+          "A Action ganhou `install-only`: coloca o vxc no PATH e para por aí, para quem prefere rodar o comando por conta própria.",
           "vxtest, em preview: aceita as flags do `go test` e roda só os pacotes que a tua mudança pode afetar.",
-          "vxaudit, módulo novo que procura teste que não tem como falhar.",
+          "vxaudit, módulo novo que procura testes que não têm como falhar.",
         ] },
-        { kind: "callout", tone: "note", text: "Sobre o vxtest, sem enrolar: em repositório pequeno, no runner do GitHub, ele não mostra ganho sobre o go test e pode ficar mais lento depois de uma edição. Por isso tá escrito preview." },
+        { kind: "callout", tone: "note", text: "Sobre o vxtest eu vou ser bem sincero, em repositório pequeno, no runner do GitHub, ele não mostra ganho sobre o go test e pode ficar mais lento depois de uma edição. Por isso ele está marcado como preview." },
       ],
     },
     {
       id: "out",
       title: "O que ficou de fora",
       blocks: [
-        { kind: "p", text: "Ainda não tem `--fix`, não tem language server pro `vxc lint`, e falta a severidade que o gosec dá pra cada achado quando nenhuma regra tua define uma. Tá na nota da release com o número da issue, porque descobrir de surpresa é pior." },
+        { kind: "p", text: "Ainda não há `--fix` nem language server para o `vxc lint`, e falta a severidade que o gosec atribui a cada resultado quando nenhuma regra tua define uma. Está tudo na nota da release com o número da issue, porque descobrir de surpresa é bem pior." },
       ],
     },
   ],
