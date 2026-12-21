@@ -36,7 +36,7 @@ const ptBr: Copy = {
     line: ["Ferramenta boa é aquela que você nem percebe que ", "rodou", "."],
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
     lead: "Ferramentas para desenvolvedores, medidas contra o que já existe.",
-    graph: "Grafo de um pipeline: o commit passa por lint e build, os testes se dividem em três shards e tudo converge no merge. O caminho crítico está em destaque.",
+    graph: "Grafo de projetos: Bernardo Kunz no centro, ligado aos projetos da versatile.sh",
   },
   products: {
     title: "Projetos recentes",
@@ -75,7 +75,7 @@ const en: Copy = {
     line: ["A good tool is one you never notice ", "running", "."],
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
     lead: "Tools for developers, measured against what already exists.",
-    graph: "A pipeline graph: the commit goes through lint and build, tests split into three shards and everything converges on the merge. The critical path is highlighted.",
+    graph: "Project graph: Bernardo Kunz at the centre, connected to the versatile.sh projects",
   },
   products: {
     title: "Recent projects",
@@ -114,7 +114,7 @@ const es: Copy = {
     line: ["Una buena herramienta es la que ni notas que ", "corrió", "."],
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
     lead: "Herramientas para desarrolladores, medidas contra lo que ya existe.",
-    graph: "Grafo de un pipeline: el commit pasa por lint y build, los tests se dividen en tres shards y todo converge en el merge. El camino crítico está destacado.",
+    graph: "Grafo de proyectos: Bernardo Kunz en el centro, conectado a los proyectos de versatile.sh",
   },
   products: {
     title: "Proyectos recientes",
