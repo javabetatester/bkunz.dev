@@ -32,6 +32,7 @@ const post: Post = {
       title: "The numbers, with their conditions",
       blocks: [
         { kind: "p", text: "We ran it on 100 public Go repositories, each with its own config, both tools in the same job on 4 vCPU GitHub runners. The timing only counts where both found the same things, because comparing speed with different results is comparing nothing. 67 were left." },
+        { kind: "chart", title: "Lint of kubernetes, empty caches", bars: [{ label: "golangci-lint 2.15.0", value: 865.2, display: "865.2 s" }, { label: "vxc v0.4.0", value: 45.3, display: "45.3 s", hot: true }], caption: "Same repository, same config, same 4 vCPU runner. Shorter is better." },
         { kind: "table", head: ["Scenario", "Median", "Range or time"], rows: [
           ["Empty caches", "6.80x faster", "1.32x to 41.46x"],
           ["After editing one file", "2.57x faster", "lowest 1.27x"],
@@ -81,6 +82,7 @@ export const es: Post = {
       title: "Los números, con la condición al lado",
       blocks: [
         { kind: "p", text: "Lo corrimos en 100 repositorios Go públicos, cada uno con su config, las dos herramientas en el mismo job en un runner de 4 vCPU de GitHub. El tiempo solo cuenta donde las dos encontraron lo mismo, porque comparar velocidad con resultados distintos es comparar nada. Quedaron 67." },
+        { kind: "chart", title: "Lint de kubernetes, cachés vacíos", bars: [{ label: "golangci-lint 2.15.0", value: 865.2, display: "865,2 s" }, { label: "vxc v0.4.0", value: 45.3, display: "45,3 s", hot: true }], caption: "Mismo repositorio, misma config, mismo runner de 4 vCPU. Más corto es mejor." },
         { kind: "table", head: ["Escenario", "Mediana", "Rango o tiempo"], rows: [
           ["Caché vacío", "6,80x más rápido", "de 1,32x a 41,46x"],
           ["Después de editar un archivo", "2,57x más rápido", "mínimo 1,27x"],
@@ -106,22 +108,22 @@ export const ptBr: Post = {
   ...base,
   tags: [...base.tags],
   title: "vxc v0.4.0: mesmo resultado, menos espera",
-  summary: "O vxc agora lê o seu .golangci.yml como ele está. Nos 67 repositórios em que as duas ferramentas encontraram os mesmos problemas, a mediana foi 6,80x mais rápida com cache vazio.",
+  summary: "O vxc agora lê o teu .golangci.yml como ele está. Nos 67 repositórios em que as duas ferramentas encontraram os mesmos problemas, a mediana foi 6,80x mais rápida com cache vazio.",
   sections: [
     {
       id: "what",
       title: "Um binário, três comandos",
       blocks: [
-        { kind: "p", text: "Nesta versão o vxc virou uma ferramenta que se pode usar em um projeto real: `vxc lint`, `vxc fmt` e `vxc migrate`. Também é a primeira release com binários prontos para a GitHub Action baixar." },
+        { kind: "p", text: "Aqui o vxc virou ferramenta de verdade, daquelas que tu bota em um projeto e usa: `vxc lint`, `vxc fmt` e `vxc migrate`. Também é a primeira release com binários prontos para a GitHub Action baixar." },
         { kind: "code", lang: "sh", code: install },
-        { kind: "p", text: "A parte mais importante para mim: você não precisa reescrever a sua configuração. O `vxc lint` lê o `.golangci.yml` que você já tem e reporta o que o golangci-lint 2.15.0 reporta. Se a configuração ativa um linter que o vxc não tem, ele chama o golangci-lint apenas para esse linter e reúne os resultados." },
+        { kind: "p", text: "A parte que mais me importa é que tu não precisa reescrever a tua configuração, o `vxc lint` lê o `.golangci.yml` que tu já tem e reporta o que o golangci-lint 2.15.0 reporta. Se a configuração ativa um linter que o vxc não tem, ele chama o golangci-lint apenas para esse linter e reúne os resultados." },
       ],
     },
     {
       id: "how",
       title: "Para onde o tempo ia",
       blocks: [
-        { kind: "p", text: "Muitas regras não precisam de informação de tipos, apenas do arquivo já analisado. Por isso o vxlint roda essas regras assim que cada arquivo sai do parser, sem carregar pacote. O que precisa de tipos roda um pacote por vez, com cache por pacote." },
+        { kind: "p", text: "Bah, um monte de regra nem precisa saber de tipo, só do arquivo já lido e deu. Daí o vxlint roda essas regras assim que cada arquivo sai do parser, sem carregar pacote. O que precisa de tipos roda um pacote por vez, com cache por pacote." },
         { kind: "p", text: "O formatter segue a mesma ideia. gofmt, gofumpt, goimports, gci e golines viraram uma única passada em cada arquivo, e a saída é igual, byte a byte, à de rodar cada um na ordem do golangci-lint." },
       ],
     },
@@ -129,14 +131,15 @@ export const ptBr: Post = {
       id: "numbers",
       title: "Os números, com as condições",
       blocks: [
-        { kind: "p", text: "Rodamos as duas ferramentas em 100 repositórios Go públicos, cada um com a própria configuração, no mesmo job, em runners de 4 vCPUs do GitHub. O tempo só conta onde as duas encontraram os mesmos problemas, porque comparar a velocidade de resultados diferentes não diz nada. Sobraram 67." },
+        { kind: "p", text: "A gente rodou as duas ferramentas em 100 repositórios Go públicos, cada um com a própria configuração, no mesmo job, em runners de 4 vCPUs do GitHub. O tempo só conta onde as duas encontraram os mesmos problemas, porque comparar velocidade com resultado diferente é comparar nada. Sobraram 67." },
+        { kind: "chart", title: "Lint do kubernetes, cache vazio", bars: [{ label: "golangci-lint 2.15.0", value: 865.2, display: "865,2 s" }, { label: "vxc v0.4.0", value: 45.3, display: "45,3 s", hot: true }], caption: "Mesmo repositório, mesma configuração, mesmo runner de 4 vCPUs. Quanto menor, melhor." },
         { kind: "table", head: ["Cenário", "Mediana", "Faixa ou tempo"], rows: [
           ["Cache vazio", "6,80x mais rápido", "de 1,32x a 41,46x"],
           ["Depois de editar um arquivo", "2,57x mais rápido", "menor 1,27x"],
           ["kubernetes, cache vazio", "19,0x mais rápido", "de 865,2 s para 45,3 s"],
           ["kubernetes, depois de editar", "3,66x mais rápido", "de 40,9 s para 10,7 s"],
         ] },
-        { kind: "p", text: "O vxc ganhou em 52 dos 67 por uma diferença maior que o ruído da própria máquina e não perdeu em nenhum. Os outros 15 rodaram em uma versão do Go sem faixa de ruído medida e, por isso, ficam sem veredito." },
+        { kind: "p", text: "O vxc ganhou em 52 dos 67 por uma diferença maior que o ruído da própria máquina e não perdeu em nenhum, os outros 15 rodaram em uma versão do Go sem faixa de ruído medida e, por isso, ficam sem veredito." },
         { kind: "p", text: "Quanto aos resultados, 90 repositórios foram idênticos e 10 tinham uma diferença conhecida, explicada pela configuração deles." },
       ],
     },
@@ -144,8 +147,8 @@ export const ptBr: Post = {
       id: "jump",
       title: "Por que pular da 0.1 para a 0.4",
       blocks: [
-        { kind: "p", text: "Por causa de tags antigas. O repositório teve uma história anterior com v0.2.0 e v0.3.0, e o `go install @latest` continuava instalando essas versões. O proxy do Go não esquece uma tag, então apagar não adianta. A saída foi marcar as duas como retiradas e publicar um número maior." },
-        { kind: "p", text: "Aprendi da pior forma: em Go, uma tag é para sempre. Pense bem antes de publicar uma." },
+        { kind: "p", text: "Por causa de tag antiga. O repositório teve uma história anterior com v0.2.0 e v0.3.0, e o `go install @latest` continuava instalando essas versões. O proxy do Go não esquece uma tag, então apagar não adianta. A saída foi marcar as duas como retiradas e publicar um número maior." },
+        { kind: "p", text: "Aprendi do jeito chato, em Go tag é para sempre. Pensa bem antes de publicar uma." },
       ],
     },
   ],

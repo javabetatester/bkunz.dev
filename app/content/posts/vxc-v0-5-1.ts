@@ -16,6 +16,7 @@ const post: Post = {
       title: "What happened",
       blocks: [
         { kind: "p", text: "Rewriting 115 linters went fine. What broke was a sentence. In v0.5.0 every job that used the vxc Action failed in \"Set up job\", before running a single line of ours." },
+        { kind: "flow", nodes: [{ id: "w", label: "workflow", col: 0, row: 0 }, { id: "s", label: "Set up job", col: 1, row: 0 }, { id: "y", label: "action.yml", col: 2, row: 0, hot: true }, { id: "v", label: "vxc lint", col: 3, row: 0 }], edges: [["w", "s"], ["s", "y"]], caption: "It stopped at the third node, vxc never got to run." },
         { kind: "code", lang: "yaml", code: before, caption: "v0.5.0. Look at the middle of the sentence: \"stops: it\"." },
         { kind: "p", text: "In YAML, a colon followed by a space separates a key from its value. In text without quotes, the parser reaches \"stops: it\", thinks another key is starting and gives up on the file. It wasn't logic, it was punctuation." },
       ],
@@ -50,6 +51,7 @@ export const es: Post = {
       title: "Qué pasó",
       blocks: [
         { kind: "p", text: "Reescribir 115 linters salió bien. Lo que se rompió fue una frase. En la v0.5.0, todo job que usaba la Action de vxc fallaba en \"Set up job\", antes de correr una sola línea nuestra." },
+        { kind: "flow", nodes: [{ id: "w", label: "workflow", col: 0, row: 0 }, { id: "s", label: "Set up job", col: 1, row: 0 }, { id: "y", label: "action.yml", col: 2, row: 0, hot: true }, { id: "v", label: "vxc lint", col: 3, row: 0 }], edges: [["w", "s"], ["s", "y"]], caption: "Se detuvo en el tercer nodo, vxc nunca llegó a correr." },
         { kind: "code", lang: "yaml", code: before, caption: "v0.5.0. Mira la mitad de la frase: \"stops: it\"." },
         { kind: "p", text: "En YAML, dos puntos seguidos de un espacio separan la clave del valor. En un texto sin comillas, el parser llega a \"stops: it\", cree que empieza otra clave y abandona el archivo. No era lógica, era puntuación." },
       ],
@@ -83,8 +85,9 @@ export const ptBr: Post = {
       id: "what",
       title: "O que aconteceu",
       blocks: [
-        { kind: "p", text: "Reescrever 115 linters deu certo. O que quebrou foi uma frase. Na v0.5.0, todo job que usava a Action do vxc falhava no \"Set up job\", antes de executar qualquer linha nossa." },
-        { kind: "code", lang: "yaml", code: before, caption: "v0.5.0. Repare no meio da frase: \"stops: it\"." },
+        { kind: "p", text: "Reescrever 115 linters deu certo, o que quebrou foi uma frase. Capaz, né? Na v0.5.0, todo job que usava a Action do vxc falhava no \"Set up job\", antes de executar qualquer linha nossa." },
+        { kind: "flow", nodes: [{ id: "w", label: "workflow", col: 0, row: 0 }, { id: "s", label: "Set up job", col: 1, row: 0 }, { id: "y", label: "action.yml", col: 2, row: 0, hot: true }, { id: "v", label: "vxc lint", col: 3, row: 0 }], edges: [["w", "s"], ["s", "y"]], caption: "Parou no terceiro nó, o vxc nem chegou a rodar." },
+        { kind: "code", lang: "yaml", code: before, caption: "v0.5.0. Repara no meio da frase: \"stops: it\"." },
         { kind: "p", text: "Em YAML, dois-pontos seguidos de espaço separam a chave do valor. Em um texto sem aspas, o parser chega a \"stops: it\", entende que está começando outra chave e desiste do arquivo. Não era lógica, era pontuação." },
       ],
     },
@@ -93,14 +96,14 @@ export const ptBr: Post = {
       title: "A correção",
       blocks: [
         { kind: "code", lang: "yaml", code: after, caption: "v0.5.1. A mesma frase, com aspas." },
-        { kind: "p", text: "Duas aspas, uma release. A v0.5.0 saiu às 04:50 UTC e a v0.5.1 às 13:51 do mesmo dia. Se você fixou `versatile-sh/vxc@v0.5.0` em um workflow, mude para `v0.5.1`. Os binários da v0.5.0 nunca foram o problema." },
+        { kind: "p", text: "Duas aspas, uma release. A v0.5.0 saiu às 04:50 UTC e a v0.5.1 às 13:51 do mesmo dia. Se tu fixou `versatile-sh/vxc@v0.5.0` em um workflow, passa para `v0.5.1`. Os binários da v0.5.0 nunca foram o problema." },
       ],
     },
     {
       id: "lesson",
       title: "O que fica",
       blocks: [
-        { kind: "p", text: "O parser não quer saber o que você quis dizer. Ele lê o que está escrito, e dois caracteres bastaram para que lesse outra coisa." },
+        { kind: "p", text: "O parser não quer saber o que tu quis dizer, ele lê o que está escrito, e dois caracteres bastaram para ele ler outra coisa." },
         { kind: "p", text: "Um arquivo que ninguém vê como código continua sendo uma interface. Um campo de descrição derruba a produção tanto quanto um ponteiro nulo, então ele também precisa passar por um parser real antes da tag, como todo o resto." },
       ],
     },

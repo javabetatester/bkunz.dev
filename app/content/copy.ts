@@ -10,15 +10,18 @@ export type Tab = (typeof TABS)[number];
 
 export type FocusItem = { id: "devx" | "tooling" | "platform" | "ai"; title: string; body: string };
 
-/** `hero.line` is the headline in three parts; the middle one carries the emphasis. */
+/** `hero.line` is two rows: `first`, then `before` + underlined `under` + `between` + bubble `word` + `after`. */
 export type Copy = {
   meta: { title: string; description: string };
   nav: Record<Tab, string>;
-  hero: { name: string; line: [string, string, string]; roles: string[]; lead: string; graph: string };
+  hero: { name: string; line: { first: string; before: string; under: string; between: string; word: string; after: string }; roles: string[]; lead: string; graph: string };
   products: { title: string; read: string; code: string; site: string };
   focus: { title: string; items: FocusItem[] };
   background: { title: string; body: string };
+  about: { title: string; body: string };
+  track: { title: string; all: string };
   recent: { title: string; all: string };
+  graph: { hint: string; has: string; links: string; repo: string; site: string; post: string; doc: string; close: string };
   theme: { label: string; light: string; dark: string };
   notFound: { title: string; body: string; back: string };
   footer: string;
@@ -33,7 +36,7 @@ const ptBr: Copy = {
   nav: { whoami: "Início", work: "Trajetória", projects: "Projetos", posts: "Textos" },
   hero: {
     name: "Bernardo Kunz",
-    line: ["Ferramenta boa é aquela que você nem percebe que ", "rodou", "."],
+    line: { first: "Ferramenta boa é aquela", before: "que tu ", under: "nem percebe", between: " que ", word: "rodou", after: "." },
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
     lead: "Ferramentas para desenvolvedores, medidas contra o que já existe.",
     graph: "Grafo de projetos: Bernardo Kunz no centro, ligado aos projetos da versatile.sh",
@@ -48,7 +51,7 @@ const ptBr: Copy = {
     title: "Onde concentro meu trabalho",
     items: [
       { id: "devx", title: "DevX", body: "Uma verificação lenta é uma verificação que as pessoas pulam. Eu reduzo a espera entre salvar o arquivo e saber se está tudo certo." },
-      { id: "tooling", title: "Tooling", body: "Linter, formatter, runner. O resultado precisa ser igual ao da ferramenta que você já usa, em menos tempo." },
+      { id: "tooling", title: "Tooling", body: "Linter, formatter, runner. O resultado precisa ser igual ao da ferramenta que tu já usa, em menos tempo." },
       { id: "platform", title: "Platform", body: "CI, cache, shards e runners. Pipelines que mostram o que estão fazendo e para onde vai o tempo." },
       { id: "ai", title: "AI Engineering", body: "Agentes com ferramentas, permissões e avaliações. Um prompt novo só entra se superar o antigo nos mesmos casos." },
     ],
@@ -57,6 +60,9 @@ const ptBr: Copy = {
     title: "De onde vem essa experiência",
     body: "Desde 2016 trabalho perto do limite: uma rede de jogos com mais de 40 mil jogadores simultâneos e p99 abaixo de 50 ms, anti-cheat dentro do pipeline de rede, engenharia reversa, cobrança em Kafka. Sistemas distribuídos e segurança me ensinaram a desconfiar de tudo o que não medi.",
   },
+  about: { title: "Quem eu sou", body: "Sou o Bernardo Kunz, engenheiro de software, gaúcho. Passei dez anos em sistema que não pode cair, de rede de jogo com mais de 40 mil jogadores ao mesmo tempo até cobrança em Kafka, e hoje eu boto isso em ferramenta para quem escreve código." },
+  track: { title: "Por onde eu passei", all: "Trajetória completa" },
+  graph: { hint: "Arrasta os nós, passa o mouse e clica para abrir.", has: "O que tem", links: "Ligado a", repo: "Repositório", site: "Site", post: "Ler o texto", doc: "Doc técnica", close: "Fechar" },
   recent: { title: "Textos", all: "Todos os textos" },
   theme: { label: "Tema", light: "Claro", dark: "Escuro" },
   notFound: { title: "Nó sem arestas", body: "Nenhum caminho chega até aqui. Esta página não existe.", back: "Voltar ao início" },
@@ -72,7 +78,7 @@ const en: Copy = {
   nav: { whoami: "Home", work: "Work", projects: "Projects", posts: "Writing" },
   hero: {
     name: "Bernardo Kunz",
-    line: ["A good tool is one you never notice ", "running", "."],
+    line: { first: "A good tool is one", before: "you ", under: "never notice", between: " ", word: "running", after: "." },
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
     lead: "Tools for developers, measured against what already exists.",
     graph: "Project graph: Bernardo Kunz at the centre, connected to the versatile.sh projects",
@@ -96,6 +102,9 @@ const en: Copy = {
     title: "Where this comes from",
     body: "Since 2016 I've worked close to the limit: a game network with 40k+ concurrent players and p99 under 50 ms, anti-cheat inside the network pipeline, reverse engineering, billing on Kafka. Distributed systems and security taught me to distrust anything I haven't measured.",
   },
+  about: { title: "Who I am", body: "I'm Bernardo Kunz, a software engineer from southern Brazil. I spent ten years on systems that can't go down, from a game network with 40k+ concurrent players to billing on Kafka, and today I put that into tools for people who write code." },
+  track: { title: "Where I've been", all: "Full history" },
+  graph: { hint: "Drag the nodes, hover them and click to open.", has: "What's in it", links: "Connected to", repo: "Repository", site: "Site", post: "Read the post", doc: "Technical doc", close: "Close" },
   recent: { title: "Writing", all: "All posts" },
   theme: { label: "Theme", light: "Light", dark: "Dark" },
   notFound: { title: "Node without edges", body: "No path leads here. This page doesn't exist.", back: "Back to the start" },
@@ -111,7 +120,7 @@ const es: Copy = {
   nav: { whoami: "Inicio", work: "Trayectoria", projects: "Proyectos", posts: "Textos" },
   hero: {
     name: "Bernardo Kunz",
-    line: ["Una buena herramienta es la que ni notas que ", "corrió", "."],
+    line: { first: "Una buena herramienta es", before: "la que ", under: "ni notas", between: " que ", word: "corrió", after: "." },
     roles: ["DevX", "Tooling", "Platform", "AI Engineering"],
     lead: "Herramientas para desarrolladores, medidas contra lo que ya existe.",
     graph: "Grafo de proyectos: Bernardo Kunz en el centro, conectado a los proyectos de versatile.sh",
@@ -135,6 +144,9 @@ const es: Copy = {
     title: "De dónde viene esto",
     body: "Desde 2016 trabajo cerca del límite: una red de juegos con más de 40k jugadores simultáneos y p99 por debajo de 50 ms, anti-cheat dentro del pipeline de red, ingeniería inversa, cobros sobre Kafka. Los sistemas distribuidos y la seguridad me enseñaron a desconfiar de todo lo que no medí.",
   },
+  about: { title: "Quién soy", body: "Soy Bernardo Kunz, ingeniero de software del sur de Brasil. Pasé diez años en sistemas que no pueden caerse, de una red de juegos con más de 40 mil jugadores a la vez hasta cobros sobre Kafka, y hoy pongo eso en herramientas para quien escribe código." },
+  track: { title: "Por dónde pasé", all: "Trayectoria completa" },
+  graph: { hint: "Arrastra los nodos, pasa el mouse y haz clic para abrir.", has: "Qué tiene", links: "Conectado a", repo: "Repositorio", site: "Sitio", post: "Leer el texto", doc: "Doc técnica", close: "Cerrar" },
   recent: { title: "Textos", all: "Todos los textos" },
   theme: { label: "Tema", light: "Claro", dark: "Oscuro" },
   notFound: { title: "Nodo sin aristas", body: "Ningún camino llega hasta aquí. Esta página no existe.", back: "Volver al inicio" },

@@ -26,7 +26,7 @@ export const PRODUCTS: Product[] = [
     command: "vxc lint",
     tagline: { "pt-br": "Lint e formatação para Go", en: "Lint and format for Go", es: "Lint y format para Go" },
     body: {
-      "pt-br": "Lê o seu .golangci.yml como ele está, encontra o mesmo que o golangci-lint e termina antes.",
+      "pt-br": "Lê o teu .golangci.yml como ele está, encontra o mesmo que o golangci-lint e termina antes.",
       en: "Reads your .golangci.yml as it is, finds what golangci-lint finds, and finishes first.",
       es: "Lee tu .golangci.yml tal como está, encuentra lo mismo que golangci-lint y termina antes.",
     },
