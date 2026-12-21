@@ -25,7 +25,7 @@ const blockText = (b: Block): string => {
     case "image":
     case "chart":
     case "flow":
-      return block.caption;
+      return b.caption;
     case "scene":
       return b.caption;
   }

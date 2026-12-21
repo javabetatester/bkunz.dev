@@ -1,7 +1,7 @@
 .project-graph {
   position:relative;
   width:min(1120px,100% - 2.5rem);
-  height:680px;
+  height:760px;
   margin:4rem auto 0;
   color:var(--color-fg);
 }
@@ -9,10 +9,6 @@
 .project-graph > svg > g:last-child {display:none}
 .project-graph > svg g g {color:var(--color-line-strong);transition:opacity .2s,color .2s}
 .project-graph > svg path {stroke:currentColor;fill:none}
-.project-graph > svg g.cross {color:color-mix(in srgb,var(--color-fg) 32%,var(--color-canvas))}
-.project-graph .cross path {stroke-dasharray:3 4}
-.project-graph .cross circle {fill:currentColor}
-.project-graph .cross circle:not([cx]) {display:none}
 .project-graph > svg g[data-active] {color:var(--color-fg)}
 .project-graph[data-highlight] > svg g g:not([data-active]) {opacity:.3}
 .project-graph[data-highlight] .graph-node:not([data-active]) :is(img,.graph-label > span,.project-logo:empty) {opacity:.3}
@@ -36,9 +32,9 @@
 .graph-node:hover {text-decoration:none}
 .graph-node[data-dragging] {cursor:grabbing;z-index:2}
 .graph-node :is(img,.graph-label > span,.project-logo) {transition:opacity .2s}
-.graph-owner {width:84px;aspect-ratio:1;border-radius:50%;background:var(--color-canvas)}
+.graph-owner {width:124px;z-index:1;aspect-ratio:1;border-radius:50%;background:var(--color-canvas)}
 .graph-owner img {width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.graph-hub {--logo-size:60px}
+.graph-hub {--logo-size:36px}
 .graph-main {--logo-size:48px}
 .graph-side {--logo-size:34px}
 .graph-personal {--logo-size:10px}
@@ -51,7 +47,7 @@
   border:1px solid var(--color-line-strong);
   border-radius:999px;
 }
-.graph-node .project-logo[data-wide] img {height:22px;width:99.32px}
+.graph-node .project-logo[data-wide] img {height:18px;width:53px}
 .graph-label {
   position:absolute;
   top:calc(50% + var(--logo-size) / 2 + 5px);
@@ -85,13 +81,13 @@
 .graph-tip p {margin-top:8px}
 .graph-hint {text-align:center;font-size:12px;color:var(--color-faint);margin:1rem auto 0;width:calc(100% - 2.5rem)}
 @media (width < 48rem) {
-  .project-graph {height:760px}
+  .project-graph {height:800px}
   .project-graph > svg > g:first-child {display:none}
   .project-graph > svg > g:last-child {display:inline}
   .graph-node {left:var(--phone-x);top:var(--phone-y);font-size:12px}
-  .graph-owner {width:64px}
+  .graph-owner {width:88px}
   .graph-main {--logo-size:40px}
-  .graph-node .project-logo[data-wide] img {height:16px;width:72.23px}
+  .graph-node .project-logo[data-wide] img {height:15px;width:44px}
   .graph-label {max-width:min(150px,36vw)}
   .graph-node:not(.graph-main) .graph-mini {display:none}
 }

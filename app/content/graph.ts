@@ -14,7 +14,7 @@ export type NodeMedia =
 export type GraphNode = {
   id: NodeId;
   name: string;
-  parent: "me" | "versatile";
+  parent: "me" | NodeId;
   rank: "hub" | "main" | "side" | "personal";
   logo?: { light: string; dark?: string; wide?: boolean };
   repo?: string;
@@ -69,7 +69,7 @@ export const NODES: GraphNode[] = [
     media: [{ kind: "terminal", lang: "sh", code: "cd your-module\nvxc migrate   # .golangci.yml -> vxc.yml\nvxc lint\nvxc fmt", caption: { "pt-br": "Três comandos e era isso.", en: "Three commands and that's it.", es: "Tres comandos y listo." } }],
   },
   {
-    id: "vtc", name: "vtc", parent: "versatile", rank: "main",
+    id: "vtc", name: "vtc", parent: "vxc", rank: "main",
     logo: { light: "/logos/vtc-light.svg", dark: "/logos/vtc-dark.svg", wide: true },
     repo: gh("versatile-sh/vtc"), post: "vtc-split-tests-and-prove-it", stack: "Go",
     mini: { "pt-br": "coordenador de testes", en: "test coordinator", es: "coordinador de tests" },
@@ -86,7 +86,7 @@ export const NODES: GraphNode[] = [
     media: [{ kind: "terminal", lang: "text", code: "$ vtc compare\nSAME  go-build\nSAME  go-vet\nSAME  go-test-race-count-1", caption: { "pt-br": "A prova: paralelo contra serial, passo por passo.", en: "The proof: parallel against serial, step by step.", es: "La prueba: paralelo contra serial, paso a paso." } }],
   },
   {
-    id: "shinsoku", name: "shinsoku", parent: "versatile", rank: "main",
+    id: "shinsoku", name: "shinsoku", parent: "vxc", rank: "main",
     logo: { light: "/logos/shinsoku.svg" },
     repo: gh("versatile-sh/shinsoku"), post: "shinsoku-a-cache-that-earns-trust", stack: "Go",
     mini: { "pt-br": "task runner com cache", en: "task runner with a cache", es: "task runner con caché" },

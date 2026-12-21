@@ -87,9 +87,8 @@ header:has(h1) :is(.links,.flex,ul),.page:has(> h1) > .links,article:has(> h1) >
 .bubble-word {user-select:none}
 .bubble-word::selection {background:transparent;color:inherit}
 .underlined {display:inline-block;position:relative}
-.underlined svg {position:absolute;left:0;bottom:-.12em;width:100%;height:.16em;overflow:visible}
-.underlined path {fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;animation:underline-in .6s ease-out}
-@keyframes underline-in {from {stroke-dashoffset:1}}
+.underlined::after {content:"";position:absolute;inset:auto 0 -.04em;height:2px;border-radius:2px;background:currentColor;transform-origin:left;animation:underline-in .6s ease-out}
+@keyframes underline-in {from {transform:scaleX(0)}}
 @media (width >= 48rem) {
   .headline-end {display:block;white-space:nowrap}
 }

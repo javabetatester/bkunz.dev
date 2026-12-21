@@ -8,24 +8,21 @@ import "./ProjectGraph.css";
 
 type Id = NodeId | "me";
 const homes: Record<Id, [number, number, number, number]> = {
-  me: [50, 47, 50, 40],
-  versatile: [50, 20, 50, 14],
-  vxc: [27, 33, 18, 25],
-  vtc: [24, 62, 18, 47],
-  shinsoku: [41, 80, 28, 64],
-  mitoshi: [10, 47, 18, 82],
-  "go-lint": [13, 16, 17, 5],
-  "connector-engine": [74, 30, 82, 25],
-  "live-platform": [90, 14, 83, 5],
-  "agents-vault": [90, 48, 83, 44],
-  "hydra-ensemble": [69, 71, 74, 66],
-  "omarchy-omakase": [86, 84, 76, 84],
+  me: [50, 42, 50, 34],
+  versatile: [50, 64, 50, 51],
+  vxc: [31, 76, 30, 64],
+  vtc: [15, 89, 20, 81],
+  shinsoku: [43, 89, 58, 84],
+  mitoshi: [11, 58, 18, 46],
+  "go-lint": [13, 28, 14, 27],
+  "connector-engine": [64, 84, 77, 67],
+  "live-platform": [88, 58, 84, 46],
+  "agents-vault": [87, 28, 85, 27],
+  "hydra-ensemble": [33, 11, 23, 7],
+  "omarchy-omakase": [67, 11, 77, 7],
 };
 
-const edges = [
-  ...NODES.map(({ parent, id }) => ({ from: parent, to: id, cross: false })),
-  ...LINKS_BETWEEN.map(({ from, to }) => ({ from, to, cross: true })),
-];
+const edges = NODES.map(({ parent, id }) => ({ from: parent, to: id }));
 
 function placement(id: Id) {
   const [x, y, phoneX, phoneY] = homes[id];
@@ -35,12 +32,7 @@ function placement(id: Id) {
   } as CSSProperties;
 }
 
-function route(x: number, y: number, endX: number, endY: number, cross: boolean) {
-  const bend = cross
-    ? `Q${(x + endX) / 2 - (endY - y) * .13} ${(y + endY) / 2 + (endX - x) * .13}`
-    : "L";
-  return `M${x} ${y}${bend}${endX} ${endY}`;
-}
+const route = (x: number, y: number, endX: number, endY: number) => `M${x} ${y}L${endX} ${endY}`;
 
 export function ProjectGraph() {
   const { lang, copy: { hero, graph } } = usePage();
@@ -52,10 +44,9 @@ export function ProjectGraph() {
     <nav className="project-graph" aria-label={hero.graph} ref={stage}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {[0, 2].map(offset => <g key={offset}>
-          {edges.map(({ from, to, cross }) => <g key={from + to} className={cross ? "cross" : undefined}>
+          {edges.map(({ from, to }) => <g key={from + to}>
             <path vectorEffect="non-scaling-stroke" d={route(homes[from][offset]!, homes[from][offset + 1]!,
-              homes[to][offset]!, homes[to][offset + 1]!, cross)} />
-            {cross && <circle r="1.5" />}
+              homes[to][offset]!, homes[to][offset + 1]!)} />
           </g>)}
         </g>)}
       </svg>
@@ -106,11 +97,11 @@ function connectGraph(stage: HTMLElement) {
   const leaves = nodes.slice(1);
   type Node = typeof parent;
   const byId = new Map<Id, Node>(nodes.map(node => [node.id, node]));
-  const connections = edges.map(({ from, to, cross }, index) => ({
-    a: byId.get(from)!, b: byId.get(to)!, cross,
+  const connections = edges.map(({ from, to }, index) => ({
+    a: byId.get(from)!, b: byId.get(to)!,
     variants: groups.map(group => {
       const edge = group[index]!;
-      return { edge, path: edge.querySelector("path")!, dot: edge.querySelector("circle") };
+      return { edge, path: edge.querySelector("path")! };
     }),
   }));
   let width = 0, height = 0, time = reduced.matches ? 2 : 0;
@@ -118,7 +109,13 @@ function connectGraph(stage: HTMLElement) {
   let hovered: Node | undefined, focused: Node | undefined;
   let drag: { node: Node; id: number; x: number; y: number; startX: number; startY: number } | undefined;
   let moved = false;
-  let target: Node | undefined, sent = -1, next = 2.5;
+  let target: Node | undefined, sent = -1;
+
+  function branch(node: Node | undefined) {
+    const path: Node[] = [];
+    for (let at = node; at; at = at.parent && byId.get(at.parent)) path.unshift(at);
+    return path;
+  }
 
   function positionTip() {
     const tip = hovered?.tip;
@@ -139,9 +136,10 @@ function connectGraph(stage: HTMLElement) {
   function highlight() {
     const active = hovered ?? focused;
     const lit = new Set<Node>();
+    const path = branch(active);
     if (active) lit.add(active);
-    for (const { a, b, cross, variants } of connections) {
-      const selected = a === active || b === active || (!cross && b.id === active?.parent);
+    for (const { a, b, variants } of connections) {
+      const selected = a === active || path.includes(b);
       if (selected) {
         lit.add(a);
         lit.add(b);
@@ -156,7 +154,6 @@ function connectGraph(stage: HTMLElement) {
     stage.toggleAttribute("data-highlight", !!active);
     target = active === parent ? undefined : active;
     sent = time;
-    next = time + 2.5;
   }
 
   function measure() {
@@ -229,34 +226,17 @@ function connectGraph(stage: HTMLElement) {
       if (node.label) node.label.style.visibility = time < node.delay + .25 ? "hidden" : "";
       node.element.style.transform = `translate3d(${node.x - node.hx}px,${node.y - node.hy}px,0)`;
     }
-    for (const { a, b, cross, variants } of connections) {
-      const { path, dot } = variants[phone.matches ? 1 : 0]!;
-      let x = b.x, y = b.y;
-      if (dot) {
-        const side = a.hx > b.hx ? 1 : -1;
-        x += side * (b.halfWidth + 3);
-        y += clamp((a.y - b.y) * .04, -9, 9);
-        dot.setAttribute("cx", String(x));
-        dot.setAttribute("cy", String(y));
-      }
-      path.setAttribute("d", route(a.x, a.y, x, y, cross));
+    for (const { a, b, variants } of connections) {
+      variants[phone.matches ? 1 : 0]!.path.setAttribute("d", route(a.x, a.y, b.x, b.y));
     }
-    if (time >= next && !hovered && !focused) {
-      target = leaves[Math.floor(Math.random() * leaves.length)];
-      sent = time;
-      next = time + 2.5;
-    }
-    const hub = target?.parent === "versatile" ? byId.get("versatile") : undefined;
+    const path = branch(target);
     const progress = (time - sent) * 2;
-    const steps = hub ? 2 : 1;
-    pulse.hidden = reduced.matches || !target || (progress >= steps && !hovered && !focused);
-    if (target && !pulse.hidden) {
-      const firstStop = hub && progress % steps < 1 ? hub : undefined;
-      const from = firstStop ? parent : hub ?? parent;
-      const to = firstStop ?? target;
-      const x = from.x + (to.x - from.x) * (progress % 1);
-      const y = from.y + (to.y - from.y) * (progress % 1);
-      pulse.style.transform = `translate3d(${x}px,${y}px,0)`;
+    const stop = Math.floor(progress);
+    const from = path[stop], to = path[stop + 1];
+    pulse.hidden = reduced.matches || !from || !to;
+    if (from && to) {
+      const t = progress - stop;
+      pulse.style.transform = `translate3d(${from.x + (to.x - from.x) * t}px,${from.y + (to.y - from.y) * t}px,0)`;
     }
   }
 
