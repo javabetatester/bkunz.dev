@@ -1,0 +1,97 @@
+.project-graph {
+  position:relative;
+  width:min(1120px,100% - 2.5rem);
+  height:680px;
+  margin:4rem auto 0;
+  color:var(--color-fg);
+}
+.project-graph > svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.project-graph > svg > g:last-child {display:none}
+.project-graph > svg g g {color:var(--color-line-strong);transition:opacity .2s,color .2s}
+.project-graph > svg path {stroke:currentColor;fill:none}
+.project-graph > svg g.cross {color:color-mix(in srgb,var(--color-fg) 32%,var(--color-canvas))}
+.project-graph .cross path {stroke-dasharray:3 4}
+.project-graph .cross circle {fill:currentColor}
+.project-graph .cross circle:not([cx]) {display:none}
+.project-graph > svg g[data-active] {color:var(--color-fg)}
+.project-graph[data-highlight] > svg g g:not([data-active]) {opacity:.3}
+.project-graph[data-highlight] .graph-node:not([data-active]) :is(img,.graph-label > span,.project-logo:empty) {opacity:.3}
+.graph-pulse {position:absolute;top:-3px;left:-3px;width:6px;height:6px;border-radius:50%;background:var(--color-bubble);pointer-events:none}
+.graph-node {
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  translate:-50% -50%;
+  display:grid;
+  place-items:center;
+  width:max-content;
+  border-radius:12px;
+  cursor:grab;
+  touch-action:pan-y;
+  user-select:none;
+  font-size:13px;
+  font-weight:500;
+  line-height:18px;
+}
+.graph-node:hover {text-decoration:none}
+.graph-node[data-dragging] {cursor:grabbing;z-index:2}
+.graph-node :is(img,.graph-label > span,.project-logo) {transition:opacity .2s}
+.graph-owner {width:84px;aspect-ratio:1;border-radius:50%;background:var(--color-canvas)}
+.graph-owner img {width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.graph-hub {--logo-size:60px}
+.graph-main {--logo-size:48px}
+.graph-side {--logo-size:34px}
+.graph-personal {--logo-size:10px}
+.graph-node .project-logo:not([data-wide]) {width:var(--logo-size);border-radius:24%}
+.graph-node .project-logo:empty {border-radius:50%}
+.graph-node .project-logo[data-wide] {
+  aspect-ratio:auto;
+  align-items:center;
+  padding:0 16px;
+  border:1px solid var(--color-line-strong);
+  border-radius:999px;
+}
+.graph-node .project-logo[data-wide] img {height:22px;width:99.32px}
+.graph-label {
+  position:absolute;
+  top:calc(50% + var(--logo-size) / 2 + 5px);
+  left:50%;
+  translate:-50% 0;
+  width:max-content;
+  max-width:150px;
+  text-align:center;
+  text-wrap:balance;
+  background:var(--color-canvas);
+  padding-block:2px;
+}
+.graph-mini {display:block;font-size:11.5px;line-height:16px;font-weight:400;color:var(--color-muted)}
+.graph-tip {
+  position:fixed;
+  z-index:5;
+  width:max-content;
+  max-width:min(260px,100vw - 16px);
+  max-height:calc(100dvh - 16px);
+  overflow:hidden;
+  padding:12px 14px;
+  background:var(--color-canvas);
+  border:1px solid var(--color-line);
+  border-radius:10px;
+  font-size:12.5px;
+  line-height:1.5;
+  pointer-events:none;
+}
+.graph-tip strong {display:flex;align-items:center;gap:6px;font-weight:500}
+.graph-tip span {color:var(--color-muted)}
+.graph-tip p {margin-top:8px}
+.graph-hint {text-align:center;font-size:12px;color:var(--color-faint);margin:1rem auto 0;width:calc(100% - 2.5rem)}
+@media (width < 48rem) {
+  .project-graph {height:760px}
+  .project-graph > svg > g:first-child {display:none}
+  .project-graph > svg > g:last-child {display:inline}
+  .graph-node {left:var(--phone-x);top:var(--phone-y);font-size:12px}
+  .graph-owner {width:64px}
+  .graph-main {--logo-size:40px}
+  .graph-node .project-logo[data-wide] img {height:16px;width:72.23px}
+  .graph-label {max-width:min(150px,36vw)}
+  .graph-node:not(.graph-main) .graph-mini {display:none}
+}
