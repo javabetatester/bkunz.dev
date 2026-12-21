@@ -259,7 +259,7 @@ export const NODES: GraphNode[] = [
       es: ["Un script aplica todo", "Barra propia en Quickshell", "Config de Neovim y Hyprland"],
     },
     media: [
-      { kind: "image", src: "/shots/omarchy-desktop.webp", width: 1240, height: 900, alt: { "pt-br": "O meu desktop de hoje, barra e painéis em Quickshell.", en: "My desktop today, bar and panels in Quickshell.", es: "Mi escritorio de hoy, barra y paneles en Quickshell." } },
+      { kind: "image", src: "/shots/omarchy-desktop-full.webp", width: 1600, height: 900, alt: { "pt-br": "O meu desktop de hoje, barra e painéis em Quickshell.", en: "My desktop today, bar and panels in Quickshell.", es: "Mi escritorio de hoy, barra y paneles en Quickshell." } },
     ],
   },
 ];
