@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { IconSearch } from "@tabler/icons-react";
 import { TABS } from "~/content/copy";
 import { pagePath } from "~/content/pages";
 import { usePage } from "~/content/useCopy";
@@ -24,7 +25,9 @@ export function SiteHeader() {
         {copy.hero.name}
       </Link>
       <Navigation />
-      <button type="button" className="palette-key" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" onClick={() => setOpen(true)}>Ctrl K</button>
+      <button type="button" className="palette-key" aria-label={copy.search} aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" onClick={() => setOpen(true)}>
+        <IconSearch size={16} stroke={1.75} aria-hidden="true" /><span>{copy.search}</span><kbd aria-hidden="true">Ctrl K</kbd>
+      </button>
       <div className="foot-bar"><Preferences /></div>
     </header>
     <CommandPalette open={open} onClose={() => setOpen(false)} />
