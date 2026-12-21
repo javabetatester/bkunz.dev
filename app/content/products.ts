@@ -35,7 +35,7 @@ export const PRODUCTS: Product[] = [
       label: {
         "pt-br": "mediana sobre o golangci-lint 2.15.0 com cache vazio, 67 repositórios públicos, vxc v0.4.0",
         en: "median over golangci-lint 2.15.0 with empty caches, 67 public repositories, vxc v0.4.0",
-        es: "mediana sobre golangci-lint 2.15.0 con caché vacía, 67 repositorios públicos, vxc v0.4.0",
+        es: "mediana sobre golangci-lint 2.15.0 con caché vacío, 67 repositorios públicos, vxc v0.4.0",
       },
     },
     status: { "pt-br": "v0.5.1", en: "v0.5.1", es: "v0.5.1" },
@@ -58,7 +58,7 @@ export const PRODUCTS: Product[] = [
       label: {
         "pt-br": "contra 65,1 s do go test, com um commit mudado e cache vazio, num corpus gerado de 200 pacotes",
         en: "against 65.1 s for go test, with one commit changed and an empty cache, on a generated corpus of 200 packages",
-        es: "contra 65,1 s de go test, con un commit cambiado y caché vacía, en un corpus generado de 200 paquetes",
+        es: "contra 65,1 s de go test, con un commit cambiado y caché vacío, en un corpus generado de 200 paquetes",
       },
     },
     status: { "pt-br": "Novo", en: "New", es: "Nuevo" },
@@ -74,7 +74,7 @@ export const PRODUCTS: Product[] = [
     body: {
       "pt-br": "Roda as tarefas do repositório em paralelo e só usa o cache depois que ele bateu com a execução de verdade.",
       en: "Runs the repository's tasks in parallel and uses the cache only after it has agreed with a real run.",
-      es: "Corre las tareas del repositorio en paralelo y usa la caché solo después de que coincidió con una ejecución real.",
+      es: "Corre las tareas del repositorio en paralelo y usa el caché solo después de que coincidió con una ejecución real.",
     },
     fact: {
       value: { "pt-br": "神速", en: "神速", es: "神速" },
