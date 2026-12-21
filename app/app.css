@@ -72,7 +72,7 @@
 .links {flex-wrap:wrap;gap:0 1.25rem}
 .links a,.links button {justify-content:center}
 footer {margin-block:9rem 3rem;text-align:center}
-footer .links,footer p {justify-content:center;font-size:13px;color:var(--color-faint)}
+footer p {justify-content:center;font-size:13px;color:var(--color-faint)}
 footer p {margin-top:1rem}
 .page {padding-top:clamp(3.5rem,9vw,7.5rem)}
 header:has(h1),article:has(> h1) > :is(time,h1+p,h1+p+p,.links),.page:has(> h1) > :is(time,h1+p,.links) {text-align:center}
@@ -200,3 +200,18 @@ summary {display:flex;align-items:center;width:fit-content;min-height:44px;curso
 .iso-bubble { fill: var(--color-fg); stroke: var(--color-canvas); }
 .iso-glyph { fill: var(--color-canvas); font-family: var(--font-sans); font-weight: 700; }
 .thin-scroll {scrollbar-width:thin;scrollbar-color:var(--color-line-strong) transparent}
+.foot-bar {display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.pill-bar,.pill-slider {position:relative;display:flex;padding:4px;border:1px solid var(--color-line-strong);border-radius:28px 28px 28px 9px;background:var(--color-canvas)}
+.foot-bar :is(.pill-bar > a,.pill-slider > a,.pill-slider > span) {display:grid;place-items:center;width:48px;height:44px;border-radius:22px 22px 22px 6px;font-size:.9375rem;color:var(--color-muted);transition:color .2s}
+.foot-bar a:hover {color:var(--color-fg);text-decoration:none}
+.pill-bar > a:hover {background:var(--color-raised)}
+.foot-bar .pill-slider > :not(.pill-thumb) {position:relative}
+.foot-bar .pill-slider > [aria-current=true] {color:var(--color-on-bubble);font-weight:500;text-decoration:none}
+.foot-bar .pill-slider > .pill-thumb {position:absolute;left:4px;top:4px;background:var(--color-bubble);transition:translate .28s cubic-bezier(.3,1.3,.5,1)}
+.theme-slider {cursor:pointer}
+.theme-slider:hover {text-decoration:none}
+.foot-bar .theme-slider > :nth-child(2),[data-theme=dark] .foot-bar .theme-slider > :nth-child(3) {color:var(--color-on-bubble)}
+[data-theme=dark] .foot-bar .theme-slider > :nth-child(2) {color:var(--color-muted)}
+[data-theme=dark] .theme-slider > .pill-thumb {translate:100% 0}
+::view-transition-old(root),::view-transition-new(root) {animation:none;mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce) {.foot-bar .pill-slider > .pill-thumb {transition:none}}

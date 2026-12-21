@@ -58,7 +58,7 @@ export const NODES: GraphNode[] = [
   {
     id: "vxc", name: "vxc", parent: "versatile", rank: "main",
     logo: { light: "/logos/vxc-light.svg", dark: "/logos/vxc-dark.svg", wide: true },
-    repo: gh("versatile-sh/vxc"), site: "https://vxc.versatile.sh", post: "vxc-v0-5-0", stack: "Go",
+    repo: gh("versatile-sh/vxc"), site: "https://vxc.versatile.sh", post: "vxc-v0-6-0", stack: "Go",
     mini: { "pt-br": "lint e format de Go", en: "Go lint and format", es: "lint y format de Go" },
     body: {
       "pt-br": "Uma suíte de ferramentas Go, na linha do que o oxc fez pelo JavaScript. Lê o teu .golangci.yml como ele está, encontra o mesmo que o golangci-lint e termina antes.",
@@ -66,9 +66,9 @@ export const NODES: GraphNode[] = [
       es: "Una suite de herramientas Go, en la línea de lo que oxc hizo por JavaScript. Lee tu .golangci.yml tal como está, encuentra lo mismo que golangci-lint y termina antes.",
     },
     has: {
-      "pt-br": ["Os 115 linters do golangci-lint 2.15.0 em código próprio", "Formatter que faz gofmt, gofumpt, goimports, gci e golines em uma passada", "Mediana de 6,80x sobre o golangci-lint com cache vazio, em 67 repositórios públicos (v0.4.0)", "GitHub Action e instalador com SHA-256 conferido"],
-      en: ["All 115 linters of golangci-lint 2.15.0 in its own code", "A formatter that does gofmt, gofumpt, goimports, gci and golines in one pass", "Median 6.80x over golangci-lint with empty caches, on 67 public repositories (v0.4.0)", "A GitHub Action and an installer that checks the SHA-256"],
-      es: ["Los 115 linters de golangci-lint 2.15.0 en código propio", "Un formatter que hace gofmt, gofumpt, goimports, gci y golines en una pasada", "Mediana de 6,80x sobre golangci-lint con caché vacío, en 67 repositorios públicos (v0.4.0)", "GitHub Action e instalador que verifica el SHA-256"],
+      "pt-br": ["Os 115 linters do golangci-lint em código próprio", "Formatter que faz gofmt, gofumpt, goimports, gci e golines em uma passada", "Mediana de 6,80x sobre o golangci-lint com cache vazio, em 67 repositórios públicos (v0.4.0)", "GitHub Action e instalador com SHA-256 conferido"],
+      en: ["All 115 linters of golangci-lint in its own code", "A formatter that does gofmt, gofumpt, goimports, gci and golines in one pass", "Median 6.80x over golangci-lint with empty caches, on 67 public repositories (v0.4.0)", "A GitHub Action and an installer that checks the SHA-256"],
+      es: ["Los 115 linters de golangci-lint en código propio", "Un formatter que hace gofmt, gofumpt, goimports, gci y golines en una pasada", "Mediana de 6,80x sobre golangci-lint con caché vacío, en 67 repositorios públicos (v0.4.0)", "GitHub Action e instalador que verifica el SHA-256"],
     },
     media: [
       { kind: "image", src: "/shots/vxc-site.webp", href: "https://vxc.versatile.sh", dark: "/shots/vxc-site-dark.webp", width: 1600, height: 1000, alt: { "pt-br": "O site do vxc, com os benchmarks de cada ferramenta.", en: "The vxc site, with the benchmarks of each tool.", es: "El sitio de vxc, con los benchmarks de cada herramienta." } },
