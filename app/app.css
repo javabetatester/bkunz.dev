@@ -68,14 +68,14 @@
 .mast,.links,.identity,.links a,.all {display:flex;align-items:center}
 .mast,.links {font-size:.875rem;color:var(--color-muted)}
 .mast {max-width:1080px;padding-top:2rem;gap:1.6rem;justify-content:space-between}
-.identity {gap:.7rem;font-size:1.125rem}
+.identity {gap:.7rem;margin-right:auto;font-size:1.125rem}
 .links {flex-wrap:wrap;gap:0 1.25rem}
 .links a,.links button {min-width:0}
 footer {margin-block:9rem 3rem;text-align:center}
 footer .links,footer p {justify-content:center;font-size:13px;color:var(--color-faint)}
 footer p {margin-top:1rem}
 .page {padding-top:clamp(3.5rem,9vw,7.5rem)}
-header:has(h1),article:has(> h1) > :is(time,h1+p,.links),.page:has(> h1) > :is(time,h1+p,.links) {text-align:center}
+header:has(h1),article:has(> h1) > :is(time,h1+p,h1+p+p,.links),.page:has(> h1) > :is(time,h1+p,.links) {text-align:center}
 header:has(h1) :is(.links,.flex,ul),.page:has(> h1) > .links,article:has(> h1) > .links {justify-content:center}
 :is(article,.page):has(> h1) > time {display:block}
 .home {padding-top:200px}
