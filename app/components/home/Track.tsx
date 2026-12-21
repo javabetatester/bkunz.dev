@@ -1,6 +1,8 @@
 import { Fragment, useState, type MouseEvent } from "react";
 import { Link } from "react-router";
+import { IconArrowUpRight } from "@tabler/icons-react";
 import { EXPERIENCE } from "~/content/experience";
+import { ORGS } from "~/content/orgs";
 import { pagePath } from "~/content/pages";
 import { usePage } from "~/content/useCopy";
 import "./Track.css";
@@ -32,15 +34,29 @@ export function Track() {
           <span className="role-title">{role.title}</span>
         </Link>
         <article className="role-card" data-open={open === role.id || undefined} data-shown={shown === role.id || undefined}>
-          <h3>{role.org}</h3>
-          <p className="role-meta">{role.title}</p>
-          <p className="role-meta">{role.period}</p>
+          <header>
+            <OrgLogo id={role.id} name={role.org} />
+            <div>
+              <h3>{role.org}</h3>
+              <p className="role-meta">{role.title}</p>
+              <p className="role-meta">{role.period}</p>
+            </div>
+          </header>
           <ul className="bubble-list">{role.specs.slice(0, 3).map(({ text }) => <li key={text}>{text}</li>)}</ul>
           <p className="role-stack">{role.stack.join(" · ")}</p>
+          <div className="role-links">{ORGS[role.id]?.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+            {link.image && <img src={link.image} alt="" width={480} height={252} loading="lazy" />}
+            <span>{link.name}<IconArrowUpRight size={15} aria-hidden="true" /></span>
+          </a>)}</div>
           <Link className="all" to={`${work}#${role.id}`}>{track.more}</Link>
         </article>
       </Fragment>)}
     </div>
     <Link className="all" to={work}>{track.all}</Link>
   </section>;
+}
+
+function OrgLogo({ id, name }: { id: string; name: string }) {
+  const logo = ORGS[id]?.logo;
+  return <span className="org-logo" aria-hidden="true">{logo ? <img src={logo} alt="" /> : name[0]}</span>;
 }

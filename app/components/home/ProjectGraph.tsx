@@ -57,7 +57,7 @@ export function ProjectGraph() {
         <img src="/avatar.webp" alt={hero.name} draggable={false} />
       </a>
       {NODES.map(node => <a key={node.id} className={`graph-node graph-${node.rank}`}
-        style={placement(node.id)} href={node.repo} data-project={node.id} draggable={false} aria-haspopup="dialog">
+        style={placement(node.id)} href={node.repo} data-project={node.id} aria-label={`${node.name}, ${node.mini[lang]}`} draggable={false} aria-haspopup="dialog">
         <ProjectLogo node={node} />
         <span className="graph-label">
           <span className={node.logo?.wide ? "sr-only" : undefined}>{node.name}</span>
