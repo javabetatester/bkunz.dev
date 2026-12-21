@@ -220,3 +220,10 @@ summary {display:flex;align-items:center;width:fit-content;min-height:44px;curso
 .mast .foot-bar {flex-wrap:nowrap}
 @media (width < 61rem) {.mast :is(.palette-key,.lang-slider) {display:none}}
 .code-mark {padding:.12em .4em;border-radius:.6em .6em .6em .18em;background:var(--color-bubble);color:var(--color-on-bubble);font:500 .88em/1.4 var(--font-mono);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.palette-key {display:flex;align-items:center;gap:.5rem;height:44px;padding:0 .5rem 0 .9rem;border:1px solid var(--color-line-strong);border-radius:22px 22px 22px 6px;white-space:nowrap;transition:color .2s,border-color .2s}
+.palette-key:hover {color:var(--color-fg);border-color:var(--color-fg)}
+.palette-key kbd {padding:.2em .6em;border-radius:1em 1em 1em .3em;background:var(--color-line);font:500 .75rem/1.4 var(--font-mono)}
+.mast :is(.links,.identity) {white-space:nowrap}
+@media (width < 76rem) {.palette-key {width:44px;padding:0;justify-content:center}.palette-key :is(span,kbd) {display:none}}
+@media (61rem <= width < 76rem) {.mast {gap:1rem}.mast .links {flex-wrap:nowrap}}
+@media (width < 61rem) {.palette-key {display:none}}

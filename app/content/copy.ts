@@ -14,6 +14,7 @@ export type FocusItem = { id: "devx" | "tooling" | "platform" | "ai"; title: str
 export type Copy = {
   meta: { title: string; description: string };
   nav: Record<Tab, string>;
+  search: string;
   hero: { name: string; line: { first: string; before: string; under: string; between: string; word: string; after: string }; roles: string[]; lead: string; graph: string };
   products: { title: string; read: string; code: string; site: string };
   focus: { title: string; items: FocusItem[] };
@@ -35,6 +36,7 @@ const ptBr: Copy = {
       "Bernardo Kunz: DevX, tooling, platform e AI engineering. Criador do vxc, do vtc, do shinsoku e do mitoshi: linter, testes, task runner e raio-x de CI.",
   },
   nav: { whoami: "Início", work: "Trajetória", projects: "Projetos", posts: "Textos" },
+  search: "Buscar",
   hero: {
     name: "Bernardo Kunz",
     line: { first: "Ferramenta boa é aquela", before: "que tu ", under: "nem percebe", between: " que ", word: "rodou", after: "." },
@@ -78,6 +80,7 @@ const en: Copy = {
       "Bernardo Kunz: DevX, tooling, platform and AI engineering. Creator of vxc, vtc, shinsoku and mitoshi: linting, tests, task running and a live x-ray of CI.",
   },
   nav: { whoami: "Home", work: "Work", projects: "Projects", posts: "Writing" },
+  search: "Search",
   hero: {
     name: "Bernardo Kunz",
     line: { first: "A good tool is one", before: "you ", under: "never notice", between: " ", word: "running", after: "." },
@@ -121,6 +124,7 @@ const es: Copy = {
       "Bernardo Kunz: DevX, tooling, platform y AI engineering. Creador de vxc, vtc, shinsoku y mitoshi: linter, tests, task runner y radiografía de CI.",
   },
   nav: { whoami: "Inicio", work: "Trayectoria", projects: "Proyectos", posts: "Textos" },
+  search: "Buscar",
   hero: {
     name: "Bernardo Kunz",
     line: { first: "Una buena herramienta es", before: "la que ", under: "ni notas", between: " que ", word: "corrió", after: "." },
