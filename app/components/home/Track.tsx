@@ -61,7 +61,7 @@ export function Track() {
               <p className="role-meta">{role.period}</p>
             </div>
           </header>
-          <ul className="bubble-list">{role.specs.slice(0, 3).map(({ text }) => <li key={text}>{text}</li>)}</ul>
+          <ul className="bubble-list">{role.specs.slice(0, role.id === "versatile" ? 5 : 3).map(({ text }) => <li key={text}>{text}</li>)}</ul>
           {hasYear(role.id) && <YearActivity id={role.id} />}
           <p className="role-stack">{role.stack.join(" · ")}</p>
           <div className="role-links">{ORGS[role.id]?.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
