@@ -7,7 +7,7 @@ export type NodeId =
   | "hydra-ensemble" | "omarchy-omakase";
 
 export type NodeMedia =
-  | { kind: "image"; src: string; dark?: string; width: number; height: number; alt: Text }
+  | { kind: "image"; src: string; dark?: string; href?: string; width: number; height: number; alt: Text }
   | { kind: "chart"; title: Text; bars: { label: string; value: number; display: string; hot?: boolean }[]; caption: Text }
   | { kind: "terminal"; code: string; lang: string; caption: Text };
 
@@ -51,8 +51,8 @@ export const NODES: GraphNode[] = [
       es: ["Herramientas Go: vxc, vtc, shinsoku y go-lint", "Visión de CI: mitoshi", "Agentes y cuentas: connector-engine y agents-vault", "Llamadas en el navegador: live"],
     },
     media: [
-      { kind: "image", src: "/shots/versatile-site.webp", width: 1600, height: 1000, alt: { "pt-br": "versatile.sh, a página da organização.", en: "versatile.sh, the organisation page.", es: "versatile.sh, la página de la organización." } },
-      { kind: "image", src: "/shots/versatile-why.webp", width: 1600, height: 1000, alt: { "pt-br": "A premissa: a ferramenta se adapta à tua stack.", en: "The premise: the tools fit around your stack.", es: "La premisa: la herramienta se adapta a tu stack." } },
+      { kind: "image", src: "/shots/versatile-site.webp", href: "https://versatile.sh", width: 1600, height: 1000, alt: { "pt-br": "versatile.sh, a página da organização.", en: "versatile.sh, the organisation page.", es: "versatile.sh, la página de la organización." } },
+      { kind: "image", src: "/shots/versatile-why.webp", href: "https://versatile.sh", width: 1600, height: 1000, alt: { "pt-br": "A premissa: a ferramenta se adapta à tua stack.", en: "The premise: the tools fit around your stack.", es: "La premisa: la herramienta se adapta a tu stack." } },
     ],
   },
   {
@@ -71,7 +71,7 @@ export const NODES: GraphNode[] = [
       es: ["Los 115 linters de golangci-lint 2.15.0 en código propio", "Un formatter que hace gofmt, gofumpt, goimports, gci y golines en una pasada", "Mediana de 6,80x sobre golangci-lint con caché vacío, en 67 repositorios públicos (v0.4.0)", "GitHub Action e instalador que verifica el SHA-256"],
     },
     media: [
-      { kind: "image", src: "/shots/vxc-site.webp", dark: "/shots/vxc-site-dark.webp", width: 1600, height: 1000, alt: { "pt-br": "O site do vxc, com os benchmarks de cada ferramenta.", en: "The vxc site, with the benchmarks of each tool.", es: "El sitio de vxc, con los benchmarks de cada herramienta." } },
+      { kind: "image", src: "/shots/vxc-site.webp", href: "https://vxc.versatile.sh", dark: "/shots/vxc-site-dark.webp", width: 1600, height: 1000, alt: { "pt-br": "O site do vxc, com os benchmarks de cada ferramenta.", en: "The vxc site, with the benchmarks of each tool.", es: "El sitio de vxc, con los benchmarks de cada herramienta." } },
       { kind: "image", src: "/shots/vxc-diagram.svg", dark: "/shots/vxc-diagram-dark.svg", width: 1280, height: 1092, alt: { "pt-br": "Arquitetura: as ferramentas dividem parser, loader e cache.", en: "Architecture: the tools share a parser, a loader and a cache.", es: "Arquitectura: las herramientas comparten parser, loader y caché." } },
       { kind: "chart", title: { "pt-br": "Lint do kubernetes, cache vazio", en: "Lint of kubernetes, empty caches", es: "Lint de kubernetes, cachés vacíos" }, bars: [{ label: "golangci-lint 2.15.0", value: 865.2, display: "865.2 s" }, { label: "vxc v0.4.0", value: 45.3, display: "45.3 s", hot: true }], caption: { "pt-br": "Mesmo runner de 4 vCPUs, quanto menor melhor.", en: "Same 4 vCPU runner, shorter is better.", es: "Mismo runner de 4 vCPU, más corto es mejor." } },
       { kind: "terminal", lang: "sh", code: "cd your-module\nvxc migrate   # .golangci.yml -> vxc.yml\nvxc lint\nvxc fmt", caption: { "pt-br": "Três comandos e era isso.", en: "Three commands and that's it.", es: "Tres comandos y listo." } },
@@ -135,7 +135,7 @@ export const NODES: GraphNode[] = [
       es: ["Línea de tiempo de jobs, steps y shards", "Diagnóstico por reglas fijas, sin modelo en el medio", "Regresión de cada step contra su propio historial", "Salida en JSON, Markdown y MCP para agentes"],
     },
     media: [
-      { kind: "image", src: "/shots/mitoshi-site.webp", dark: "/shots/mitoshi-site-dark.webp", width: 1600, height: 1000, alt: { "pt-br": "O site do mitoshi, com um run ao vivo.", en: "The mitoshi site, with a live run.", es: "El sitio de mitoshi, con un run en vivo." } },
+      { kind: "image", src: "/shots/mitoshi-site.webp", href: "https://mitoshi.versatile.sh", dark: "/shots/mitoshi-site-dark.webp", width: 1600, height: 1000, alt: { "pt-br": "O site do mitoshi, com um run ao vivo.", en: "The mitoshi site, with a live run.", es: "El sitio de mitoshi, con un run en vivo." } },
       { kind: "image", src: "/shots/mitoshi-insights.webp", width: 1080, height: 675, alt: { "pt-br": "mitoshi apontando shards desequilibrados em um run do vtc", en: "mitoshi pointing at unbalanced shards in a vtc run", es: "mitoshi señalando shards desbalanceados en un run de vtc" } },
       { kind: "image", src: "/shots/mitoshi-pipeline.webp", width: 1080, height: 675, alt: { "pt-br": "Linha do tempo dos jobs de um run no mitoshi", en: "Timeline of a run's jobs in mitoshi", es: "Línea de tiempo de los jobs de un run en mitoshi" } },
     ],
@@ -178,7 +178,7 @@ export const NODES: GraphNode[] = [
     },
     media: [
       { kind: "image", src: "/shots/live-call.webp", width: 1600, height: 894, alt: { "pt-br": "Uma chamada com quatro pessoas e o chat ao lado.", en: "A call with four people and the chat beside it.", es: "Una llamada con cuatro personas y el chat al lado." } },
-      { kind: "image", src: "/shots/live-front.webp", dark: "/shots/live-front-dark.webp", width: 1600, height: 1000, alt: { "pt-br": "A entrada: cria a sala ou cola um link.", en: "The front door: create a room or paste a link.", es: "La entrada: crea la sala o pega un link." } },
+      { kind: "image", src: "/shots/live-front.webp", href: "https://live.versatile.sh", dark: "/shots/live-front-dark.webp", width: 1600, height: 1000, alt: { "pt-br": "A entrada: cria a sala ou cola um link.", en: "The front door: create a room or paste a link.", es: "La entrada: crea la sala o pega un link." } },
       { kind: "image", src: "/shots/live-rooms.webp", width: 1600, height: 894, alt: { "pt-br": "As salas abertas, com o país e quantas pessoas tem.", en: "Open rooms, with the country and how many people are in.", es: "Las salas abiertas, con el país y cuántas personas hay." } },
     ],
   },

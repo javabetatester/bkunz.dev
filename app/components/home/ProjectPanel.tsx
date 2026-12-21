@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { IconArrowUpRight, IconMaximize, IconX } from "@tabler/icons-react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Chart, CodeBlock } from "~/components/docs/DocBlocks";
 import { LINKS_BETWEEN, NODES, type GraphNode, type NodeId, type NodeMedia } from "~/content/graph";
@@ -126,16 +127,29 @@ function ProjectPanel({ node, close, switchProject }: PanelProps) {
 }
 
 function Gallery({ shots }: { shots: Shot[] }) {
-  const { lang } = usePage();
+  const { lang, copy: { graph } } = usePage();
   const [index, setIndex] = useState(0);
+  const zoom = useRef<HTMLDialogElement>(null);
   const shot = shots[index]!;
+  const alt = shot.alt[lang];
+  const closeZoom = () => zoom.current?.close();
   return <figure className="panel-gallery">
-    <a className="panel-shot" href={shot.src} target="_blank" rel="noreferrer"><Picture shot={shot} alt={shot.alt[lang]} /></a>
-    <figcaption>{shot.alt[lang]}</figcaption>
+    {shot.href
+      ? <a className="panel-shot" href={shot.href} target="_blank" rel="noreferrer">
+        <Picture shot={shot} alt={alt} /><span><IconArrowUpRight size={16} aria-hidden="true" />{new URL(shot.href).host}</span>
+      </a>
+      : <button type="button" className="panel-shot" onClick={() => zoom.current?.showModal()}>
+        <Picture shot={shot} alt={alt} /><span><IconMaximize size={16} aria-hidden="true" /></span>
+      </button>}
+    <figcaption>{alt}</figcaption>
     {shots.length > 1 && <div className="panel-thumbs">
       {shots.map((item, i) => <button type="button" key={item.src} aria-pressed={i === index} aria-label={item.alt[lang]}
         onClick={() => setIndex(i)}><Picture shot={item} alt="" /></button>)}
     </div>}
+    <dialog className="shot-zoom" ref={zoom} aria-label={alt} onClick={closeZoom}>
+      <Picture shot={shot} alt={alt} />
+      <button type="button" aria-label={graph.close} onClick={closeZoom}><IconX size={20} aria-hidden="true" /></button>
+    </dialog>
   </figure>;
 }
 

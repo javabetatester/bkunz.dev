@@ -35,7 +35,7 @@ html:has(.project-panel[open]),body:has(.project-panel[open]) {overflow:hidden}
 .panel-text > p {font-size:1.0625rem;line-height:1.6;color:var(--color-fg);margin-bottom:1.5rem}
 .panel-scroll h3 {font:500 .875rem/1.5 var(--font-sans);letter-spacing:0;color:var(--color-muted);margin-bottom:.75rem}
 .panel-gallery {min-width:0;margin:0}
-.panel-shot {display:block;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--color-line);border-radius:20px 20px 20px 6px;background:var(--color-raised)}
+.panel-shot {position:relative;display:block;width:100%;padding:0;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--color-line);border-radius:20px 20px 20px 6px;background:var(--color-raised)}
 .panel-shot img {width:100%;height:100%;object-fit:contain}
 .panel-gallery figcaption {margin-top:.625rem;font-size:.8125rem;line-height:1.5;color:var(--color-muted)}
 .panel-thumbs {display:flex;gap:.5rem;margin-top:.75rem}
@@ -59,3 +59,10 @@ html:has(.project-panel[open]),body:has(.project-panel[open]) {overflow:hidden}
   .panel-intro {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:2.25rem}
   .panel-proofs:has(> :nth-child(2)) {grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem}
 }
+.panel-shot > span {position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--color-line-strong);border-radius:14px 14px 14px 4px;background:var(--color-canvas);color:var(--color-fg);font-size:.8125rem;line-height:1.2}
+.panel-shot:hover {text-decoration:none;border-color:var(--color-fg)}
+button.panel-shot {cursor:zoom-in}
+.shot-zoom {width:min(1400px,100vw - 2rem);max-width:none;height:fit-content;max-height:92dvh;margin:auto;padding:0;overflow:hidden;border:0;border-radius:36px 36px 36px 10px;background:var(--color-canvas);cursor:zoom-out}
+.shot-zoom::backdrop {background:rgb(0 0 0 / .6)}
+.shot-zoom img {width:100%;height:auto;max-height:92dvh;object-fit:contain}
+.shot-zoom button {position:absolute;top:14px;right:14px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--color-line-strong);background:var(--color-canvas);color:var(--color-fg)}
