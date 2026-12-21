@@ -180,7 +180,7 @@ export const NODES: GraphNode[] = [
     id: "go-lint", name: "go-lint", parent: "versatile", rank: "side",
     logo: { light: "/logos/go-lint.svg" },
     repo: gh("versatile-sh/go-lint"), doc: "go-lint", stack: "Go",
-    mini: { "pt-br": "as mesmas regras em todo repo", en: "the same rules in every repo", es: "las mismas reglas en cada repo" },
+    mini: { "pt-br": "um lint para todo repo", en: "one lint for every repo", es: "un lint para cada repo" },
     body: {
       "pt-br": "Um kit de lint para todo repositório Go. Ele gera a configuração, avisa quando um repositório sai da linha e traz sete analyzers para o que os linters comuns não enxergam.",
       en: "One lint kit for every Go repository. It generates the config, tells you when a repository drifts, and brings seven analyzers for what stock linters cannot see.",

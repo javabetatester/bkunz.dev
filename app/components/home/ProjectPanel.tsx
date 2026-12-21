@@ -71,7 +71,7 @@ function ProjectPanel({ node, close, switchProject }: PanelProps) {
     onClick={event => { if (event.target === event.currentTarget) close(); }}>
     <div className="panel-content">
       <header>
-        <h2 id={`panel-title-${node.id}`}><ProjectLogo node={node} />{node.name}</h2>
+        <h2 id={`panel-title-${node.id}`}><ProjectLogo node={node} /><span className={node.logo?.wide ? "sr-only" : undefined}>{node.name}</span></h2>
         <button type="button" aria-label={graph.close} onClick={close}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <path d="M4 4l12 12M16 4 4 16" />
