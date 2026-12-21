@@ -19,9 +19,9 @@ export type Copy = {
   focus: { title: string; items: FocusItem[] };
   background: { title: string; body: string };
   about: { title: string; body: string };
-  track: { title: string; all: string };
+  track: { title: string; all: string; more: string };
   recent: { title: string; all: string };
-  graph: { hint: string; has: string; links: string; repo: string; site: string; post: string; doc: string; close: string };
+  graph: { hint: string; has: string; links: string; repo: string; site: string; post: string; doc: string; close: string; last: string; commits: string; stack: string };
   theme: { label: string; light: string; dark: string };
   notFound: { title: string; body: string; back: string };
   footer: string;
@@ -61,8 +61,8 @@ const ptBr: Copy = {
     body: "Desde 2016 trabalho perto do limite: uma rede de jogos com mais de 40 mil jogadores simultâneos e p99 abaixo de 50 ms, anti-cheat dentro do pipeline de rede, engenharia reversa, cobrança em Kafka. Sistemas distribuídos e segurança me ensinaram a desconfiar de tudo o que não medi.",
   },
   about: { title: "Quem eu sou", body: "Sou o Bernardo Kunz, engenheiro de software, gaúcho. Passei dez anos em sistema que não pode cair, de rede de jogo com mais de 40 mil jogadores ao mesmo tempo até cobrança em Kafka, e hoje eu boto isso em ferramenta para quem escreve código." },
-  track: { title: "Por onde eu passei", all: "Trajetória completa" },
-  graph: { hint: "Arrasta os nós, passa o mouse e clica para abrir.", has: "O que tem", links: "Ligado a", repo: "Repositório", site: "Site", post: "Ler o texto", doc: "Doc técnica", close: "Fechar" },
+  track: { title: "Por onde eu passei", all: "Trajetória completa", more: "Ver tudo dessa época" },
+  graph: { hint: "Arrasta os nós, passa o mouse e clica para abrir.", has: "O que tem", links: "Ligado a", repo: "Repositório", site: "Site", post: "Ler o texto", doc: "Doc técnica", close: "Fechar", last: "Último commit", commits: "Commits", stack: "Stack" },
   recent: { title: "Textos", all: "Todos os textos" },
   theme: { label: "Tema", light: "Claro", dark: "Escuro" },
   notFound: { title: "Nó sem arestas", body: "Nenhum caminho chega até aqui. Esta página não existe.", back: "Voltar ao início" },
@@ -103,8 +103,8 @@ const en: Copy = {
     body: "Since 2016 I've worked close to the limit: a game network with 40k+ concurrent players and p99 under 50 ms, anti-cheat inside the network pipeline, reverse engineering, billing on Kafka. Distributed systems and security taught me to distrust anything I haven't measured.",
   },
   about: { title: "Who I am", body: "I'm Bernardo Kunz, a software engineer from southern Brazil. I spent ten years on systems that can't go down, from a game network with 40k+ concurrent players to billing on Kafka, and today I put that into tools for people who write code." },
-  track: { title: "Where I've been", all: "Full history" },
-  graph: { hint: "Drag the nodes, hover them and click to open.", has: "What's in it", links: "Connected to", repo: "Repository", site: "Site", post: "Read the post", doc: "Technical doc", close: "Close" },
+  track: { title: "Where I've been", all: "Full history", more: "See all of it" },
+  graph: { hint: "Drag the nodes, hover them and click to open.", has: "What's in it", links: "Connected to", repo: "Repository", site: "Site", post: "Read the post", doc: "Technical doc", close: "Close", last: "Last commit", commits: "Commits", stack: "Stack" },
   recent: { title: "Writing", all: "All posts" },
   theme: { label: "Theme", light: "Light", dark: "Dark" },
   notFound: { title: "Node without edges", body: "No path leads here. This page doesn't exist.", back: "Back to the start" },
@@ -145,8 +145,8 @@ const es: Copy = {
     body: "Desde 2016 trabajo cerca del límite: una red de juegos con más de 40k jugadores simultáneos y p99 por debajo de 50 ms, anti-cheat dentro del pipeline de red, ingeniería inversa, cobros sobre Kafka. Los sistemas distribuidos y la seguridad me enseñaron a desconfiar de todo lo que no medí.",
   },
   about: { title: "Quién soy", body: "Soy Bernardo Kunz, ingeniero de software del sur de Brasil. Pasé diez años en sistemas que no pueden caerse, de una red de juegos con más de 40 mil jugadores a la vez hasta cobros sobre Kafka, y hoy pongo eso en herramientas para quien escribe código." },
-  track: { title: "Por dónde pasé", all: "Trayectoria completa" },
-  graph: { hint: "Arrastra los nodos, pasa el mouse y haz clic para abrir.", has: "Qué tiene", links: "Conectado a", repo: "Repositorio", site: "Sitio", post: "Leer el texto", doc: "Doc técnica", close: "Cerrar" },
+  track: { title: "Por dónde pasé", all: "Trayectoria completa", more: "Ver todo de esa época" },
+  graph: { hint: "Arrastra los nodos, pasa el mouse y haz clic para abrir.", has: "Qué tiene", links: "Conectado a", repo: "Repositorio", site: "Sitio", post: "Leer el texto", doc: "Doc técnica", close: "Cerrar", last: "Último commit", commits: "Commits", stack: "Stack" },
   recent: { title: "Textos", all: "Todos los textos" },
   theme: { label: "Tema", light: "Claro", dark: "Oscuro" },
   notFound: { title: "Nodo sin aristas", body: "Ningún camino llega hasta aquí. Esta página no existe.", back: "Volver al inicio" },

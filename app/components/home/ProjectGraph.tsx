@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { IconBrandGithub } from "@tabler/icons-react";
-import { LINKS_BETWEEN, NODES, type NodeId } from "~/content/graph";
+import { NODES, type GraphNode, type NodeId } from "~/content/graph";
+import stats from "~/content/repo-stats.json";
 import { usePage } from "~/content/useCopy";
 import { ProjectLogo } from "./ProjectLogo";
 import { ProjectPanels } from "./ProjectPanel";
@@ -62,16 +63,41 @@ export function ProjectGraph() {
           <span className="graph-mini">{node.mini[lang]}</span>
         </span>
       </a>)}
-      {NODES.map(node => <div className="graph-tip" key={node.id} hidden aria-hidden="true">
-        {node.repo && <strong><IconBrandGithub size={15} />{new URL(node.repo).pathname.slice(1)}</strong>}
-        <span>{node.stack}</span>
-        {LINKS_BETWEEN.filter(link => link.from === node.id || link.to === node.id).map(link =>
-          <p key={link.from + link.to}>{link.label[lang]}</p>)}
-      </div>)}
+      {NODES.map(node => <GraphTip key={node.id} node={node} />)}
     </nav>
     <p className="graph-hint">{graph.hint}</p>
     <ProjectPanels stage={stage} />
   </>;
+}
+
+const REPOS: Record<string, { commits: number; last: string } | undefined> = stats;
+const slug = (node: GraphNode) => node.repo && new URL(node.repo).pathname.slice(1);
+
+function activity(node: GraphNode) {
+  const own = REPOS[slug(node) ?? ""];
+  if (own || node.rank !== "hub") return own;
+  const all = NODES.filter(other => other.rank !== "personal").flatMap(other => REPOS[slug(other) ?? ""] ?? []);
+  if (!all.length) return undefined;
+  return { commits: all.reduce((sum, repo) => sum + repo.commits, 0), last: all.map(repo => repo.last).sort().at(-1)! };
+}
+
+function GraphTip({ node }: { node: GraphNode }) {
+  const { lang, copy: { graph } } = usePage();
+  const repo = activity(node);
+  const commits = String(repo?.commits).replace(/\B(?=(\d{3})+$)/g, lang === "en" ? "," : ".");
+  return <div className="graph-tip" hidden aria-hidden="true">
+    <div className="tip-head">
+      <ProjectLogo node={node} />
+      {!node.logo?.wide && <strong>{node.name}</strong>}
+      <span><IconBrandGithub size={14} />{slug(node)}</span>
+    </div>
+    <p>{node.body[lang].split(/(?<=\.)\s/)[0]}</p>
+    <dl>
+      {repo && <div><dt>{graph.last}</dt><dd>{repo.last}</dd></div>}
+      {repo && <div><dt>{graph.commits}</dt><dd>{commits}</dd></div>}
+      <div><dt>{graph.stack}</dt><dd>{node.stack}</dd></div>
+    </dl>
+  </div>;
 }
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));

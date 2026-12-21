@@ -105,9 +105,9 @@ export const NODES: GraphNode[] = [
     repo: gh("versatile-sh/shinsoku"), post: "shinsoku-a-cache-that-earns-trust", stack: "Go",
     mini: { "pt-br": "task runner com cache", en: "task runner with a cache", es: "task runner con caché" },
     body: {
-      "pt-br": "神速, velocidade divina em japonês, por isso o trem-bala. Faz em Go o papel que o Turborepo faz no JavaScript, só que o cache precisa ganhar confiança antes de pular uma tarefa.",
-      en: "神速 is Japanese for godlike speed, hence the bullet train. It plays for Go the role Turborepo plays for JavaScript, except the cache has to earn trust before it skips a task.",
-      es: "神速, velocidad divina en japonés, por eso el tren bala. Cumple en Go el papel de Turborepo en JavaScript, solo que el caché tiene que ganarse la confianza antes de saltar una tarea.",
+      "pt-br": "Faz em Go o papel que o Turborepo faz no JavaScript, só que o cache precisa ganhar confiança antes de pular uma tarefa. O nome é 神速, velocidade divina em japonês, por isso o trem-bala.",
+      en: "It plays for Go the role Turborepo plays for JavaScript, except the cache has to earn trust before it skips a task. The name is 神速, Japanese for godlike speed, hence the bullet train.",
+      es: "Cumple en Go el papel de Turborepo en JavaScript, solo que el caché tiene que ganarse la confianza antes de saltar una tarea. El nombre es 神速, velocidad divina en japonés, por eso el tren bala.",
     },
     has: {
       "pt-br": ["Tarefas em paralelo, em ondas, conforme a dependência", "Compara o cache com a execução real N vezes antes de confiar", "Descobre sozinho os arquivos que cada pacote Go lê", "Lê turbo.json, dá para testar sem migrar nada"],
@@ -246,7 +246,7 @@ export const NODES: GraphNode[] = [
   {
     id: "omarchy-omakase", name: "omarchy-omakase", parent: "me", rank: "personal",
     logo: { light: "/logos/omarchy-omakase.png" },
-    repo: gh("javabetatester/omarchy-omakase"), doc: "omarchy-omakase", stack: "Shell · QML",
+    repo: gh("javabetatester/omarchy-omakase"), doc: "omarchy-omakase", stack: "QML · Python · Shell",
     mini: { "pt-br": "meu Linux do dia a dia", en: "my daily Linux", es: "mi Linux de cada día" },
     body: {
       "pt-br": "A minha camada por cima do Omarchy: Kitty, Neovim, Hyprland, uma barra em Quickshell e Starship, tudo aplicado por um script que não mexe na instalação do sistema.",

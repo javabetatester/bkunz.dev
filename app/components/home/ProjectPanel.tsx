@@ -94,7 +94,7 @@ function ProjectPanel({ node, close, switchProject }: PanelProps) {
           <div className="panel-text">
             <p>{node.body[lang]}</p>
             <h3>{graph.has}</h3>
-            <ul>{node.has[lang].map(item => <li key={item}>{item}</li>)}</ul>
+            <ul className="bubble-list">{node.has[lang].map(item => <li key={item}>{item}</li>)}</ul>
           </div>
         </div>
         {proofs.length > 0 && <div className="panel-proofs">

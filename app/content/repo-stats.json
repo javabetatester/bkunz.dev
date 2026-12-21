@@ -1,0 +1,42 @@
+{
+  "versatile-sh/vxc": {
+    "commits": 2590,
+    "last": "2026-12-21"
+  },
+  "versatile-sh/vtc": {
+    "commits": 430,
+    "last": "2026-12-19"
+  },
+  "versatile-sh/shinsoku": {
+    "commits": 88,
+    "last": "2026-12-17"
+  },
+  "versatile-sh/mitoshi": {
+    "commits": 848,
+    "last": "2026-12-20"
+  },
+  "versatile-sh/connector-engine": {
+    "commits": 228,
+    "last": "2026-12-14"
+  },
+  "versatile-sh/live-platform": {
+    "commits": 273,
+    "last": "2026-12-14"
+  },
+  "versatile-sh/agents-vault": {
+    "commits": 75,
+    "last": "2026-12-14"
+  },
+  "versatile-sh/go-lint": {
+    "commits": 13,
+    "last": "2026-12-14"
+  },
+  "javabetatester/hydra-ensemble": {
+    "commits": 1752,
+    "last": "2026-11-22"
+  },
+  "javabetatester/omarchy-omakase": {
+    "commits": 11,
+    "last": "2026-11-21"
+  }
+}
