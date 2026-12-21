@@ -62,7 +62,7 @@ const section = (label, test) => [`## ${label}`, "", ...en.filter(([rest]) => te
 const llms = [
   "# bkunz.dev",
   "",
-  "> Personal site of Bernardo Kunz, an AI, developer experience and backend engineer since 2016 and the founder of versatile.sh (https://versatile.sh), an open-source project of independent engines: durable execution, agent runtimes, MCP tool gateways and edge execution.",
+  "> Personal site of Bernardo Kunz, a developer experience, tooling, platform and AI engineer building software since 2016. Creator of vxc (Go lint and format), vtc (test coordinator), shinsoku (task runner) and mitoshi (live x-ray of GitHub Actions), and founder of versatile.sh (https://versatile.sh).",
   "",
   "Profiles: https://www.linkedin.com/in/bernardokunz/ · https://github.com/javabetatester · https://x.com/jxstbk · Languages: pt-br (/), en (/en), es (/es).",
   "",
