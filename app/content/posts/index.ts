@@ -5,7 +5,7 @@ type PostModule = { default: Post | null; es?: Post; ptBr?: Post };
 
 const modules = import.meta.glob<PostModule>(["./*.ts", "!./index.ts", "!./types.ts"], { eager: true });
 
-const sorted = (list: Post[]) => list.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+const sorted = (list: Post[]) => list.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
 
 const pick = (lang: Lang) =>
   sorted(

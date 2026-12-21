@@ -13,11 +13,16 @@ export const person = {
   alternateName: ["bk", "javabetatester", "jxstbk"],
   url: `${ORIGIN}/`,
   image: `${ORIGIN}/avatar.webp`,
-  jobTitle: "Senior Software Engineer, AI Engineering, Developer Experience & Backend",
+  jobTitle: "Senior Software Engineer: DevX, Tooling, Platform & AI Engineering",
   description:
-    "AI, developer experience and backend engineer since 2016. Founder of versatile.sh, an open-source project of independent engines: durable execution, agent runtimes, MCP tool gateways and edge execution.",
+    "Developer experience, tooling, platform and AI engineer, building software since 2016. Creator of vxc, vtc, shinsoku and mitoshi, and founder of versatile.sh.",
   knowsAbout: [
     "Developer experience",
+    "Developer tooling",
+    "Platform engineering",
+    "AI engineering",
+    "Static analysis",
+    "Continuous integration",
     "Performance engineering",
     "Distributed systems",
     "Durable execution",
@@ -29,7 +34,6 @@ export const person = {
     "PostgreSQL",
     "gRPC",
     "Model Context Protocol",
-    "AI engineering",
     "LLM evaluation",
     "Application security",
   ],
@@ -71,8 +75,6 @@ type MetaInput = {
 /** Title, description, canonical, hreflang, Open Graph, Twitter and one JSON-LD graph for a page. */
 export function pageMeta({ lang, pathFor, title, description, type = "website", extra = [], crumbs, published }: MetaInput) {
   const url = `${ORIGIN}${pathFor(lang)}`;
-  const path = pathFor(lang).replace(/^\/(en|es)(?=\/|$)/, "").replace(/^\/$/, "");
-  const tabTitle = `> ~/bkunz.dev${path}`;
   const graph: Record<string, unknown>[] = [person, organization, website, ...extra];
   if (crumbs?.length) {
     graph.push({
@@ -81,7 +83,7 @@ export function pageMeta({ lang, pathFor, title, description, type = "website", 
     });
   }
   return [
-    { title: tabTitle },
+    { title },
     { name: "description", content: description },
     { name: "author", content: "Bernardo Kunz" },
     { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },

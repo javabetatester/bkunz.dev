@@ -20,7 +20,7 @@ The personal site of Bernardo Kunz (bk). It states his premises and ambition in 
 
 ## Positioning
 
-AI engineering, developer experience and backend, with performance as the focus, presented with the rigour of a spec: durable execution, agent runtimes, tool gateways, edge execution, security. Versatile (versatile.sh) is presented as the organisation he founded and builds.
+DevX, tooling, platform and AI engineering, shown through four products: vxc, vtc, shinsoku and mitoshi. Security and high-performance distributed systems are the background, never the headline. Versatile (versatile.sh) is presented as the organisation he founded and builds.
 
 ## Capabilities and Constraints
 
@@ -33,11 +33,10 @@ AI engineering, developer experience and backend, with performance as the focus,
 
 ## Brand Commitments
 
-- Terminal aesthetic with parallax typing; a monospace, terminal-like face; no serif anywhere.
-- Versatile colours (ink, paper, lime, with sky/violet/amber as secondary tones).
-- Tab motion follows a settings-style segmented control: content swaps in place, only the selection thumb glides.
-- Landing layout: pinned sections; one side stays anchored while the other side's text scrolls, sides alternating section by section.
-- Cards are rectangles near 2:1, never squares.
+- Clean and editorial: one narrow column, a lot of air, no boxes; no seasonal effect.
+- The live design system: its tokens in both themes, Space Grotesk, Noto Sans and JetBrains Mono, the speech bubble. Lime is rare.
+- Bit-banging references are few and technically correct: every wave decodes.
+- Posts are written in his own voice: first person, casual, direct, every number with its condition.
 - Laws of UX (Jakob, Fitts, Hick, Miller, Doherty, aesthetic-usability, Prägnanz, peak-end, Zeigarnik, Tesler) are the review bar.
 
 ## Evidence on Hand

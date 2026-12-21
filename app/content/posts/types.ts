@@ -1,6 +1,6 @@
 import type { Block } from "../docs/types";
 
-export type PostCategory = "daily" | "discoveries" | "studies";
+export type PostCategory = "releases" | "daily" | "discoveries" | "studies";
 
 export type Post = {
   slug: string;

@@ -1,0 +1,175 @@
+import type { Post } from "./types";
+
+const base = { slug: "mitoshi-see-the-run-before-it-ends", category: "releases", date: "2026-12-21", published: "2026-12-21", tags: ["mitoshi", "GitHub Actions", "CI", "observability", "MCP"] } as const;
+
+const commands = "curl -fsSL mitoshi.versatile.sh/install | sh\n\nmitoshi serve --repo owner/name --open\nmitoshi analyze <run-url> --format md\nclaude mcp add mitoshi -- mitoshi mcp";
+
+const post: Post = {
+  ...base,
+  tags: [...base.tags],
+  title: "mitoshi: see the run before it ends",
+  summary: "A live x-ray of GitHub Actions: which step is eating the time, how much CPU and memory it uses, which shard is dragging the others and what to do about it.",
+  sections: [
+    {
+      id: "problem",
+      title: "\"This step took 14 minutes\"",
+      blocks: [
+        { kind: "p", text: "That's what the GitHub page tells you. Took 14 minutes doing what? Was it CPU, was it memory, was it waiting on the network? Is it always like that or did it get worse this week? You open the log, scroll through ten thousand lines and leave with a guess." },
+        { kind: "p", text: "I got tired of looking at a yellow circle spinning without knowing whether it was worth waiting." },
+      ],
+    },
+    {
+      id: "what",
+      title: "What it shows",
+      blocks: [
+        { kind: "list", items: [
+          "How much of the job each step took, live, with an estimate for the one still running.",
+          "CPU, memory and disk per step, and where the runner hit the ceiling.",
+          "Whether the matrix shards end together or one is carrying everybody.",
+          "Whether a step got better or worse against its own history.",
+          "The slowest and the flakiest tests over many runs.",
+        ] },
+        { kind: "p", text: "A real example, from a public vtc run with 28 jobs: in the Windows group one shard took 822 s while the average was about 305 s. That's 2.70 times. Three finished and the run stood there waiting for the fourth. On GitHub's page it's four green circles." },
+      ],
+    },
+    {
+      id: "start",
+      title: "To try it",
+      blocks: [
+        { kind: "code", lang: "sh", code: commands },
+        { kind: "p", text: "`serve` doesn't touch your workflow: mitoshi reads GitHub's API and opens a panel on your machine. If you want CPU and memory per step, then you add one step at the start of the job and another at the end." },
+        { kind: "p", text: "There's a mode for a whole team too, with a server, GitHub sign-in and access per repository." },
+      ],
+    },
+    {
+      id: "agents",
+      title: "Made for agents too",
+      blocks: [
+        { kind: "p", text: "Today, when CI breaks, half the time the one who goes and looks is an agent. Handing it a raw log is burning tokens. So every finding comes out with the evidence, the baseline and a suggested fix, in JSON, Markdown or over MCP." },
+        { kind: "p", text: "And finding the problem doesn't use a model. It's a deterministic rule: the same run gives the same finding, always." },
+      ],
+    },
+    {
+      id: "status",
+      title: "Where it stands",
+      blocks: [
+        { kind: "p", text: "The repository opened on December 18, so it's three days old as I write this. There's no published release: the installer builds from source and needs Go. It's MIT and moving fast." },
+        { kind: "p", text: "[mitoshi.versatile.sh](https://mitoshi.versatile.sh) and [github.com/versatile-sh/mitoshi](https://github.com/versatile-sh/mitoshi)" },
+      ],
+    },
+  ],
+};
+
+export const es: Post = {
+  ...base,
+  tags: [...base.tags],
+  title: "mitoshi: mira el run antes de que termine",
+  summary: "Una radiografía en vivo de GitHub Actions: qué step se está comiendo el tiempo, cuánta CPU y memoria usa, qué shard está frenando a los demás y qué hacer con eso.",
+  sections: [
+    {
+      id: "problem",
+      title: "\"Ese step tardó 14 minutos\"",
+      blocks: [
+        { kind: "p", text: "Eso es lo que te cuenta la página de GitHub. ¿Tardó 14 minutos haciendo qué? ¿Era CPU, memoria, esperando la red? ¿Siempre es así o empeoró esta semana? Abres el log, haces scroll por diez mil líneas y sales con una corazonada." },
+        { kind: "p", text: "Me cansé de quedarme mirando la bolita amarilla girar sin saber si valía la pena esperar." },
+      ],
+    },
+    {
+      id: "what",
+      title: "Qué muestra",
+      blocks: [
+        { kind: "list", items: [
+          "Cuánto del job tomó cada step, en vivo, con una estimación para lo que aún está corriendo.",
+          "CPU, memoria y disco por step, y dónde el runner tocó el techo.",
+          "Si los shards de la matriz terminan juntos o si hay uno cargando a todos.",
+          "Si un step mejoró o empeoró frente a su propio historial.",
+          "Los tests más lentos y los más flaky a lo largo de varios runs.",
+        ] },
+        { kind: "p", text: "Un ejemplo real, de un run público de vtc con 28 jobs: en el grupo de Windows, un shard tardó 822 s mientras el promedio era de unos 305 s. Son 2,70 veces. Tres terminaron y el run se quedó esperando a la cuarta. En la página de GitHub son cuatro bolitas verdes." },
+      ],
+    },
+    {
+      id: "start",
+      title: "Para probarlo",
+      blocks: [
+        { kind: "code", lang: "sh", code: commands },
+        { kind: "p", text: "`serve` no toca tu workflow: mitoshi lee la API de GitHub y abre un panel en tu máquina. Si quieres CPU y memoria por step, entonces pon un step al inicio del job y otro al final." },
+        { kind: "p", text: "También hay un modo para todo el equipo, con servidor, login de GitHub y acceso por repositorio." },
+      ],
+    },
+    {
+      id: "agents",
+      title: "Hecho también para agentes",
+      blocks: [
+        { kind: "p", text: "Hoy, cuando el CI se rompe, la mitad de las veces quien va a mirar es un agente. Tirarle un log crudo es quemar tokens. Así que cada hallazgo sale con la evidencia, la base de comparación y una sugerencia de arreglo, en JSON, Markdown o vía MCP." },
+        { kind: "p", text: "Y encontrar el problema no usa ningún modelo. Son reglas deterministas: el mismo run da el mismo hallazgo, siempre." },
+      ],
+    },
+    {
+      id: "status",
+      title: "En qué punto está",
+      blocks: [
+        { kind: "p", text: "El repositorio se abrió el 18 de diciembre, así que tiene tres días mientras escribo esto. No hay release publicado: el instalador compila desde el código y necesita Go. Es MIT y avanza rápido." },
+        { kind: "p", text: "[mitoshi.versatile.sh](https://mitoshi.versatile.sh) y [github.com/versatile-sh/mitoshi](https://github.com/versatile-sh/mitoshi)" },
+      ],
+    },
+  ],
+};
+
+export const ptBr: Post = {
+  ...base,
+  tags: [...base.tags],
+  title: "mitoshi: olha o run antes de ele acabar",
+  summary: "Um raio-x ao vivo do GitHub Actions: qual step tá comendo o tempo, quanto usa de CPU e memória, qual shard tá segurando os outros e o que fazer com isso.",
+  sections: [
+    {
+      id: "problem",
+      title: "\"Esse step levou 14 minutos\"",
+      blocks: [
+        { kind: "p", text: "É isso que a página do GitHub te conta. Levou 14 minutos fazendo o quê? Era CPU, era memória, era esperando rede? É sempre assim ou piorou essa semana? Tu abre o log, rola dez mil linhas e sai com um palpite." },
+        { kind: "p", text: "Eu cansei de ficar olhando bolinha amarela girar sem saber se valia a pena esperar." },
+      ],
+    },
+    {
+      id: "what",
+      title: "O que ele mostra",
+      blocks: [
+        { kind: "list", items: [
+          "Quanto do job cada step levou, ao vivo, com estimativa pro que ainda tá rodando.",
+          "CPU, memória e disco por step, e onde o runner bateu no teto.",
+          "Se os shards da matriz terminam juntos ou se tem um carregando todo mundo.",
+          "Se um step melhorou ou piorou contra o próprio histórico.",
+          "Os testes mais lentos e os mais flaky ao longo de vários runs.",
+        ] },
+        { kind: "p", text: "Um exemplo real, de um run público do vtc com 28 jobs: no grupo de Windows, um shard levou 822 s enquanto a média era uns 305 s. Dá 2,70 vezes. Três terminaram e o run ficou lá esperando a quarta. Na página do GitHub são quatro bolinhas verdes." },
+      ],
+    },
+    {
+      id: "start",
+      title: "Pra testar",
+      blocks: [
+        { kind: "code", lang: "sh", code: commands },
+        { kind: "p", text: "O `serve` não mexe no teu workflow: o mitoshi lê a API do GitHub e abre um painel na tua máquina. Se tu quiser CPU e memória por step, aí bota um step no começo do job e outro no fim." },
+        { kind: "p", text: "Também tem um modo pro time inteiro, com servidor, login do GitHub e acesso por repositório." },
+      ],
+    },
+    {
+      id: "agents",
+      title: "Feito pra agente também",
+      blocks: [
+        { kind: "p", text: "Hoje, quando o CI quebra, metade das vezes quem vai olhar é um agente. Jogar log cru nele é queimar token. Então todo achado sai com a evidência, a base de comparação e uma sugestão de conserto, em JSON, Markdown ou via MCP." },
+        { kind: "p", text: "E achar o problema não usa modelo nenhum. É regra determinística: o mesmo run dá o mesmo achado, sempre." },
+      ],
+    },
+    {
+      id: "status",
+      title: "Em que pé tá",
+      blocks: [
+        { kind: "p", text: "O repositório abriu dia 18 de dezembro, então ele tem três dias enquanto eu escrevo isso. Não tem release publicada: o instalador compila do código e precisa de Go. É MIT e tá andando rápido." },
+        { kind: "p", text: "[mitoshi.versatile.sh](https://mitoshi.versatile.sh) e [github.com/versatile-sh/mitoshi](https://github.com/versatile-sh/mitoshi)" },
+      ],
+    },
+  ],
+};
+
+export default post;
