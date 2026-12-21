@@ -4,6 +4,7 @@ import { TABS } from "~/content/copy";
 import { pagePath } from "~/content/pages";
 import { usePage } from "~/content/useCopy";
 import { CommandPalette, usePaletteShortcut } from "./CommandPalette";
+import { Preferences } from "./Preferences";
 
 export function Navigation() {
   const { lang, copy, tab } = usePage();
@@ -23,7 +24,8 @@ export function SiteHeader() {
         {copy.hero.name}
       </Link>
       <Navigation />
-      <button type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" onClick={() => setOpen(true)}>Ctrl K</button>
+      <button type="button" className="palette-key" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" onClick={() => setOpen(true)}>Ctrl K</button>
+      <div className="foot-bar"><Preferences /></div>
     </header>
     <CommandPalette open={open} onClose={() => setOpen(false)} />
   </>;

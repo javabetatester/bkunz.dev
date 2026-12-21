@@ -5,7 +5,7 @@ import { EXPERIENCE } from "~/content/experience";
 import { ORGS } from "~/content/orgs";
 import { pagePath } from "~/content/pages";
 import { usePage } from "~/content/useCopy";
-import { YearActivity } from "./Activity";
+import { YearActivity, hasYear } from "./Activity";
 import "./Track.css";
 
 /** The career list: hovering a role shows its summary beside the list; a tap opens it under the role on a phone. */
@@ -44,7 +44,7 @@ export function Track() {
             </div>
           </header>
           <ul className="bubble-list">{role.specs.slice(0, 3).map(({ text }) => <li key={text}>{text}</li>)}</ul>
-          {role.id === "meucontrole" && <YearActivity />}
+          {hasYear(role.id) && <YearActivity id={role.id} />}
           <p className="role-stack">{role.stack.join(" · ")}</p>
           <div className="role-links">{ORGS[role.id]?.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
             {link.image && <img src={link.image} alt="" width={480} height={252} loading="lazy" />}

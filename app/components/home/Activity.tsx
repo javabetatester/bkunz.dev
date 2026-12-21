@@ -27,7 +27,14 @@ function calendar({ from, counts }: { from: string; counts: number[] }) {
 }
 
 const versatile = calendar(orgs.versatile);
-const meucontrole = calendar(orgs.meucontrole);
+const gap = (Date.parse(orgs.versatile.from) - Date.parse(orgs.meucontrole.from)) / DAY;
+const YEARS = {
+  versatile: calendar({ from: orgs.meucontrole.from, counts: [...Array<number>(gap).fill(0), ...orgs.versatile.counts] }),
+  meucontrole: calendar(orgs.meucontrole),
+};
+
+/** Whether a role has a year of contributions to show. */
+export const hasYear = (id: string): id is keyof typeof YEARS => id in YEARS;
 
 /** The owner's contributions in versatile-sh as GitHub counts them, one numbered cell per day. */
 export function Activity() {
@@ -62,19 +69,20 @@ export function Activity() {
   </section>;
 }
 
-/** The owner's last year in meucontrole-ai as a heat map; pointing at a day shows its number. */
-export function YearActivity() {
+/** The owner's last year in one organisation as a heat map; pointing at a day shows its number. */
+export function YearActivity({ id }: { id: keyof typeof YEARS }) {
+  const year = YEARS[id];
   const { lang, copy: { activity } } = usePage();
-  const [day, setDay] = useState(meucontrole.best);
+  const [day, setDay] = useState(year.best);
   const point = (event: PointerEvent) => {
     const index = event.target instanceof HTMLElement ? event.target.dataset.day : undefined;
-    if (index) setDay(meucontrole.days[Number(index)]!);
+    if (index) setDay(year.days[Number(index)]!);
   };
   return <section className="activity activity-year">
-    <p className="activity-total"><strong>{thousands(meucontrole.total, lang)}</strong> {activity.total}</p>
-    <div className="year-grid" role="img" aria-label={`${activity.year}: ${thousands(meucontrole.total, lang)} ${activity.total}`} onPointerOver={point} onPointerDown={point}>
-      {meucontrole.days.map((cell, i) => <i key={cell.date} data-day={i} data-level={cell.level} data-on={cell.date === day.date || undefined}
-        style={i ? undefined : { gridRowStart: meucontrole.lead + 1 }} />)}
+    <p className="activity-total"><strong>{thousands(year.total, lang)}</strong> {activity.total}</p>
+    <div className="year-grid" role="img" aria-label={`${activity.year}: ${thousands(year.total, lang)} ${activity.total}`} onPointerOver={point} onPointerDown={point}>
+      {year.days.map((cell, i) => <i key={cell.date} data-day={i} data-level={cell.level} data-on={cell.date === day.date || undefined}
+        style={i ? undefined : { gridRowStart: year.lead + 1 }} />)}
     </div>
     <p className="activity-day"><time dateTime={day.date}>{day.date}</time><strong>{thousands(day.count, lang)} {activity.total}</strong></p>
     <p className="activity-note">{activity.note} {orgs.updated}.</p>
