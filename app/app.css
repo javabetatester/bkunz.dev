@@ -151,7 +151,6 @@ summary {display:flex;align-items:center;width:fit-content;min-height:44px;curso
   .docs aside {position:sticky;top:1rem;max-height:calc(100dvh - 2rem);overflow:auto;padding:4px}
 }
 @media (max-width:47.99rem) {
-  .mast :is(.palette-key,.lang-slider) {display:none}
   .mast {flex-wrap:wrap;gap:.5rem;padding-top:1rem}
   .mast nav {order:3;width:100%;justify-content:space-between;gap:0}
   .docs aside {order:2}
@@ -219,3 +218,4 @@ summary {display:flex;align-items:center;width:fit-content;min-height:44px;curso
 ::view-transition-old(root),::view-transition-new(root) {animation:none;mix-blend-mode:normal}
 @media (prefers-reduced-motion:reduce) {.foot-bar .pill-slider > .pill-thumb {transition:none}}
 .mast .foot-bar {flex-wrap:nowrap}
+@media (width < 61rem) {.mast :is(.palette-key,.lang-slider) {display:none}}
