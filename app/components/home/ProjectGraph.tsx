@@ -3,6 +3,7 @@ import { IconBrandGithub } from "@tabler/icons-react";
 import { NODES, type GraphNode, type NodeId } from "~/content/graph";
 import stats from "~/content/repo-stats.json";
 import { usePage } from "~/content/useCopy";
+import { thousands } from "~/lib/format";
 import { ProjectLogo } from "./ProjectLogo";
 import { ProjectPanels } from "./ProjectPanel";
 import "./ProjectGraph.css";
@@ -84,7 +85,6 @@ function activity(node: GraphNode) {
 function GraphTip({ node }: { node: GraphNode }) {
   const { lang, copy: { graph } } = usePage();
   const repo = activity(node);
-  const commits = String(repo?.commits).replace(/\B(?=(\d{3})+$)/g, lang === "en" ? "," : ".");
   return <div className="graph-tip" hidden aria-hidden="true">
     <div className="tip-head">
       <ProjectLogo node={node} />
@@ -94,7 +94,7 @@ function GraphTip({ node }: { node: GraphNode }) {
     <p>{node.body[lang].split(/(?<=\.)\s/)[0]}</p>
     <dl>
       {repo && <div><dt>{graph.last}</dt><dd>{repo.last}</dd></div>}
-      {repo && <div><dt>{graph.commits}</dt><dd>{commits}</dd></div>}
+      {repo && <div><dt>{graph.commits}</dt><dd>{thousands(repo.commits, lang)}</dd></div>}
       <div><dt>{graph.stack}</dt><dd>{node.stack}</dd></div>
     </dl>
   </div>;

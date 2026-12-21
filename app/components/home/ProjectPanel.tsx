@@ -5,6 +5,7 @@ import { Chart, CodeBlock } from "~/components/docs/DocBlocks";
 import { LINKS_BETWEEN, NODES, type GraphNode, type NodeId, type NodeMedia } from "~/content/graph";
 import { postPath, projectPath } from "~/content/pages";
 import { usePage } from "~/content/useCopy";
+import { Activity } from "./Activity";
 import { ProjectLogo } from "./ProjectLogo";
 import "./ProjectPanel.css";
 
@@ -98,6 +99,7 @@ function ProjectPanel({ node, close, switchProject }: PanelProps) {
             <ul className="bubble-list">{node.has[lang].map(item => <li key={item}>{item}</li>)}</ul>
           </div>
         </div>
+        {node.id === "versatile" && <Activity />}
         {proofs.length > 0 && <div className="panel-proofs">
           {proofs.map((media, i) => media.kind === "chart"
             ? <Chart key={i} kind="chart" title={media.title[lang]} caption={media.caption[lang]}
