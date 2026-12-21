@@ -14,7 +14,7 @@ export function DocBlock({ block, repo }: { block: Block; repo?: string }) {
             <span>{block.caption ?? ""}</span>
             <span className="text-faint">{block.lang}</span>
           </figcaption>
-          <pre className="thin-scroll overflow-x-auto p-4 text-meta leading-relaxed text-fg/90">
+          <pre tabIndex={0} className="thin-scroll overflow-x-auto p-4 text-meta leading-relaxed text-fg/90">
             <code>{block.code}</code>
           </pre>
         </figure>

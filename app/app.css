@@ -42,7 +42,7 @@
   --color-sunken:light-dark(#eceae4,#0a0d11);
   --color-fg:light-dark(#0e1116,#f5f5f2);
   --color-muted:light-dark(#4b5360,#9aa1ac);
-  --color-faint:light-dark(#646c7a,#7d8590);
+  --color-faint:light-dark(#5b6371,#868e99);
   --color-accent:light-dark(#4d6a00,#c6f432);
   --color-line:light-dark(#e2e1dc,#25282c);
   --color-line-strong:light-dark(#cfcec8,#383b40);
@@ -84,7 +84,7 @@
 .bubble {background:var(--color-fg);color:var(--color-canvas);font-size:.875rem;padding:.65rem}
 .bubble-word {border-radius:.9em .9em .9em .2em;background:var(--color-bubble);color:var(--color-on-bubble);padding:0 .26em .04em;white-space:nowrap}
 .links {flex-wrap:wrap;gap:0 1.25rem}
-.links a,.links button {justify-content:center;text-align:center}
+.links a,.links button {min-width:0;justify-content:flex-start}
 footer {margin-block:7rem 3rem;border-top:1px solid var(--color-line);padding-top:2rem}
 footer p {margin-top:1rem}
 .page {padding-top:clamp(3.5rem,9vw,7.5rem)}
@@ -94,6 +94,8 @@ footer p {margin-top:1rem}
 .signal {display:grid;grid-template-columns:3rem minmax(0,1fr);align-items:center;height:28px}
 .signal svg {min-width:0;width:100%;height:16px}
 .signal:last-child svg {color:var(--color-accent)}
+@media (prefers-reduced-motion:no-preference) {.signal svg {animation:shift-out 1.6s linear both}}
+@keyframes shift-out {from {clip-path:inset(-2px 100% -2px 0)} to {clip-path:inset(-2px 0 -2px 0)}}
 .signal path,.divider path {fill:none;stroke:currentColor;vector-effect:non-scaling-stroke}
 .bytes {display:grid;grid-template-columns:repeat(86,1fr);margin-left:3rem}
 .bytes span {display:grid;place-items:center;min-height:44px;position:relative;white-space:nowrap}

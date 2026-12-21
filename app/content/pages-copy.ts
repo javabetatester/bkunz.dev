@@ -1,14 +1,14 @@
 import type { Lang } from "./copy";
 
 export type PagesCopy = {
-  work: { h1: string; lede: string };
+  work: { h1: string; lede: string; more: string };
   projects: { h1: string; lede: string; status: string; contentsLabel: string; contents: { title: string; body: string }[] };
   posts: { h1: string; lede: string; status: string; empty: string; categories: { id: string; title: string; body: string }[]; backLead: string; workLink: string; and: string; whoamiLink: string };
 };
 
 export const PAGES_COPY: Record<Lang, PagesCopy> = {
   en: {
-    work: { h1: "Work", lede: "Ten years on systems that cannot stop. Today I put that into tools for developers." },
+    work: { h1: "Work", lede: "Ten years on systems that cannot stop. Today I put that into tools for developers.", more: "More detail" },
     projects: {
       h1: "Projects",
       lede: "Each project opens its own technical doc: how to bootstrap it, how it works at a high and a low level, the decisions behind it and the files that matter.",
@@ -39,7 +39,7 @@ export const PAGES_COPY: Record<Lang, PagesCopy> = {
     },
   },
   es: {
-    work: { h1: "Trayectoria", lede: "Diez años en sistemas que no pueden parar. Hoy pongo eso en herramientas para devs." },
+    work: { h1: "Trayectoria", lede: "Diez años en sistemas que no pueden parar. Hoy pongo eso en herramientas para devs.", more: "Más detalle" },
     projects: {
       h1: "Proyectos",
       lede: "Cada proyecto abre su propia doc técnica: cómo levantarlo, cómo funciona en alto y bajo nivel, las decisiones detrás y los archivos que importan.",
@@ -59,9 +59,9 @@ export const PAGES_COPY: Record<Lang, PagesCopy> = {
       empty: "Nada publicado aún.",
       categories: [
         { id: "releases", title: "releases", body: "Qué salió, qué hace y qué dicen los números." },
-        { id: "daily", title: "daily", body: "Registros cortos de lo que se construyó, rompió y arregló ese día." },
-        { id: "discoveries", title: "discoveries", body: "Algo que se comportó distinto de lo esperado, y por qué." },
-        { id: "studies", title: "studies", body: "Investigación más larga, con mediciones, alternativas y una conclusión." },
+        { id: "daily", title: "notas", body: "Registros cortos de lo que se construyó, rompió y arregló ese día." },
+        { id: "discoveries", title: "descubrimientos", body: "Algo que se comportó distinto de lo esperado, y por qué." },
+        { id: "studies", title: "estudios", body: "Investigación más larga, con mediciones, alternativas y una conclusión." },
       ],
       backLead: "Mientras tanto, lee el",
       workLink: "historial de trabajo",
@@ -70,7 +70,7 @@ export const PAGES_COPY: Record<Lang, PagesCopy> = {
     },
   },
   "pt-br": {
-    work: { h1: "Trajetória", lede: "Dez anos em sistema que não pode parar. Hoje eu boto isso em ferramenta pra dev." },
+    work: { h1: "Trajetória", lede: "Dez anos em sistema que não pode parar. Hoje eu boto isso em ferramenta pra dev.", more: "Mais detalhes" },
     projects: {
       h1: "Projetos",
       lede: "Cada projeto abre sua própria doc técnica: como subir, como funciona em alto e baixo nível, as decisões por trás e os arquivos que importam.",
@@ -90,9 +90,9 @@ export const PAGES_COPY: Record<Lang, PagesCopy> = {
       empty: "Nada publicado ainda.",
       categories: [
         { id: "releases", title: "releases", body: "O que saiu, o que faz e o que os números dizem." },
-        { id: "daily", title: "daily", body: "Registros curtos do que foi construído, quebrado e consertado no dia." },
-        { id: "discoveries", title: "discoveries", body: "Algo que se comportou diferente do esperado, e por quê." },
-        { id: "studies", title: "studies", body: "Pesquisa mais longa, com medições, alternativas e uma conclusão." },
+        { id: "daily", title: "notas", body: "Registros curtos do que foi construído, quebrado e consertado no dia." },
+        { id: "discoveries", title: "descobertas", body: "Algo que se comportou diferente do esperado, e por quê." },
+        { id: "studies", title: "estudos", body: "Pesquisa mais longa, com medições, alternativas e uma conclusão." },
       ],
       backLead: "Enquanto isso, leia o",
       workLink: "histórico de trabalho",

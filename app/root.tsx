@@ -11,6 +11,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f2" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1116" />
         <script dangerouslySetInnerHTML={{ __html: 'try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}' }} />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
@@ -37,6 +39,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const lang = langFromPath(useLocation().pathname);
   const t = COPY[lang].notFound;
   return <main className="column page">
+    <title>{`${t.title} · bkunz.dev`}</title>
     <span className="font-mono">{isRouteErrorResponse(error) ? error.status : 500}</span>
     <h1>{t.title}</h1>
     <svg className="my-8 max-w-full font-mono text-[11px]" width="270" viewBox="0 0 270 62" aria-hidden="true">

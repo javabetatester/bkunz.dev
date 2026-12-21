@@ -14,7 +14,7 @@ export function meta({ location }: Route.MetaArgs) {
   const { title } = COPY[lang].meta;
   const pages = PAGES_COPY[lang];
   const description = tab === "whoami" ? COPY[lang].meta.description : tab === "work" ? pages.work.lede : tab === "projects" ? pages.projects.lede : pages.posts.lede;
-  const pageTitle = tab === "whoami" ? title : `${tab} · ${title}`;
+  const pageTitle = tab === "whoami" ? title : `${COPY[lang].nav[tab]} · Bernardo Kunz`;
   return pageMeta({
     lang,
     pathFor: (l) => pagePath(l, tab),

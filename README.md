@@ -1,6 +1,6 @@
 # bkunz.dev
 
-The personal site of Bernardo Kunz: AI engineering, developer experience and backend. A static, prerendered React site with a terminal look, technical write-ups of each project and a log of studies, discoveries and daily notes.
+The personal site of Bernardo Kunz: DevX, tooling, platform and AI engineering. A static, prerendered React site with the products he builds, a post per release, and a log of studies and discoveries.
 
 **Live:** [bkunz.dev](https://bkunz.dev) · **Languages:** Português (default), English, Español
 
@@ -8,19 +8,20 @@ The personal site of Bernardo Kunz: AI engineering, developer experience and bac
 
 | Route | What it shows |
 | --- | --- |
-| `/` | whoami: a typed terminal session, career track, core competencies and long-form sections |
-| `/work` | Roles that expand into a terminal with `specs`, `projects` and `experience` sessions |
-| `/projects` | A bento of projects, each with an isometric figure of what it does |
+| `/` | The headline, the four products (vxc, vtc, shinsoku, mitoshi), focus, latest posts and career track |
+| `/work` | The full career track |
+| `/projects` | The four products, then every other project |
 | `/project/:slug` | A technical doc per project: bootstrap, how it works, low level, decisions, files |
-| `/posts`, `/post/:slug` | Studies, discoveries and daily notes, each with the date of the work it describes |
+| `/posts`, `/post/:slug` | Releases, daily notes, discoveries and studies, each with the date of the work it describes |
 
 Every route exists in three languages (`/` in Portuguese, `/en`, `/es`) and is prerendered to static HTML. `Ctrl K` opens a palette that searches pages, projects, posts and the text of every doc and post section.
 
 ## Stack
 
-- **React 19 + TypeScript**, routed by **React Router 8** in framework mode with `ssr: false`: every route is prerendered at build time, the client hydrates and navigates with view transitions.
+- **React 19 + TypeScript**, routed by **React Router 8** in framework mode with `ssr: false`: every route is prerendered at build time, the client hydrates.
 - **Vite 8** and **Tailwind CSS 4**; design tokens live as CSS custom properties in [`app/app.css`](app/app.css).
-- **JetBrains Mono** self-hosted; **Tabler** icons.
+- **Space Grotesk**, **Noto Sans** and **JetBrains Mono**, self-hosted; light and dark themes follow the system, with a switch in the footer. Tokens and the speech-bubble shape come from the live design system.
+- The waveforms are real signals: [`app/lib/bitbang.ts`](app/lib/bitbang.ts) turns text into SPI and UART levels. The hero sends "bkunz" over SPI mode 0, each divider is its section id in UART 8N1, and the 404 is a NACK.
 - Isometric figures are plain SVG drawn by a small projection kernel ([`app/components/iso/kernel.tsx`](app/components/iso/kernel.tsx)), no image assets.
 - Hosted on **Cloudflare Workers Static Assets**; hashed assets are cached as immutable ([`public/_headers`](public/_headers)).
 
@@ -40,18 +41,20 @@ Node 26 and pnpm 9 are what it is built with.
 
 ```text
 app/
-  root.tsx                 html shell, fonts, dev-only collision probe
+  root.tsx                 html shell, theme, not-found page, dev-only collision probe
   routes.ts                one layout per language; whoami, work, projects, posts, project/:slug, post/:slug
   routes/                  page modules
   components/
-    layout/                header, footer, command palette, iris transition, smooth scroll
-    home/                  hero, typed terminal, competencies, pinned sections
-    docs/                  doc shell with the anchored side panel, blocks, project grid, work timeline
-    iso/                   projection kernel, page scenes, project scenes, section scenes
+    layout/                header, footer, command palette
+    home/                  hero with the SPI trace, products
+    docs/                  doc shell with the side panel, blocks, project list, work timeline
+    iso/                   projection kernel, project scenes, section scenes
     dev/                   collision probe (development only)
+  lib/bitbang.ts           text to SPI and UART waveforms
   content/
     copy.ts                interface text in en, es, pt-br
     experience.ts          roles, stack badges, specs, projects, experience
+    products.ts            the four products on the home page
     projects.ts            the project list
     docs/<slug>.ts         one technical doc per project (typed blocks)
     posts/<slug>.ts        one post per file, picked up automatically
