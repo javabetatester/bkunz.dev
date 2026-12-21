@@ -20,7 +20,7 @@ export type Copy = {
   background: { title: string; body: string };
   about: { title: string; body: string };
   track: { title: string; all: string; more: string };
-  activity: { title: string; commits: string; prs: string; issues: string; note: string; check: string; week: string[] };
+  activity: { title: string; year: string; total: string; public: string; commits: string; prs: string; issues: string; note: string; check: string; week: string[] };
   recent: { title: string; all: string };
   graph: { hint: string; has: string; links: string; repo: string; site: string; post: string; doc: string; close: string; last: string; commits: string; stack: string };
   theme: { label: string; light: string; dark: string };
@@ -64,7 +64,7 @@ const ptBr: Copy = {
   about: { title: "Quem eu sou", body: "Sou o Bernardo Kunz, engenheiro de software, gaúcho. Passei dez anos em sistema que não pode cair, de rede de jogo com mais de 40 mil jogadores ao mesmo tempo até cobrança em Kafka, e hoje eu boto isso em ferramenta para quem escreve código." },
   track: { title: "Por onde eu passei", all: "Trajetória completa", more: "Ver tudo dessa época" },
   graph: { hint: "Arrasta os nós, passa o mouse e clica para abrir.", has: "O que tem", links: "Ligado a", repo: "Repositório", site: "Site", post: "Ler o texto", doc: "Doc técnica", close: "Fechar", last: "Último commit", commits: "Commits", stack: "Stack" },
-  activity: { title: "O que eu fiz aqui, dia a dia", commits: "commits", prs: "PRs", issues: "issues", note: "Só repositórios públicos da versatile-sh, contados até", check: "Confere no GitHub", week: ["S", "T", "Q", "Q", "S", "S", "D"] },
+  activity: { title: "O que eu fiz aqui, dia a dia", year: "Meu último ano aqui, dia a dia", total: "contribuições", public: "Só nos repositórios públicos", commits: "commits", prs: "PRs", issues: "issues", note: "Contado pelo GitHub, repositórios públicos e privados, até", check: "Confere no GitHub", week: ["S", "T", "Q", "Q", "S", "S", "D"] },
   recent: { title: "Textos", all: "Todos os textos" },
   theme: { label: "Tema", light: "Claro", dark: "Escuro" },
   notFound: { title: "Nó sem arestas", body: "Nenhum caminho chega até aqui. Esta página não existe.", back: "Voltar ao início" },
@@ -107,7 +107,7 @@ const en: Copy = {
   about: { title: "Who I am", body: "I'm Bernardo Kunz, a software engineer from southern Brazil. I spent ten years on systems that can't go down, from a game network with 40k+ concurrent players to billing on Kafka, and today I put that into tools for people who write code." },
   track: { title: "Where I've been", all: "Full history", more: "See all of it" },
   graph: { hint: "Drag the nodes, hover them and click to open.", has: "What's in it", links: "Connected to", repo: "Repository", site: "Site", post: "Read the post", doc: "Technical doc", close: "Close", last: "Last commit", commits: "Commits", stack: "Stack" },
-  activity: { title: "What I did here, day by day", commits: "commits", prs: "PRs", issues: "issues", note: "Public versatile-sh repositories only, counted up to", check: "Check it on GitHub", week: ["M", "T", "W", "T", "F", "S", "S"] },
+  activity: { title: "What I did here, day by day", year: "My last year here, day by day", total: "contributions", public: "In the public repositories alone", commits: "commits", prs: "PRs", issues: "issues", note: "Counted by GitHub, public and private repositories, up to", check: "Check it on GitHub", week: ["M", "T", "W", "T", "F", "S", "S"] },
   recent: { title: "Writing", all: "All posts" },
   theme: { label: "Theme", light: "Light", dark: "Dark" },
   notFound: { title: "Node without edges", body: "No path leads here. This page doesn't exist.", back: "Back to the start" },
@@ -150,7 +150,7 @@ const es: Copy = {
   about: { title: "Quién soy", body: "Soy Bernardo Kunz, ingeniero de software del sur de Brasil. Pasé diez años en sistemas que no pueden caerse, de una red de juegos con más de 40 mil jugadores a la vez hasta cobros sobre Kafka, y hoy pongo eso en herramientas para quien escribe código." },
   track: { title: "Por dónde pasé", all: "Trayectoria completa", more: "Ver todo de esa época" },
   graph: { hint: "Arrastra los nodos, pasa el mouse y haz clic para abrir.", has: "Qué tiene", links: "Conectado a", repo: "Repositorio", site: "Sitio", post: "Leer el texto", doc: "Doc técnica", close: "Cerrar", last: "Último commit", commits: "Commits", stack: "Stack" },
-  activity: { title: "Lo que hice aquí, día a día", commits: "commits", prs: "PRs", issues: "issues", note: "Solo repositorios públicos de versatile-sh, contados hasta", check: "Compruébalo en GitHub", week: ["L", "M", "X", "J", "V", "S", "D"] },
+  activity: { title: "Lo que hice aquí, día a día", year: "Mi último año aquí, día a día", total: "contribuciones", public: "Solo en los repositorios públicos", commits: "commits", prs: "PRs", issues: "issues", note: "Contado por GitHub, repositorios públicos y privados, hasta", check: "Compruébalo en GitHub", week: ["L", "M", "X", "J", "V", "S", "D"] },
   recent: { title: "Textos", all: "Todos los textos" },
   theme: { label: "Tema", light: "Claro", dark: "Oscuro" },
   notFound: { title: "Nodo sin aristas", body: "Ningún camino llega hasta aquí. Esta página no existe.", back: "Volver al inicio" },
