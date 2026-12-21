@@ -118,7 +118,9 @@ footer p {margin-top:1rem}
 .filters {margin-top:1.5rem}
 [aria-pressed=true],[aria-current=true] {color:var(--color-fg);text-decoration:underline;text-underline-offset:.35em}
 .timeline {margin-top:4rem;padding-left:1.6rem;border-left:1px solid var(--color-line-strong)}
-.timeline li+li {margin-top:4rem}
+.timeline > li+li {margin-top:5rem}
+.timeline .spec {font: 1.125rem/1.5 var(--font-mono);letter-spacing:0;margin-bottom:.2rem}
+summary {display:flex;align-items:center;width:fit-content;min-height:44px;cursor:pointer;font-size:.9rem;text-decoration:underline;text-decoration-color:var(--color-line-strong);text-underline-offset:.35em}
 .timeline h2 {margin:.25em 0}
 .timeline p+p {margin-top:.8rem}
 .docs {margin-top:3rem;display:grid;gap:3rem}

@@ -8,6 +8,6 @@ export default function Page() {
   const t = PAGES_COPY[lang].work;
   return <div className="page column">
     <h1>{t.h1}</h1><p>{t.lede}</p>
-    <WorkTimeline roles={EXPERIENCE[lang]} />
+    <WorkTimeline roles={EXPERIENCE[lang]} more={PAGES_COPY[lang].work.more} />
   </div>;
 }
