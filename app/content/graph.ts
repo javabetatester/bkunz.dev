@@ -58,7 +58,7 @@ export const NODES: GraphNode[] = [
   {
     id: "vxc", name: "vxc", parent: "versatile", rank: "main",
     logo: { light: "/logos/vxc-light.svg", dark: "/logos/vxc-dark.svg", wide: true },
-    repo: gh("versatile-sh/vxc"), site: "https://vxc.versatile.sh", post: "vxc-v0-5-0", stack: "Go",
+    repo: gh("versatile-sh/vxc"), site: "https://vxc.versatile.sh", post: "vxc-v0-6-0", stack: "Go",
     mini: { "pt-br": "lint e format de Go", en: "Go lint and format", es: "lint y format de Go" },
     body: {
       "pt-br": "Uma suíte de ferramentas Go, na linha do que o oxc fez pelo JavaScript. Lê o teu .golangci.yml como ele está, encontra o mesmo que o golangci-lint e termina antes.",
